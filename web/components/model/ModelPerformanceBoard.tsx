@@ -31,7 +31,7 @@ const primaryMetrics: Array<{
   {
     key: "accuracy",
     label: "Accuracy",
-    detail: "Share of temporal test matches predicted correctly."
+    detail: "Share of correct picks in the evaluation sample."
   },
   {
     key: "precision",
@@ -178,7 +178,7 @@ function ModelOverview({
                 {getModelLabel(selectedModel)}
               </h2>
               <p className="max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
-                This is the model currently used to publish match probabilities. The metrics below come from a later-season offline evaluation.
+                The same historical matches were used to select the model and report its scores.
               </p>
             </div>
           </div>
@@ -220,7 +220,7 @@ function PerformanceAtGlance({
   return (
     <ModelSection
       eyebrow="Performance at a glance"
-      title="Temporal test metrics, grouped for scanning"
+      title="Historical evaluation metrics"
       description="These metrics summarize how the current model performed on the later-season evaluation split."
     >
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
@@ -272,7 +272,7 @@ function BaselineComparison({
     <ModelSection
       eyebrow="Baseline vs model"
       title="Does the model beat a simple ranking rule?"
-      description="The baseline predicts the winner as the player with the better ATP ranking. The model is compared against this simple rule to show whether it adds value beyond ranking alone."
+      description="The baseline picks the higher-ranked player. The difference in scores describes this sample and cannot establish a predictive advantage."
     >
       <Card className="atp-card atp-card-interactive overflow-hidden">
         <CardContent className="p-5 sm:p-6">
@@ -389,7 +389,7 @@ function MethodologyNotes({
           <div className="space-y-4 p-5 sm:p-6">
             <div>
               <CardTitle className="text-base">Artifact summary</CardTitle>
-              <p className="mt-1 text-sm leading-6 text-slate-500">The current deployed model metadata, read from web artifacts.</p>
+              <p className="mt-1 text-sm leading-6 text-slate-500">Model details from the latest data export.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <MethodologyPoint label="Model artifact" value={getModelLabel(selectedModel)} />

@@ -13,7 +13,7 @@ export default async function FeatureImportancePage() {
       <header className="mx-auto max-w-3xl space-y-3 text-center">
         <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-5xl">Feature importance</h1>
         <p className="mx-auto max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-          Inspect which pre-match signals drive the current model artifact, with filters for Elo, ATP, head-to-head,
+          Explore how much the model relies on each input, with filters for Elo, ATP, head-to-head,
           form and match-stat feature groups.
         </p>
       </header>

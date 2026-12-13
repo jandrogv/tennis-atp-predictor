@@ -1,6 +1,6 @@
 # ATP Insight
 
-**End-to-end ATP tennis analytics: from historical match data to calibrated probabilities and an interactive data product.**
+**Explore ATP match history, player ratings and experimental win probabilities.**
 
 [**Explore the live application →**](https://atpinsight-two.vercel.app/)
 
@@ -16,7 +16,7 @@ The project is built around a practical question: how can a tennis prediction co
 |---|---|
 | Data engineering | Acquisition, normalization, chronological processing and quality controls |
 | Tennis analytics | General Elo, surface Elo, rankings, form, serve indicators and head-to-head context |
-| Machine learning | Candidate comparison, probability calibration and leakage-aware offline evaluation |
+| Machine learning | Candidate comparison, calibration experiments and temporal leakage audits |
 | Product development | Responsive exploration across matches, players, rankings, tournaments and model evidence |
 
 ## Explore the product
@@ -91,15 +91,15 @@ Elo provides a dynamic view of strength: ratings change after each result, with 
 
 ### Modeling and evaluation
 
-The target is the winner of an ATP men's singles match. Candidate classifiers are compared on the same later-season holdout, and probability quality is considered alongside classification accuracy. The selected public result uses XGBoost; a sigmoid-calibrated XGBoost candidate is retained as a useful comparison.
+The 5 October 2026 run compared two models on the same 1,146 matches and selected XGBoost without sigmoid calibration. **The evaluation contains outcome leakage.** Two Elo inputs include the result of the match being predicted, and model selection reused the reporting sample.
 
 | Model | Accuracy | ROC AUC | Brier score | Log loss | ECE |
 |---|---:|---:|---:|---:|---:|
-| Selected XGBoost | 84.57% | 0.9209 | 0.1117 | 0.3588 | 0.0198 |
-| Sigmoid-calibrated XGBoost | 83.92% | 0.9180 | 0.1135 | 0.3678 | 0.0186 |
-| Higher-ranked-player baseline | 62.84% | 0.6597 | — | — | — |
+| Selected XGBoost | 83.42% | 0.9191 | 0.1143 | 0.3624 | 0.0205 |
+| Sigmoid-calibrated XGBoost | 82.55% | 0.9139 | 0.1202 | 0.3819 | 0.0451 |
+| Higher-ranked-player baseline | 63.96% | 0.6850 | — | — | — |
 
-These figures come from an offline 2026 holdout after training on 1991–2025 history. They are not production guarantees. Candidate comparison and final reporting currently share the same holdout, and some legacy-compatible Elo signals still require stricter pre-match verification. The results are portfolio evidence, not a definitive unbiased estimate.
+These historical scores can overstate future performance. The [evaluation report](docs/evaluation.md) explains the sample changes since June and why the ranking comparison cannot establish a predictive advantage.
 
 ## Technology
 

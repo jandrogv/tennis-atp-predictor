@@ -184,7 +184,7 @@ function HeroSection() {
             <span className="block">explained by data.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-pretty text-base leading-7 text-slate-100 drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)] sm:mt-6 sm:text-lg sm:leading-8">
-            Calibrated probabilities, Elo signals and player context in one clean tennis intelligence layer.
+            Explore match probabilities, Elo ratings and player form.
           </p>
         </SectionReveal>
         <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center text-white/75 sm:flex">

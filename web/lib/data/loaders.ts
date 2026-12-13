@@ -25,6 +25,8 @@ import type {
 } from "@/lib/data/types";
 import type { MatchStatisticsCurrentFile, MatchStatisticsRecord } from "@/lib/data/match-statistics-types";
 import { normalizePlayerId } from "@/lib/routes";
+import { connection } from "next/server";
+import { canShowPredictions, currentPredictions } from "@/lib/tournaments/tournament-presentation";
 
 export type DataPartitionEntry = {
   key: string;
@@ -41,7 +43,12 @@ export type DataPartitionIndex = {
 };
 
 export async function getMatchCards(): Promise<MatchCard[]> {
-  return readCsv<MatchCard>("web_match_cards.csv");
+  await connection();
+  const [cards, tournaments] = await Promise.all([
+    readCsv<MatchCard>("web_match_cards.csv"),
+    readCsv<TournamentDetail>("web_tournament_details.csv")
+  ]);
+  return currentPredictions(cards, tournaments, new Date().toISOString().slice(0, 10));
 }
 
 
@@ -54,7 +61,9 @@ export async function getCurrentMatchStatisticsById(matchId: string): Promise<Ma
   return file.matches[decodeURIComponent(matchId)];
 }
 export async function getMatchDetails(): Promise<MatchDetail[]> {
-  return readCsv<MatchDetail>("web_match_details.csv");
+  const [cards, details] = await Promise.all([getMatchCards(), readCsv<MatchDetail>("web_match_details.csv")]);
+  const ids = new Set(cards.map((card) => card.match_id));
+  return details.filter((row) => ids.has(row.match_id));
 }
 
 export async function getSanityCheckerPredictions(): Promise<SanityCheckerPrediction[]> {
@@ -232,7 +241,11 @@ export async function getTournaments(): Promise<Tournament[]> {
 }
 
 export async function getTournamentDetails(): Promise<TournamentDetail[]> {
-  return readCsv<TournamentDetail>("web_tournament_details.csv");
+  const tournaments = await readCsv<TournamentDetail>("web_tournament_details.csv");
+  const today = new Date().toISOString().slice(0, 10);
+  return tournaments.map((event) => Number(event.predictions_count) > 0 && !canShowPredictions(event, today)
+    ? { ...event, has_predictions: "False", predictions_count: "0" }
+    : event);
 }
 
 export async function getTournamentMatches(): Promise<TournamentMatch[]> {

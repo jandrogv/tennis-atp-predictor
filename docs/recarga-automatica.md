@@ -306,6 +306,38 @@ y comparar modelos con features previas al partido es un trabajo de modelado apa
 
 ## Datos, registros y publicación
 
+### Desconexión durante una ficha de torneo (10/10/2026)
+
+La diaria iniciada a las 20:15 falló al abrir una ficha nueva de torneo, con
+`net::ERR_INTERNET_DISCONNECTED`. Windows registró desconexiones de red a las
+20:15:44 y 20:15:48, coincidiendo con el fallo. No había rankings nuevos; el
+calendario se había leído, pero el catálogo nuevo todavía no se había guardado.
+Las fases de variables, modelo, predicciones y exportación web no llegaron a
+ejecutarse. La causa observada es pérdida de conexión; no se ha determinado qué
+adaptador o equipo de red la originó.
+
+`surface_best` cierra ahora su sesión de Chrome también si falla la navegación o
+la lectura del HTML. Ante esa desconexión muestra la ficha afectada y pide
+comprobar la conexión y volver a iniciar desde la app. Conserva la excepción
+original en el registro y no añade reintentos automáticos. Se mantienen el
+navegador normal minimizado, una sesión nueva por ficha y la espera de tres
+segundos; las pausas de descarga de estadísticas tampoco cambian.
+
+Si faltan el bloque de detalles o el nombre de la ficha, la recarga se detiene
+con un error explícito antes de guardar `tournaments.csv`. Ya no devuelve cuatro
+valores a un llamador que espera cinco ni usa un nombre sin inicializar. Los
+metadatos que ATP puede omitir conservan su tratamiento anterior. Una página de
+verificación sin esos bloques tampoco se interpreta como una ficha válida.
+El catálogo anterior se conserva y el intento queda fallido; no avanza las
+fechas de éxito. Esto no revierte archivos que otras fases hayan guardado antes
+del fallo.
+
+La corrección se verifica con navegadores simulados, incluidos la desconexión,
+errores de lectura, fichas sin los bloques requeridos y preservación byte a byte
+de un catálogo de prueba después de leer una edición válida. No se ha ejecutado
+una recarga real para validar este cambio. Con la conexión estable, el siguiente
+intento se inicia pulsando **Diaria** en la app; no requiere comandos.
+
 El pipeline autorizado guarda las descargas en `data/raw/` y reutiliza los datos
 ya descargados. La creación de la app no modifica esos archivos. `data/sample`,
 los notebooks y los scripts originales permanecen intactos.

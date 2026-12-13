@@ -138,8 +138,8 @@ export default async function PredictionDetailPage({ params }: { params: Promise
           </div>
 
           <p className="border-t border-slate-950/[0.05] pt-4 text-xs leading-5 text-slate-500">
-            Probabilities are calibrated estimates, not certainties. This explanation is based on the visible match features
-            and the model output; the model can also use engineered features beyond the comparison table.
+            These experimental probabilities carry uncertainty. This explanation uses the visible match features
+            and the model output. Additional inputs may influence the estimate.
           </p>
         </CardContent>
       </Card>
@@ -286,7 +286,7 @@ function fallbackExplanationCopy(productBand: string | null): string {
 }
 
 const genericPredictionCopy =
-  "This prediction is a calibrated model estimate. Treat it as a probabilistic edge, not a certainty.";
+  "This probability is an experimental model estimate. Actual outcomes can differ.";
 
 function agreementLabel(
   value: number | null,
@@ -447,7 +447,7 @@ function getReasonSignal(reason: string): string {
     atp_rank: "The prediction file tags ATP ranking as the clearest visible support signal.",
     head_to_head: "The prediction file tags head-to-head record as the clearest visible support signal.",
     surface_head_to_head: "The prediction file tags surface head-to-head record as the clearest visible support signal.",
-    model_probability: "No single visible metric dominates; the final calibrated probability comes from the learned feature combination."
+    model_probability: "The model combines several signals to estimate the win probability."
   };
   return reasonText[reason] ?? reasonText.model_probability;
 }

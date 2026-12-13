@@ -27,8 +27,8 @@ export default async function ModelPage() {
       <header className="mx-auto max-w-3xl space-y-3 text-center">
         <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-5xl">Model performance</h1>
         <p className="mx-auto max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-          Review the current prediction model, temporal test metrics and model comparison results produced by the
-          training pipeline.
+          Compare candidate models and the ATP ranking baseline on the historical matches used for
+          model selection.
         </p>
       </header>
       <ModelPerformanceBoard

@@ -79,10 +79,10 @@
     {
       "key": "beijing-china-2026-hard",
       "file": "beijing-china-2026-hard.csv",
-      "rows": 42,
+      "rows": 43,
       "year": 2026,
       "end_date": "2026-10-06",
-      "status": "active"
+      "status": "frozen"
     },
     {
       "key": "brisbane-australia-2026-hard",
@@ -429,11 +429,11 @@
       "status": "frozen"
     },
     {
-      "key": "shanghai-masters-2025-hard",
-      "file": "shanghai-masters-2025-hard.csv",
-      "rows": 95,
-      "year": 2025,
-      "end_date": "2025-10-01",
+      "key": "shanghai-china-2026-hard",
+      "file": "shanghai-china-2026-hard.csv",
+      "rows": 119,
+      "year": 2026,
+      "end_date": "2026-10-18",
       "status": "frozen"
     },
     {
@@ -463,10 +463,10 @@
     {
       "key": "tokyo-japan-2026-hard",
       "file": "tokyo-japan-2026-hard.csv",
-      "rows": 42,
+      "rows": 43,
       "year": 2026,
       "end_date": "2026-10-06",
-      "status": "active"
+      "status": "frozen"
     },
     {
       "key": "tour-finals-2025-hard",

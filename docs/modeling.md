@@ -6,7 +6,7 @@ The model estimates the probability that Player 1 wins an ATP men's singles matc
 
 ## Training population
 
-The current evaluation uses 98,022 training rows drawn from 1991–2025 history. The later 2026 partition contains 2,202 engineered rows before model-input validation; 1,698 complete rows are used by the published evaluation.
+The 5 October 2026 run used 98,015 training rows from 1991–2025 and 1,146 evaluation rows from 2026 after service-count and completeness checks. The [evaluation report](evaluation.md) documents earlier samples and the known outcome leakage.
 
 This is a time-aware separation between historical training data and a later season. It is preferable to a purely random split for a changing sport, although a single later season does not represent every future environment.
 
@@ -37,7 +37,7 @@ Classification accuracy alone does not establish trustworthy probabilities. Eval
 
 ## Selection and reporting
 
-Candidates are compared on consistent metrics. The current selected model is uncalibrated XGBoost because it leads the published comparison on ROC AUC, accuracy, Brier score and log loss, while the sigmoid-calibrated candidate has slightly lower expected calibration error.
+The selection rule considers candidates within 0.005 of the best ROC AUC, then favors lower Brier score and log loss. On 5 October, uncalibrated XGBoost also had lower expected calibration error (0.0205 versus 0.0451). The calibrated variant had lower error in June.
 
 The published legacy evaluation has no separate untouched final lockbox after candidate selection. The same later-season holdout supports comparison and reporting, so its figures may be optimistic. The opt-in strict implementation now separates an earlier selection period from a later final test, but it has not been used to replace the operational model or produce new public metrics.
 

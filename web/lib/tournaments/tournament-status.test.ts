@@ -1,7 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { TournamentDetail } from "../data/types.ts";
-import { getTournamentStatus } from "./tournament-presentation.ts";
+import type { MatchCard, TournamentDetail } from "../data/types.ts";
+import { currentPredictions, getTournamentStatus } from "./tournament-presentation.ts";
+
+test("predictions expire after the edition ends, even when match_date is the opening day", () => {
+  const event = tournament({});
+  const card = { tournament_name: event.tournament_name, year: event.year, match_date: event.start_date } as MatchCard;
+  const visible = (date: string, events = [event]) => currentPredictions([card], events, date);
+  assert.deepEqual(visible("2026-07-12"), [card]);
+  assert.deepEqual(visible("2026-07-19"), [card]);
+  assert.deepEqual(visible("2026-07-20"), []);
+  assert.deepEqual(visible("2026-07-15", [tournament({ year: "2025" })]), []);
+  assert.deepEqual(visible("2026-07-15", [tournament({ end_date: "" })]), []);
+  assert.deepEqual(visible("2026-07-10", [tournament({ end_date: "2026-07-11" })]), []);
+  assert.deepEqual(visible("2026-07-15", [tournament({ tournament_name: "Another Open" })]), []);
+});
 
 test("tournament status is derived only from inclusive start and end dates", () => {
   const current = tournament({ start_date: "2026-07-13", end_date: "2026-07-19" });

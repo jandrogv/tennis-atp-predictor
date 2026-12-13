@@ -17,22 +17,77 @@ recomienda mensual. Los dos botones siguen disponibles: el usuario decide.
 ## Pantalla de progreso
 
 La fase actual ocupa el área principal, junto al tiempo transcurrido. Una lista
-muestra las etapas pendientes, en curso y completadas. La diaria tiene cuatro
-etapas; la mensual añade entrenamiento y evaluación. Los hitos proceden de
-mensajes reales del pipeline. La animación indica actividad; no es un porcentaje
-ni una estimación del tiempo restante. Una etapa se marca completada cuando
-comienza la siguiente; todas se completan solo tras terminar correctamente.
+muestra las etapas con su estado escrito. La diaria tiene cuatro etapas; la
+mensual añade entrenamiento y evaluación. La animación indica actividad; no es
+un porcentaje ni una estimación del tiempo restante.
 
-**Actividad** resume los cuatro últimos hitos reconocidos: fases, torneos y
-partidos pendientes o guardados. **Ver registro técnico** cambia esa zona por
-la salida del proceso, seleccionable y con seguimiento opcional. **Ver resumen**
-vuelve a la vista sencilla. Ante un fallo se muestra el registro automáticamente.
-El resumen no interpreta ni oculta los mensajes en el registro completo.
+**Resumen general** muestra estado, identificador, inicio, finalización y duración
+cuando están registrados, más el resultado de todas las fases. Puede recorrerse
+con scroll y seleccionarse. Pulsa una fase en la columna izquierda para consultar
+sus resultados, cantidades, archivos generados y avisos en orden de aparición.
+**Resumen general** vuelve a la visión global. Estas consultas siguen disponibles
+después de un fallo o cancelación.
 
-La vista técnica conserva las últimas 3000 líneas; las muy largas se abrevian solo
-en pantalla. **Abrir registros** muestra `data/processed/refresh/logs/`, con los
-registros completos del pipeline. El historial sigue en
-`data/processed/refresh/state.json`.
+Solo se reconoce una fase como completada cuando existe confirmación de su fin.
+Llegar a una fase posterior no confirma por sí solo la anterior. Los pasos
+dependientes que no se ejecutan muestran el motivo; la ausencia de información
+se distingue de una cantidad o duración cero. Una advertencia o error recuperable
+en el scraping no convierte por sí solo la ejecución en un fallo terminal.
+
+**Ver registro técnico** muestra la salida completa de la ejecución o de la fase
+seleccionada. **Ver resumen** devuelve sus resultados legibles. Los eventos más
+antiguos están arriba y los nuevos se añaden al final, conservando el orden de
+recepción o del archivo incluso cuando coinciden sus horas. Cambiar de vista
+o fase no añade ni duplica eventos.
+
+Los registros largos se consultan en páginas de hasta 1000 entradas mediante
+**Anterior** y **Siguiente**. Todas las entradas se conservan; no se eliminan
+las primeras ni se abrevian las líneas largas. Con **Seguir el registro** activo,
+la vista acompaña los mensajes nuevos solo si se está al final y no hay texto
+seleccionado. Al leer mensajes anteriores conserva la posición y la selección;
+avisa de mensajes nuevos y permite **Ir al final**. Ctrl+Inicio y Ctrl+Fin llevan
+al principio y al final del registro; Ctrl+A selecciona la página visible.
+
+## Diagnóstico de un fallo
+
+Un fallo terminal abre una subpantalla con la fase, operación y estado real del
+proceso. Su texto seleccionable incluye el mensaje original, contexto inmediato,
+traceback completo cuando existe, códigos de salida del actualizador y de la
+operación, tiempos, identificador y versiones disponibles. También diferencia
+las fases confirmadas de las omitidas o sin ejecutar. No atribuye una causa raíz
+sin evidencias.
+
+**Copiar diagnóstico para Codex** copia un texto organizado con esos datos y una
+petición de investigación que recuerda las restricciones del proyecto. El
+saneado oculta credenciales, tokens, cookies, argumentos sensibles, parámetros
+privados de URLs y representaciones de datasets. Solo copia el fallo de la
+ejecución consultada; no envía mensajes a Codex ni a terceros. El registro local
+completo permanece en el equipo.
+
+La app confirma la copia. Si falla el portapapeles, selecciona el diagnóstico
+completo para copiarlo manualmente; esta vista no pagina ni recorta su contenido.
+**Volver al resumen** o Escape regresan al seguimiento, y **Ver diagnóstico**
+permite reabrirlo. El foco de teclado pasa al botón de copia y vuelve a una acción
+visible al regresar. Los botones responden a Enter y Espacio.
+
+## Consultar una ejecución guardada
+
+En el inicio, **Consultar última ejecución** recupera la ejecución conservada en
+la ventana o el registro referenciado por el estado. **Consultar otro registro**
+permite elegir un `.log` de `data/processed/refresh/logs/`. Ambas consultas son de
+solo lectura: no ejecutan, reanudan ni cancelan una recarga. Se lee una
+instantánea del archivo, sin seguir una descarga abierta en otra ventana.
+
+`state.json` conserva el estado más reciente; los archivos de `logs/` conservan
+las ejecuciones anteriores. El estado se aplica solo al registro al que
+corresponde. Los registros antiguos pueden carecer de hora, código de salida
+o confirmación de una fase: se muestran como **Sin información** o
+**Sin confirmación**, sin inferirlos de la fecha del archivo. Un fallo histórico
+confirmado también permite abrir y copiar su diagnóstico.
+
+**Abrir registros** mantiene el acceso a la carpeta con los archivos completos.
+
+## Ejecución y compatibilidad
 
 **Volver al inicio** se habilita al terminar, para elegir otra recarga o reintentar.
 Durante la ejecución, **Minimizar** o la X minimizan la ventana sin interrumpir
@@ -51,19 +106,33 @@ Consulta [el comportamiento del contrato estadístico](recarga-automatica.md#est
 ## Diseño e implementación
 
 La app usa CustomTkinter 5.2.2 sobre Tkinter: superficies redondeadas, tipografía
-Segoe UI, colores de ATP Insight y dos pantallas independientes. El ancho de
+Segoe UI, colores de ATP Insight, inicio y seguimiento separados y una
+subpantalla de diagnóstico. El ancho de
 contenido se limita a 1120 unidades lógicas para mantener proporciones al
-maximizar. El tamaño inicial es 1040×800 y el mínimo 900×720; Windows puede
-aplicar escalado. El icono y el acceso de escritorio se conservan.
+maximizar. El tamaño inicial es 1040×800 y el mínimo 860×680; Windows puede
+aplicar escalado. El inicio y la lista de fases permiten scroll cuando no caben
+completos. Los controles de consulta se agrupan para conservar espacio de lectura
+en el tamaño mínimo. El icono y el acceso de escritorio se conservan.
 
-- `src/tennis_pipeline/refresh_app.py`: pantallas, hitos y registro mediante hilo/cola.
+- `src/tennis_pipeline/refresh_app.py`: resumen, detalles, diagnóstico, historial
+  de solo lectura y vistas seleccionables mediante hilo/cola.
+- `src/tennis_pipeline/refresh_tracking.py`: secuencia única de eventos, resultados
+  confirmados por fase y preparación y saneado del diagnóstico; no ejecuta procesos.
 - `src/tennis_pipeline/auto_refresh.py`: pipeline existente y selección explícita
-  `--mode auto|daily|monthly`; no cambia durante este rediseño.
-- `scripts/launch_refresh_app.pyw`: arranque con `pythonw.exe`, sin terminal.
-- `scripts/install_refresh.ps1`: acceso exclusivamente manual y mismo icono.
-- `requirements.txt`: incluye la dependencia visual fijada a la versión probada.
-- `tests/test_refresh_app.py`: botones, navegación, etapas y resultados del proceso.
-- `docs/desktop-refresh/`: contexto y sistema visual de esta utilidad.
+  `--mode auto|daily|monthly`. Añade metadatos mínimos de inicio, fin y fallo al
+  log existente y conserva el traceback terminal. Limpia la fecha final anterior
+  al comenzar otra ejecución. Conserva comandos, bloqueo, reintentos y protección
+  estadística.
+- `tests/test_refresh_app.py`, `tests/test_refresh_tracking.py` y
+  `tests/test_auto_refresh.py`: regresiones de interfaz, seguimiento y persistencia
+  del fallo.
+- `docs/desktop-refresh/PRODUCT.md` y `DESIGN.md`: comportamiento documentado
+  de esta superficie, conservando su sistema visual.
+
+El lanzador `scripts/launch_refresh_app.pyw`, el instalador del acceso y las
+dependencias no necesitan cambios para estas mejoras. Código, pruebas, logs y
+capturas privadas siguen excluidos por las reglas existentes de Git; no se
+cambia `.gitignore` ni se requiere desplegar la web.
 
 La ventana ya abierta conserva su versión hasta cerrarla. Los cambios aparecen
 al abrir de nuevo el mismo acceso. No hay inicio automático ni reconexión desde
@@ -72,12 +141,34 @@ terminar antes de cambiar a la nueva interfaz.
 
 ## Verificación
 
-Se han comprobado las dos pantallas en tamaño mínimo y ampliado, el registro
-opcional, los estados de éxito y fallo, el doble inicio, la minimización y la
-selección explícita diaria/mensual. `python -m pytest tests -q` pasó las 147
-pruebas; las pruebas de interfaz usan subprocesos simulados, sin descarga ni
-entrenamiento. Las capturas se obtienen solo de la ventana de prueba y etiquetan
-las simulaciones. No se ha detenido la carga existente ni modificado `data/raw/`.
+La validación de esta mejora, el 06/10/2026, pasó **46 pruebas** de interfaz,
+seguimiento, orquestación y compatibilidad. Cubren éxito, fallo temprano y tras
+fases completadas, avisos recuperables, cancelación, resumen largo, orden estable,
+scroll y selección, páginas, copia y fallo del portapapeles, saneado, historial,
+doble inicio, minimización y conservación de los bloqueos y artefactos existentes.
+
+Se revisaron siete vistas nativas simuladas en tamaños mínimo y ampliado: inicio,
+resumen, detalle de fase al principio y al final, registro con más de 11 000
+mensajes, diagnóstico y alternativa al portapapeles. Las capturas corresponden
+solo a la ventana propia de prueba, etiquetada como simulación, invisible y sin
+activación; no se capturó el escritorio ni otra aplicación. El portapapeles se
+simuló. Los controles permanecen dentro de la ventana y el registro y el detalle
+mantienen altura de lectura en el tamaño mínimo.
+
+La comparación SHA-256 conserva **264 de 264 archivos protegidos**, sin altas,
+bajas ni cambios, en raw, modelos activos, predicciones, originales, notebooks,
+datos web y estado operativo. También se comprobó la lectura del último registro
+real sin ejecutar nada. Estas comprobaciones no son una recarga real ni un
+entrenamiento.
+
+Para repetir las pruebas en PowerShell desde el repositorio, usa `.venv` y una
+carpeta temporal aislada nueva:
+
+```powershell
+$env:PYTHONPATH = "src"
+$qaTemp = "data/Test/desktop-refresh-qa-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+./.venv/Scripts/python.exe -m pytest tests/test_refresh_app.py tests/test_refresh_tracking.py tests/test_auto_refresh.py tests/test_auto_refresh_execution.py tests/test_refresh_statistics_compatibility.py -q --basetemp=$qaTemp
+```
 
 Referencia de la biblioteca: [documentación oficial de CustomTkinter](https://customtkinter.tomschimansky.com/documentation/widgets/).
 

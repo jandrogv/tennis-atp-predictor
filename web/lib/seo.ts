@@ -19,7 +19,7 @@ export const staticPageSeo: Record<string, PageSeoDefinition> = {
   "/predictions": {
     title: "ATP Match Predictions",
     description:
-      "Explore upcoming ATP matches with calibrated win probabilities, player comparisons, confidence checks and pre-match model context.",
+      "Explore upcoming ATP matches with estimated win probabilities, player comparisons, confidence checks and pre-match model context.",
     path: "/predictions"
   },
   "/players": {
@@ -55,7 +55,7 @@ export const staticPageSeo: Record<string, PageSeoDefinition> = {
   "/model": {
     title: "Machine Learning Model",
     description:
-      "Learn how ATP Insight evaluates its current match prediction model through temporal metrics, baselines, calibration and errors.",
+      "Learn how ATP Insight evaluates its current match prediction model through historical scores, baselines, calibration and errors.",
     path: "/model"
   },
   "/feature-importance": {

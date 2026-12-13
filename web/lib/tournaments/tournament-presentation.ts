@@ -1,4 +1,4 @@
-import type { TournamentDetail, TournamentMatch } from "../data/types.ts";
+import type { MatchCard, TournamentDetail, TournamentMatch } from "../data/types.ts";
 
 export type TournamentFilters = {
   query: string;
@@ -91,6 +91,20 @@ export function getTournamentStatus(tournament: TournamentDetail, currentDate: s
   if (today < start) return "Upcoming";
   if (today > end) return "Completed";
   return "In progress";
+}
+
+export function canShowPredictions(event: TournamentDetail, today: string): boolean {
+  if (!event.end_date || event.end_date < (event.start_date || event.tournament_date)) return false;
+  const status = getTournamentStatus(event, today);
+  return status === "Upcoming" || status === "In progress";
+}
+
+// match_date can be the first day of the event, even for later rounds.
+export function currentPredictions(cards: MatchCard[], tournaments: TournamentDetail[], today: string): MatchCard[] {
+  const available = tournaments.filter((event) => canShowPredictions(event, today));
+  return cards.filter((card) => available.some((event) =>
+    event.year === card.year && event.tournament_name === card.tournament_name
+  ));
 }
 
 export function groupTournamentsByStartMonth(tournaments: TournamentDetail[]): TournamentMonthGroup[] {

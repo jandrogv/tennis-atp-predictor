@@ -2,24 +2,32 @@
 
 ## Evaluation frame
 
-The current published evaluation trains on match history from 1991–2025 and scores a later 2026 holdout. After input validation, the evaluation contains 1,698 matches. All candidate rows shown below come from the same run and use the same evaluation population.
+**The 5 October 2026 evaluation contains outcome leakage.** Two Elo differences include the result of the match being scored. The same 2026 sample was used to select the winner and report both candidates’ scores. These scores cannot estimate independent pre-match performance.
 
-## Results
+The table below identifies the training runs behind earlier summaries. Training history spans 1991–2025. The 2026 sample changed with each run, and the October run also filtered inconsistent service counts. Differences between runs cannot establish model improvement.
+
+| Training date | Training rows | Evaluation rows | XGBoost accuracy | ROC AUC |
+|---|---:|---:|---:|---:|
+| 27 June 2026 | 98,022 | 1,698 | 84.57% | 0.9209 |
+| 28 September 2026 | 98,022 | 2,763 | 83.06% | 0.9107 |
+| 5 October 2026 | 98,015 | 1,146 | 83.42% | 0.9191 |
+
+## Results for 5 October 2026
 
 | Candidate | Accuracy | Precision | Recall | F1 | ROC AUC | Brier | Log loss | ECE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| XGBoost | 0.8457 | 0.8512 | 0.8453 | 0.8482 | 0.9209 | 0.1117 | 0.3588 | 0.0198 |
-| XGBoost + sigmoid calibration | 0.8392 | 0.8468 | 0.8360 | 0.8414 | 0.9180 | 0.1135 | 0.3678 | 0.0186 |
-| Higher-ranked-player baseline | 0.6284 | 0.6346 | 0.6397 | 0.6371 | 0.6597 | — | — | — |
+| XGBoost | 0.8342 | 0.8277 | 0.8478 | 0.8376 | 0.9191 | 0.1143 | 0.3624 | 0.0205 |
+| XGBoost + sigmoid calibration | 0.8255 | 0.8182 | 0.8408 | 0.8294 | 0.9139 | 0.1202 | 0.3819 | 0.0451 |
+| Higher-ranked-player baseline | 0.6396 | 0.6373 | 0.6626 | 0.6497 | 0.6850 | — | — | — |
 
-The selected XGBoost improves accuracy by 21.73 percentage points and ROC AUC by 0.2612 over the ranking baseline on this holdout.
+The observed gaps were 19.46 percentage points in accuracy and 0.2341 in ROC AUC. The ranking rule had no access to the outcome. Leakage makes the comparison unsuitable for claiming an advantage.
 
 ## Confusion matrix
 
 | Actual / predicted | Player 2 | Player 1 |
 |---|---:|---:|
-| Player 2 | 704 | 128 |
-| Player 1 | 134 | 732 |
+| Player 2 | 466 | 102 |
+| Player 1 | 88 | 490 |
 
 The two orientation classes are close to balanced, and the error counts are similar in both directions.
 
@@ -38,15 +46,15 @@ The two orientation classes are close to balanced, and the error counts are simi
 
 Across ten equal-width probability bands, observed win rates generally track predicted probabilities. The central bands are noisier because they contain fewer matches, while the most confident bins contain more observations. A low aggregate calibration error does not guarantee calibration for a specific surface, tournament tier or player subgroup.
 
-The calibrated candidate is less extreme: it produces far fewer probabilities above 95% or below 5%. In this run that conservatism does not improve Brier score or log loss, but it slightly improves expected calibration error.
+In October, the sigmoid-calibrated candidate had higher Brier score, log loss and expected calibration error than the selected model.
 
 ## Important limitations
 
-These metrics are **offline holdout results**, not live production monitoring.
+These metrics describe a historical evaluation.
 
-1. Candidate comparison and final reporting share the same holdout; there is no separate post-selection lockbox.
-2. The operational feature configuration includes two Elo-derived signals whose strict pre-match timing still requires proof.
-3. Coverage and missingness differ by era, player and surface.
+1. Candidate comparison and reporting share the same holdout.
+2. The [temporal audit](validacion-temporal-estricta.md) confirms that `ELO_DIFF` and `ELO_SURFACE_DIFF` use post-match values.
+3. The October input checks retained five 2026 walkovers with zero service points. Coverage varies by season and player.
 4. The evaluation does not measure injuries, withdrawals or stale upcoming-match information.
 5. A single later season may not capture future distribution shift.
 
