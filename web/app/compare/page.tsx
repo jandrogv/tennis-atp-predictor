@@ -1,3 +1,4 @@
+import { packRows } from "@/lib/data/columns";
 import { createPageMetadata, staticPageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { MetricCard } from "@/components/cards/MetricCard";
@@ -18,12 +19,12 @@ export default async function ComparePage() {
       <PageHeader
         title="Compare active players"
       />
-      <section className="mb-6 grid gap-4 md:grid-cols-3">
+      <section className="atp-summary atp-summary-three">
         <MetricCard label="Selectable players" value={formatNumber(players.length)} detail="Active profiles available" />
         <MetricCard label="With ATP rank" value={formatNumber(rankedPlayers)} detail="Current ranking signal" />
         <MetricCard label="With Elo" value={formatNumber(playersWithElo)} detail="Custom rating available" />
       </section>
-      <PlayerComparator players={players} />
+      <PlayerComparator data={packRows(players)} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { createPageMetadata, staticPageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MetricCard } from "@/components/cards/MetricCard";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PredictionsBoard } from "@/components/predictions/PredictionsBoard";
@@ -19,15 +20,18 @@ export default async function PredictionsPage() {
       <PageHeader
         title="Upcoming ATP match probabilities"
       />
-      <section className="mb-6 grid gap-4 md:grid-cols-3">
+      {matches.length > 0 && <section className="atp-summary atp-summary-three">
         <MetricCard label="Predicted matches" value={formatNumber(matches.length)} detail="Upcoming fixtures in the current publication" />
         <MetricCard label="Tournaments" value={formatNumber(tournaments)} detail="Events represented in current predictions" />
         <MetricCard label="Surfaces" value={formatNumber(surfaces)} detail="Surface contexts available" />
-      </section>
+      </section>}
       {matches.length ? (
         <PredictionsBoard matches={matches} sanityChecks={sanityChecks} />
       ) : (
-        <EmptyState title="No upcoming predictions" description="The latest data contains no predictions for current or upcoming tournaments." />
+        <div className="space-y-5 text-center">
+          <EmptyState title="No upcoming predictions" description="There are no upcoming matches in this publication. Past predictions are hidden once their tournaments end." />
+          <Link className="inline-flex min-h-11 items-center rounded-full bg-slate-950 px-5 text-sm font-semibold text-white" href="/tournaments">Explore tournament results</Link>
+        </div>
       )}
     </div>
   );

@@ -1,6 +1,8 @@
 ﻿"use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { searchKey } from "@/lib/data/search";
+import { useDeferredValue, useMemo } from "react";
 import type { MatchCard, SanityCheckerPrediction } from "@/lib/data/types";
 import { MatchPredictionCard } from "@/components/cards/MatchPredictionCard";
 import { EmptyState } from "@/components/EmptyState";
@@ -49,13 +51,13 @@ export function PredictionsBoard({
   matches: MatchCard[];
   sanityChecks?: SanityCheckerPrediction[];
 }) {
-  const [tournament, setTournament] = useState("all");
-  const [surface, setSurface] = useState("all");
-  const [round, setRound] = useState("all");
-  const [risk, setRisk] = useState("all");
-  const [confidenceSignal, setConfidenceSignal] = useState("all");
-  const [query, setQuery] = useState("");
-  const [sortMode, setSortMode] = useState<SortMode>(DEFAULT_SORT);
+  const [tournament, setTournament] = useQueryValue<string>("tournament", "all");
+  const [surface, setSurface] = useQueryValue<string>("surface", "all");
+  const [round, setRound] = useQueryValue<string>("round", "all");
+  const [risk, setRisk] = useQueryValue<string>("risk", "all");
+  const [confidenceSignal, setConfidenceSignal] = useQueryValue<string>("confidenceSignal", "all");
+  const [query, setQuery] = useQueryValue<string>("q", "");
+  const [sortMode, setSortMode] = useQueryValue<SortMode>("sort", DEFAULT_SORT, sortOptions.map(option => option.value));
   const deferredQuery = useDeferredValue(query);
 
   const tournaments = useMemo(() => buildOptions(matches.map((match) => match.tournament_name)), [matches]);
@@ -86,7 +88,7 @@ export function PredictionsBoard({
   }, [matches, sanityCheckByMatchId]);
 
   const filteredMatches = useMemo(() => {
-    const normalizedQuery = deferredQuery.trim().toLowerCase();
+    const normalizedQuery = searchKey(deferredQuery);
     return matches
       .filter((match) => tournament === "all" || match.tournament_name === tournament)
       .filter((match) => surface === "all" || match.surface === surface)
@@ -101,7 +103,7 @@ export function PredictionsBoard({
         if (!normalizedQuery) {
           return true;
         }
-        return `${match.player_1_name} ${match.player_2_name}`.toLowerCase().includes(normalizedQuery);
+        return searchKey(`${match.player_1_name} ${match.player_2_name}`).includes(normalizedQuery);
       })
       .sort((a, b) => compareMatches(a, b, sortMode, sanityCheckByMatchId));
   }, [confidenceSignal, deferredQuery, matches, risk, round, sanityCheckByMatchId, sortMode, surface, tournament]);

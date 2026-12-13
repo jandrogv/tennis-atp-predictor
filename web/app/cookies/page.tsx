@@ -17,8 +17,8 @@ export default function CookiePage() {
       intro="ATP Insight currently uses no advertising or analytics cookies. This page records the browser storage and delivery technologies found in the July 2026 technical audit."
     >
       <LegalSection title="Current storage inventory">
-        <div className="atp-table-shell mt-4">
-          <table className="atp-table min-w-[760px]">
+        <div className="atp-table-shell mt-4" tabIndex={0} role="region" aria-label="Current storage inventory">
+          <table className="atp-table atp-storage md:min-w-[760px]">
             <thead>
               <tr>
                 <th className="px-4 py-3 text-left">Technology / key</th>
@@ -30,11 +30,11 @@ export default function CookiePage() {
             </thead>
             <tbody>
               <tr>
-                <td className="px-4 py-4 font-mono text-xs">localStorage: {PRIVACY_NOTICE_STORAGE_KEY}</td>
-                <td className="px-4 py-4">ATP Insight</td>
-                <td className="px-4 py-4">Remember that the informational privacy notice was dismissed.</td>
-                <td className="px-4 py-4">Until reset or browser storage is cleared.</td>
-                <td className="px-4 py-4">Strictly necessary</td>
+                <td data-label="Technology" className="px-4 py-4 font-mono text-xs">localStorage: {PRIVACY_NOTICE_STORAGE_KEY}</td>
+                <td data-label="Provider" className="px-4 py-4">ATP Insight</td>
+                <td data-label="Purpose" className="px-4 py-4">Remember that the informational privacy notice was dismissed.</td>
+                <td data-label="Duration" className="px-4 py-4">Until reset or browser storage is cleared.</td>
+                <td data-label="Status" className="px-4 py-4">Strictly necessary</td>
               </tr>
             </tbody>
           </table>

@@ -1,3 +1,4 @@
+import { validateMatchStatisticsFile } from "@/lib/data/match-statistics-loader";
 import { readCsv, readJson } from "@/lib/data/csv";
 import type {
   AtpRanking,
@@ -52,13 +53,21 @@ export async function getMatchCards(): Promise<MatchCard[]> {
 }
 
 
+const validatedStatistics = new WeakMap<MatchStatisticsCurrentFile, number>();
+
 export async function getCurrentMatchStatistics(): Promise<MatchStatisticsCurrentFile> {
-  return readJson<MatchStatisticsCurrentFile>("match-statistics-current.json");
+  const file = await readJson<MatchStatisticsCurrentFile>("match-statistics-current.json");
+  const year = new Date().getFullYear();
+  if (validatedStatistics.get(file) !== year) {
+    validateMatchStatisticsFile(file, year);
+    validatedStatistics.set(file, year);
+  }
+  return file;
 }
 
 export async function getCurrentMatchStatisticsById(matchId: string): Promise<MatchStatisticsRecord | undefined> {
   const file = await getCurrentMatchStatistics();
-  return file.matches[decodeURIComponent(matchId)];
+  return Object.hasOwn(file.matches, matchId) ? file.matches[matchId] : undefined;
 }
 export async function getMatchDetails(): Promise<MatchDetail[]> {
   const [cards, details] = await Promise.all([getMatchCards(), readCsv<MatchDetail>("web_match_details.csv")]);
@@ -147,7 +156,11 @@ export async function getPlayerSurfaceSummary(playerId: string): Promise<PlayerS
 export async function getActiveComparePlayers(): Promise<ComparePlayer[]> {
   const [profiles, rankings] = await Promise.all([getPlayerProfiles(), getPlayerRankings()]);
   const rankingById = new Map(rankings.map((ranking) => [normalizePlayerId(ranking.player_id), ranking]));
-  const enriched = profiles.map((profile) => {
+  const active = profiles.filter(profile => profile.is_active.toLowerCase() === "true");
+  const candidates = active.length ? active : profiles.filter(
+    player => hasCurrentSignal(player.atp_rank) || Number(player.prediction_appearances) > 0
+  );
+  return candidates.map((profile) => {
     const ranking = rankingById.get(normalizePlayerId(profile.player_id));
     return {
       ...profile,
@@ -157,12 +170,7 @@ export async function getActiveComparePlayers(): Promise<ComparePlayer[]> {
       carpet_elo: ranking?.carpet_elo ?? "",
       matches_played: ranking?.matches_played ?? profile.historical_matches
     };
-  });
-  const active = enriched.filter((player) => player.is_active.toLowerCase() === "true");
-  const fallback = enriched.filter(
-    (player) => hasCurrentSignal(player.atp_rank) || Number(player.prediction_appearances) > 0
-  );
-  return (active.length > 0 ? active : fallback).sort(compareComparePlayers);
+  }).sort(compareComparePlayers);
 }
 
 export async function getPlayerEloHistory(playerId: string): Promise<PlayerEloHistory[]> {

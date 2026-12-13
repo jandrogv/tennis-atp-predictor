@@ -1,7 +1,11 @@
 "use client";
 
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { searchKey } from "@/lib/data/search";
+import { useRankingPage } from "./RankingPages";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { unpackRows, type ColumnRows } from "@/lib/data/columns";
+import { useMemo } from "react";
 import { EmptyState } from "@/components/EmptyState";
 import { SurfaceBadge } from "@/components/cards/SurfaceBadge";
 import { Badge } from "@/components/ui/badge";
@@ -33,33 +37,36 @@ const modeConfig: Record<RankingMode, EloModeConfig> = {
   carpet: { label: "Carpet", ratingKey: "carpet_elo", rankKey: "carpet_elo_rank", ratingChangeKey: "carpet_elo_change_10", rankChangeKey: "carpet_elo_rank_change_10" }
 };
 
-export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
-  const [mode, setMode] = useState<RankingMode>("overall");
-  const [query, setQuery] = useState("");
-  const [topN, setTopN] = useState<TopNValue>("25");
-  const [sortKey, setSortKey] = useState<SortKey>("rank");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-  const [populationMode, setPopulationMode] = useState<PopulationMode>("active");
+export function EloRankingsBoard({ data }: { data: ColumnRows<PlayerRanking> }) {
+  const rankings = useMemo(() => unpackRows(data), [data]);
+  const [mode, setMode] = useQueryValue<RankingMode>("mode", "overall", Object.keys(modeConfig), true);
+  const [query, setQuery] = useQueryValue<string>("q", "", undefined, true);
+  const [topN, setTopN] = useQueryValue<TopNValue>("rows", "25", ["10", "25", "50", "all"], true);
+  const [sortKey, setSortKey] = useQueryValue<SortKey>("sort", "rank", ["rank", "rank_change", "player", "rating", "rating_change", "atp", "points", "matches"], true);
+  const [sortDirection, setSortDirection] = useQueryValue<"asc" | "desc">("order", "asc", ["asc", "desc"], true);
+  const [populationMode, setPopulationMode] = useQueryValue<PopulationMode>("population", "active", ["active", "all"], true);
 
   const config = modeConfig[mode];
   const rows = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = searchKey(query);
     const filtered = deduplicateByPlayer(
       rankings
       .filter((player) => hasValue(player[config.rankKey]) || hasValue(player[config.ratingKey]))
       .filter((player) => populationMode === "all" || isActiveRankingPlayer(player))
-      .filter((player) => !normalizedQuery || player.player_name.toLowerCase().includes(normalizedQuery))
+      .filter((player) => !normalizedQuery || searchKey(player.player_name).includes(normalizedQuery) || player.player_id?.includes(normalizedQuery))
     ).sort((a, b) => comparePlayers(a, b, sortKey, sortDirection, config));
     const limit = topN === "all" ? filtered.length : Number(topN);
     return filtered.slice(0, limit);
   }, [config, populationMode, query, rankings, sortDirection, sortKey, topN]);
+
+  const { items, controls, range } = useRankingPage(rows);
 
   return (
     <div className="space-y-6">
       <section className="atp-filter-panel space-y-4">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="space-y-3">
-            <div>
+            <div className="hidden sm:block">
               <p className="text-sm font-semibold text-slate-950">Ranking view</p>
               <p className="mt-1 text-sm text-slate-500">Switch between the overall table and surface-specific Elo views.</p>
             </div>
@@ -86,25 +93,25 @@ export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
               />
             </div>
           </div>
-          <div className="grid gap-3 md:grid-cols-[minmax(240px,1fr)_160px] xl:min-w-[520px]">
+          <div className="grid grid-cols-[minmax(0,1fr)_7rem] gap-3 md:grid-cols-[minmax(240px,1fr)_160px] xl:min-w-[520px]">
             <SearchInput value={query} onChange={setQuery} />
             <TopNSelect value={topN} onChange={setTopN} />
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
           <FilterSummary>
-            Showing <strong className="text-slate-950">{rows.length}</strong> players
+            Showing <strong className="text-slate-950">{range}</strong> players
           </FilterSummary>
           <FilterChip>{config.label}</FilterChip>
           <FilterChip>{populationMode === "active" ? "Active players" : "All historical players"}</FilterChip>
-          <span className="text-sm text-slate-500">Elo rankings can include historical players with enough match history.</span>
+          <span className="hidden text-sm text-slate-500 sm:inline">Elo rankings can include historical players with enough match history.</span>
         </div>
       </section>
 
       {rows.length > 0 ? (
         <div className="atp-table-shell">
-          <div className="overflow-x-auto">
-            <table className="atp-table">
+          <div id="ranking-table" className="overflow-x-auto scroll-mt-24" tabIndex={0} role="region" aria-label="Rankings">
+            <table className="atp-table atp-rankings">
               <thead className="text-left">
                 <tr>
                   <SortableHeader label="Rank" sortKey="rank" active={sortKey} direction={sortDirection} onSort={handleSort} align="center" />
@@ -119,7 +126,7 @@ export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {rows.map((player) => {
+                {items.map((player) => {
                   const rank = player[config.rankKey];
                   const rating = player[config.ratingKey];
                   const rankChange = player[config.rankChangeKey];
@@ -149,6 +156,7 @@ export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
                         <div>
                           {hasValue(player.player_id) ? (
                             <Link
+                              prefetch={false}
                               href={getPlayerProfilePath(player.player_id)}
                               className="inline-flex min-h-11 items-center font-semibold text-slate-950 underline decoration-lime-300/0 xl:min-h-0 underline-offset-4 transition hover:text-court-grass hover:decoration-lime-400"
                             >
@@ -157,6 +165,7 @@ export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
                           ) : (
                             <p className="font-semibold text-slate-950"><DataValue value={player.player_name} /></p>
                           )}
+                          <p className="text-xs font-medium text-slate-700 md:hidden">Elo {formatNumber(rating, 1)}</p>
                           <p className="text-xs text-slate-400">ID <DataValue value={player.player_id} /></p>
                         </div>
                       </td>
@@ -184,6 +193,7 @@ export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
               </tbody>
             </table>
           </div>
+          {controls}
         </div>
       ) : (
         <EmptyState title="No ranking rows found" description="Try another surface tab or search term." />
@@ -197,7 +207,7 @@ export function EloRankingsBoard({ rankings }: { rankings: PlayerRanking[] }) {
       return;
     }
     setSortKey(nextSortKey);
-    setSortDirection(nextSortKey === "player" ? "asc" : "asc");
+    setSortDirection("asc");
   }
 }
 
@@ -217,7 +227,7 @@ function SortableHeader({
   align?: "left" | "center";
 }) {
   return (
-    <th className={`px-4 py-3 ${align === "center" ? "text-center" : ""}`}>
+    <th aria-sort={active === sortKey ? (direction === "asc" ? "ascending" : "descending") : undefined} className={`px-4 py-3 ${align === "center" ? "text-center" : ""}`}>
       <button
         type="button"
         onClick={() => onSort(sortKey)}

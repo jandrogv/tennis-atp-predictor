@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useMemo, useState } from "react";
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { type ReactNode, useMemo } from "react";
 
 import { EmptyState } from "@/components/EmptyState";
 import { FilterChip, FilterMenu, FilterSummary } from "@/components/filters";
@@ -46,8 +47,8 @@ export function FeatureImportanceBoard({
   features: FeatureImportance[];
   summary: ModelSummary | null;
 }) {
-  const [group, setGroup] = useState<FeatureGroup>("all");
-  const [topN, setTopN] = useState<TopNValue>("25");
+  const [group, setGroup] = useQueryValue<FeatureGroup>("group", "all", featureGroups.map(item => item.value));
+  const [topN, setTopN] = useQueryValue<TopNValue>("rows", "25", ["10", "25", "50", "all"]);
 
   const sortedFeatures = useMemo(
     () => features.slice().sort((a, b) => (toNumber(a.rank) ?? 99999) - (toNumber(b.rank) ?? 99999)),
@@ -71,16 +72,12 @@ export function FeatureImportanceBoard({
   }
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-8">
       <FeatureImportanceOverview
         featureCount={features.length}
         sourceModel={sourceModel}
         topFeature={topFeature}
       />
-
-      <WhatModelLearned insights={learningInsights} />
-
-      <TopSignalFamilies families={signalFamilies} />
 
       <FeatureRankingControls
         group={group}
@@ -92,6 +89,8 @@ export function FeatureImportanceBoard({
       />
 
       <FeatureImportanceTable features={filteredFeatures} />
+      <WhatModelLearned insights={learningInsights} />
+      <TopSignalFamilies families={signalFamilies} />
     </div>
   );
 }

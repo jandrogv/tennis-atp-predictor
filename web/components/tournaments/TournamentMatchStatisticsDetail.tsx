@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { ArrowLeft, Check, Info, RefreshCw, Trophy } from "lucide-react";
-import { useEffect, useState } from "react";
-import { getMatchStatisticsById } from "@/lib/data/match-statistics-loader";
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 import type { MatchStatisticsRecord, PreMatchPlayerContext } from "@/lib/data/match-statistics-types";
 import {
   buildModelSignalRows,
@@ -13,44 +13,19 @@ import {
 import { formatDate, formatNumber, formatRanking } from "@/lib/formatters";
 import { getPlayerProfilePath, getTournamentDetailPath } from "@/lib/routes";
 
-type LoadState =
-  | { status: "loading" }
-  | { status: "ready"; record: MatchStatisticsRecord }
-  | { status: "empty" }
-  | { status: "error" };
-
 export function TournamentMatchStatisticsDetail({
   tournamentId,
   tournamentName,
-  matchId
+  record,
+  loadFailed
 }: {
   tournamentId: string;
   tournamentName: string;
-  matchId: string;
+  record?: MatchStatisticsRecord;
+  loadFailed: boolean;
 }) {
-  const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let active = true;
-    setLoadState({ status: "loading" });
-    getMatchStatisticsById(matchId)
-      .then((record) => {
-        if (!active) return;
-        if (!record || (record.tournament.slug && record.tournament.slug !== tournamentId)) {
-          setLoadState({ status: "empty" });
-          return;
-        }
-        setLoadState({ status: "ready", record });
-      })
-      .catch(() => {
-        if (active) setLoadState({ status: "error" });
-      });
-    return () => {
-      active = false;
-    };
-  }, [attempt, matchId, tournamentId]);
-
+  const router = useRouter();
+  const [loading, startTransition] = useTransition();
   return (
     <div className="space-y-8">
       <div className="border-b border-slate-950/[0.07] pb-6">
@@ -65,10 +40,9 @@ export function TournamentMatchStatisticsDetail({
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Match statistics</h1>
       </div>
 
-      {loadState.status === "loading" ? <LoadingState /> : null}
-      {loadState.status === "empty" ? <UnavailableState /> : null}
-      {loadState.status === "error" ? <ErrorState onRetry={() => setAttempt((value) => value + 1)} /> : null}
-      {loadState.status === "ready" ? <StatisticsContent record={loadState.record} /> : null}
+      {loading ? <LoadingState /> : loadFailed ? (
+        <ErrorState onRetry={() => startTransition(() => router.refresh())} />
+      ) : record ? <StatisticsContent record={record} /> : <UnavailableState />}
     </div>
   );
 }
@@ -164,8 +138,8 @@ function ScoreboardPlayer({
   align: "left" | "right";
 }) {
   const content = (
-    <div className={`flex min-h-36 flex-col justify-center px-6 py-7 sm:px-8 ${align === "right" ? "lg:items-end lg:text-right" : ""}`}>
-      <span className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] ${winner ? "text-lime-700" : "text-slate-400"}`}>
+    <div className={`flex min-h-24 flex-col justify-center px-6 py-4 sm:min-h-36 sm:py-7 sm:px-8 ${align === "right" ? "lg:items-end lg:text-right" : ""}`}>
+      <span className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] ${winner ? "text-lime-700" : "text-slate-600"}`}>
         {winner ? <Trophy className="h-4 w-4" aria-hidden="true" /> : null}
         {winner ? "Winner" : "Runner-up"}
       </span>

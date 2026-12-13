@@ -493,3 +493,83 @@ tbody tr:focus-within {
     transform: none;
   }
 }
+
+/* Keep the first controls in reach, even on a narrow phone. */
+.atp-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+  background: var(--atp-surface);
+  border: 1px solid var(--atp-hairline-strong);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.atp-summary-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.atp-summary > .atp-card-interactive {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  transform: none;
+}
+.atp-summary > :not(:first-child) { border-left: 1px solid var(--atp-hairline-strong); }
+.atp-summary > div > div { padding: 1rem 1.25rem; }
+.atp-summary .text-3xl { margin-top: .3rem; font-size: 1.65rem; }
+.atp-summary .text-xs { letter-spacing: .075em; }
+.atp-summary > :first-child { background: linear-gradient(110deg, var(--atp-lime-soft), transparent); }
+main .text-slate-400 { color: #53647b; }
+main .text-slate-400 svg { color: inherit; }
+main .text-slate-500, footer .text-slate-500 { color: #526178; }
+main .control-surface::placeholder { color: #617084; }
+main :is(.atp-dark-panel, .bg-slate-950, .bg-slate-900) :is(.text-slate-400, .text-slate-500) { color: #cbd5e1; }
+.atp-table-shell .overflow-x-auto:focus-visible { outline-offset: -3px; }
+.atp-table { font-variant-numeric: tabular-nums; }
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid #477208 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+main:focus { outline: none !important; box-shadow: none; }
+@media (max-width: 767px) {
+  .atp-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem; }
+  .atp-summary-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .atp-summary:not(.atp-summary-three) > :nth-child(odd) { border-left: 0; }
+  .atp-summary:not(.atp-summary-three) > :nth-child(n+3) { border-top: 1px solid var(--atp-hairline); }
+  .atp-summary > div > div { padding: .65rem .8rem; }
+  .atp-summary .text-3xl { font-size: 1.3rem; line-height: 1.25; }
+  .atp-summary .text-xs { font-size: .73rem; letter-spacing: .015em; text-transform: none; }
+  .atp-summary-three .text-xs { min-height: 2rem; }
+  .atp-summary > div > div > p { display: none; }
+  .atp-table :is(td, th) { padding: .5rem .65rem; }
+  .atp-table td a { min-height: 1.75rem; }
+  .atp-table th button { min-height: 2.5rem; }
+  .atp-filter-panel input { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes atp-arrival { from { transform: translateY(8px); } to { transform: none; } }
+  .atp-reveal { animation: atp-arrival .36s ease-out; }
+}
+
+@media (max-width: 767px) {
+  .atp-ranking-tabs { display: flex; border-radius: .875rem; gap: .125rem; }
+  .atp-ranking-tabs button { flex: 1; padding-inline: .33rem; font-size: .79rem; }
+  .atp-rankings td:first-child > div { width: auto; grid-template-columns: auto; gap: .25rem; }
+  .atp-rankings td:first-child > div > :nth-child(2) { position: absolute; clip-path: inset(50%); }
+  .atp-rankings td:nth-child(3) { white-space: normal; min-width: 8rem; }
+  .atp-rankings th { font-size: .75rem; }
+  .atp-results thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  .atp-results, .atp-results tbody { display: block; width: 100%; }
+  .atp-results tr { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; padding: 1rem; }
+  .atp-results tr td { white-space: normal; padding: 0; overflow-wrap: anywhere; }
+  .atp-results td:first-child { grid-column: span 2; font-size: .75rem; }
+  .atp-results tr td:nth-child(4) { grid-column: span 2; color: #42620b; }
+  .atp-results td:nth-child(4)::before { content: "Winner · "; }
+  .atp-results tr td:last-child { grid-column: span 2; font-size: .875rem; font-weight: 600; }
+}
+
+@media (max-width: 767px) {
+  .atp-storage, .atp-storage tbody, .atp-storage tr { display: block; width: 100%; }
+  .atp-storage thead { position: absolute; clip-path: inset(50%); }
+  .atp-storage td { display: grid; grid-template-columns: 6rem 1fr; overflow-wrap: anywhere; }
+  .atp-storage td::before { content: attr(data-label); font: 600 .8rem/1.5 system-ui; color: var(--atp-ink-soft); }
+}

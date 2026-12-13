@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { type KeyboardEvent, type MouseEvent, type ReactNode, useMemo, useState } from "react";
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { type KeyboardEvent, type MouseEvent, type ReactNode, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { GitBranch, Table2 } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
@@ -18,7 +19,7 @@ type ResultsView = "draw" | "table";
 export function TournamentResultsExplorer({ matches }: { matches: TournamentMatch[] }) {
   const drawMatches = useMemo(() => getTournamentDrawMatches(matches), [matches]);
   const hasDraw = drawMatches.length > 0;
-  const [view, setView] = useState<ResultsView>(hasDraw ? "draw" : "table");
+  const [view, setView] = useQueryValue<ResultsView>("view", hasDraw ? "draw" : "table", hasDraw ? ["draw", "table"] : ["table"]);
 
   if (matches.length === 0) {
     return <EmptyState title="No completed matches available yet." />;
@@ -36,17 +37,26 @@ export function TournamentResultsExplorer({ matches }: { matches: TournamentMatc
             Explore the draw, results by round, or the complete results table.
           </p>
         </div>
-        <div className="inline-flex w-fit rounded-xl border border-slate-950/[0.08] bg-white/65 p-1 shadow-sm" role="tablist" aria-label="Tournament results view">
-          <ViewButton selected={view === "draw"} disabled={!hasDraw} onClick={() => setView("draw")} icon={<GitBranch className="h-4 w-4" aria-hidden="true" />}>
+        <div className="inline-flex w-fit rounded-xl border border-slate-950/[0.08] bg-white/65 p-1 shadow-sm" role="tablist" aria-label="Tournament results view"
+          onKeyDown={event => {
+            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:enabled'));
+            const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1]
+              : tabs.find(tab => tab.getAttribute("aria-selected") !== "true");
+            next?.focus();
+            next?.click();
+          }}>
+          <ViewButton id="results-draw" selected={view === "draw"} disabled={!hasDraw} onClick={() => setView("draw")} icon={<GitBranch className="h-4 w-4" aria-hidden="true" />}>
             Draw
           </ViewButton>
-          <ViewButton selected={view === "table"} onClick={() => setView("table")} icon={<Table2 className="h-4 w-4" aria-hidden="true" />}>
+          <ViewButton id="results-table" selected={view === "table"} onClick={() => setView("table")} icon={<Table2 className="h-4 w-4" aria-hidden="true" />}>
             Table
           </ViewButton>
         </div>
       </div>
 
-      <div role="tabpanel">
+      <div role="tabpanel" id="results-panel" aria-labelledby={`results-${view}`}>
         {view === "draw" ? <TournamentBracket matches={drawMatches} /> : <TournamentResultsTable matches={matches} />}
       </div>
     </section>
@@ -54,12 +64,14 @@ export function TournamentResultsExplorer({ matches }: { matches: TournamentMatc
 }
 
 function ViewButton({
+  id,
   selected,
   disabled = false,
   onClick,
   icon,
   children
 }: {
+  id: string;
   selected: boolean;
   disabled?: boolean;
   onClick: () => void;
@@ -70,6 +82,9 @@ function ViewButton({
     <button
       type="button"
       role="tab"
+      id={id}
+      aria-controls="results-panel"
+      tabIndex={selected ? 0 : -1}
       aria-selected={selected}
       disabled={disabled}
       onClick={onClick}
@@ -99,13 +114,13 @@ function TournamentResultsTable({ matches }: { matches: TournamentMatch[] }) {
                 <p className="mt-1 text-sm text-slate-500">Completed matches in this round</p>
               </div>
               <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
-                {formatNumber(round.matches.length)} matches
+                {formatNumber(round.matches.length)} {round.matches.length === 1 ? "match" : "matches"}
               </span>
             </div>
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
-              <table className="atp-table">
+              <table className="atp-table atp-results">
                 <thead className="text-left">
                   <tr>
                     <th className="px-4 py-3">Date</th>

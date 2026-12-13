@@ -109,6 +109,13 @@ test("the next tournament is returned when no tournament is active", () => {
   assert.deepEqual(featured.tournaments.map((item) => item.tournament_id), ["next-1"]);
 });
 
+test("search includes the city and ignores accents", () => {
+  const row = tournament({ tournament_name: "Open", location: "Båstad", country: "Sweden" });
+  for (const query of ["Bastad", "Båstad", "sweden"]) {
+    assert.deepEqual(filterTournaments([row], { query, year: "all", surface: "all" }), [row]);
+  }
+});
+
 test("filtered tournaments stay grouped by start month and active events remain in their month", () => {
   const active = tournament({
     tournament_id: "active",

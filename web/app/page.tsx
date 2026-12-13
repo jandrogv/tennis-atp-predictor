@@ -173,19 +173,23 @@ function HeroSection() {
     <section className="relative isolate min-h-[calc(100svh-3.5rem)] overflow-hidden bg-slate-950 px-4 text-white sm:px-6 lg:px-8">
       <HeroBackgroundMedia />
 
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,8,22,0.26)_0%,rgba(5,8,22,0.18)_35%,rgba(5,8,22,0.32)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,8,22,0.26)_0%,rgba(5,8,22,0.46)_40%,rgba(5,8,22,0.32)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(248,250,252,0.10),transparent_28rem),radial-gradient(circle_at_50%_100%,rgba(190,242,100,0.18),transparent_34rem)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#f7f8f0] via-[#f7f8f0]/35 to-transparent" />
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-[82rem] flex-col items-center justify-center py-16 text-center sm:py-20 lg:py-24">
         <SectionReveal className="mx-auto max-w-[76rem]" index={0}>
-          <h1 className="text-balance text-[clamp(3.25rem,8.3vw,8.8rem)] font-semibold leading-[0.86] tracking-[-0.08em] text-white drop-shadow-[0_24px_72px_rgba(0,0,0,0.42)]">
+          <h1 className="text-balance text-[clamp(3.25rem,8.3vw,8.8rem)] font-semibold leading-[0.86] tracking-[-0.06em] text-white drop-shadow-[0_24px_72px_rgba(0,0,0,0.42)]">
             ATP match predictions,
             <span className="block">explained by data.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-pretty text-base leading-7 text-slate-100 drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)] sm:mt-6 sm:text-lg sm:leading-8">
             Explore match probabilities, Elo ratings and player form.
           </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/players" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lime-300 px-5 text-sm font-semibold text-slate-950 hover:bg-lime-200">Explore players <ArrowRight size={16} aria-hidden /></Link>
+            <Link href="/tournaments" className="inline-flex min-h-11 items-center rounded-full border border-white/50 bg-slate-950/60 px-5 text-sm font-semibold hover:bg-slate-950/80">Tournaments</Link>
+          </div>
         </SectionReveal>
         <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center text-white/75 sm:flex">
           <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Scroll to explore</span>

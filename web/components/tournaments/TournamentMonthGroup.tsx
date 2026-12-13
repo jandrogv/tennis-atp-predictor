@@ -47,7 +47,7 @@ export function TournamentMonthGroup({ group }: { group: TournamentMonthGroupDat
 }
 
 function CompactTournamentRow({ tournament }: { tournament: TournamentDetail }) {
-  const location = [tournament.location, tournament.country].filter(hasValue).join(", ");
+  const location = [tournament.location?.replace(/,\s*$/, ""), tournament.country].filter(hasValue).join(", ");
   const href = getTournamentDetailPath(tournament.tournament_slug || tournament.tournament_id);
   const metadata = [
     tournament.prize_money ? `Prize ${tournament.prize_money}` : "",

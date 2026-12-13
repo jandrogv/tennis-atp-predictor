@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, ListFilter, RotateCcw, Search, X } from "lucide-react";
+import { searchKey } from "@/lib/data/search";
 import { cn } from "@/components/ui/utils";
 
 export type FilterOption<T extends string = string> = {
@@ -29,6 +30,7 @@ export function FilterSearch({
       <span className="relative mt-2 block">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         <input
+          type="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
@@ -55,9 +57,14 @@ export function FilterMenu<T extends string>({
   ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [term, setTerm] = useState("");
+  const [limit, setLimit] = useState(50);
+  const searchable = options.length > 50;
+  const trigger = useRef<HTMLButtonElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  const selectedOption = options.find((option) => option.value === value) ?? options[0];
+  const selectedOption = options.find((option) => option.value === value);
 
   useEffect(() => {
     if (!open) return;
@@ -67,45 +74,90 @@ export function FilterMenu<T extends string>({
       setOpen(false);
     }
 
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    }
-
+    if (searchable) search.current?.focus({ preventScroll: true });
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("touchstart", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("touchstart", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, searchable]);
+
+  const needle = searchKey(term);
+  const matches = open && needle ? options.filter(option => searchKey(option.label).includes(needle)) : options;
+
+  function close() {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
+
+  function toggle() {
+    setTerm("");
+    setLimit(50);
+    setOpen(!open);
+  }
 
   return (
-    <div ref={rootRef} className={cn("relative", open ? "z-[90]" : "z-10", className)}>
+    <div ref={rootRef}
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={event => {
+        if (!open) {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            toggle();
+            if (!searchable) requestAnimationFrame(() => rootRef.current?.querySelector<HTMLButtonElement>('[role="option"]:not(:disabled)')?.focus());
+          }
+          return;
+        }
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+          return;
+        }
+        const items = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]:not(:disabled)'));
+        const current = items.indexOf(document.activeElement as HTMLButtonElement);
+        if (event.key === "Enter" && event.target === search.current) {
+          event.preventDefault();
+          items[0]?.click();
+          return;
+        }
+        if (!items.length || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+        if (event.target === search.current && ["Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const last = items.length - 1;
+        const next = event.key === "Home" ? 0 : event.key === "End" ? last
+          : event.key === "ArrowUp" ? (current <= 0 ? last : current - 1)
+          : (current + 1) % items.length;
+        items[next].focus();
+      }}
+      className={cn("relative", open ? "z-[90]" : "z-10", className)}>
       <span className="atp-filter-label">{label}</span>
       <button
         type="button"
+        ref={trigger}
         aria-label={ariaLabel ?? label}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen((current) => !current)}
+        onClick={toggle}
         className="mt-2 flex h-11 w-full items-center justify-between gap-3 rounded-lg border border-slate-950/[0.08] bg-white/70 px-3 text-left text-sm font-semibold text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.035)] backdrop-blur transition-[background-color,border-color,box-shadow,color] duration-150 ease-out hover:border-lime-300/80 hover:bg-lime-50/45 hover:shadow-[0_4px_16px_rgba(15,23,42,0.055)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30"
       >
-        <span className="truncate">{selectedOption?.label ?? "Select"}</span>
+        <span className="truncate">{selectedOption?.label ?? (value || "Select")}</span>
         <ChevronDown className={cn("h-4 w-4 shrink-0 text-slate-400 transition", open ? "rotate-180 text-lime-700" : "")} aria-hidden="true" />
       </button>
       {open ? (
-        <div
-          id={listId}
-          role="listbox"
-          aria-label={label}
-          className="absolute left-0 right-0 top-full z-[100] mt-2 max-h-72 overflow-auto rounded-xl border border-slate-950/[0.08] bg-[#fbfcf7]/95 p-1.5 text-sm shadow-[0_18px_44px_rgba(15,23,42,0.13)] backdrop-blur-xl"
-        >
-          {options.map((option) => {
+        <div className="absolute left-0 right-0 top-full z-[100] mt-2 max-h-80 overflow-auto rounded-xl border border-slate-950/10 bg-[#fbfcf7] p-1.5 text-sm shadow-lg">
+          {searchable && <div className="sticky top-0 z-10 bg-[#fbfcf7] pb-1">
+            <input ref={search} type="search" aria-label={`Search ${label}`} placeholder="Type to search"
+              className="control-surface h-11 w-full px-3 text-base" value={term}
+              onChange={event => { setTerm(event.target.value); setLimit(50); }} />
+            <p role="status" className="px-2 pt-1 text-xs text-slate-600">{matches.length ? `${matches.length} options` : "No results. Try another name."}</p>
+          </div>}
+          <div id={listId} role="listbox" aria-label={label}>
+          {matches.slice(0, limit).map((option) => {
             const selected = option.value === value;
             const disabled = option.disabled ?? false;
             return (
@@ -119,10 +171,10 @@ export function FilterMenu<T extends string>({
                 onClick={() => {
                   if (disabled) return;
                   onChange(option.value);
-                  setOpen(false);
+                  close();
                 }}
                 className={cn(
-                  "flex min-h-11 w-full items-center xl:min-h-9 justify-between gap-3 rounded-lg px-3 py-2 text-left font-medium transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30",
+                  "flex min-h-11 scroll-mt-20 w-full items-center xl:min-h-9 justify-between gap-3 rounded-lg px-3 py-2 text-left font-medium transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30",
                   disabled
                     ? "cursor-not-allowed text-slate-300 opacity-60"
                     : selected
@@ -135,6 +187,8 @@ export function FilterMenu<T extends string>({
               </button>
             );
           })}
+          </div>
+          {matches.length > limit && <button type="button" className="min-h-11 w-full font-semibold" onClick={() => setLimit(limit + 50)}>Show more</button>}
         </div>
       ) : null}
     </div>
@@ -151,7 +205,12 @@ export function MobileFiltersPanel({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="mt-3 md:hidden" onKeyDown={event => {
+      if (open && event.key === "Escape") {
+        setOpen(false);
+        event.currentTarget.querySelector("button")?.focus();
+      }
+    }}>
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
@@ -200,7 +259,7 @@ export function FilterChip({
 
 export function FilterSummary({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("atp-filter-summary gap-1.5", className)}>
+    <div role="status" className={cn("atp-filter-summary gap-1.5", className)}>
       {children}
     </div>
   );

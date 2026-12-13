@@ -1,3 +1,4 @@
+import { directoryName } from "@/lib/data/search";
 import Link from "next/link";
 import { MetricCard } from "@/components/cards/MetricCard";
 import { SurfaceBadge } from "@/components/cards/SurfaceBadge";
@@ -56,7 +57,7 @@ export function PlayerProfileView({
               <Badge tone={active ? "success" : "neutral"}>{active ? "Active" : "Inactive"}</Badge>
               {profile.best_surface ? <SurfaceBadge surface={profile.best_surface} /> : null}
             </div>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950">{formatNullable(profile.player_name)}</h2>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{directoryName(profile)}</h1>
             <p className="mt-2 text-sm text-slate-500">
               Player ID {profile.player_id} - {formatNullable(profile.ioc)} - {formatNullable(profile.hand)} hand
             </p>
@@ -69,16 +70,25 @@ export function PlayerProfileView({
               <RecentFormStrip matches={recentMatches} />
             </div>
           </div>
-          <Link
-            href="/players"
-            className="inline-flex min-h-11 items-center justify-center rounded-md border xl:min-h-0 border-slate-950/[0.08] bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-lime-300 hover:bg-lime-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30"
-          >
-            Back to players
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {active && (
+              <Link prefetch={false} href={`/compare?players=${normalizePlayerId(profile.player_id)}`}
+                className="inline-flex min-h-11 items-center rounded-lg bg-slate-950 px-4 text-sm font-semibold text-white">
+                Compare player
+              </Link>
+            )}
+            <Link
+              href="/players"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center justify-center rounded-md border xl:min-h-0 border-slate-950/[0.08] bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-lime-300 hover:bg-lime-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30"
+            >
+              Back to players
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <MetricCard label="ATP rank" value={formatRanking(profile.atp_rank)} detail={`${formatNumber(profile.atp_points)} points`} />
         <MetricCard label="Elo rank" value={formatRanking(profile.elo_rank)} detail={`Elo ${formatNumber(profile.elo, 1)}`} />
         <MetricCard
@@ -89,7 +99,7 @@ export function PlayerProfileView({
         <MetricCard
           label="Predictions"
           value={formatNumber(profile.prediction_appearances)}
-          detail="Upcoming match appearances"
+          detail="Appearances in the published snapshot"
         />
         <MetricCard label="Wins / losses" value={winLossRecord} detail="Historical completed matches" />
       </section>

@@ -304,6 +304,10 @@ export default function AboutProjectPage() {
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
           A documented view of how ATP Insight turns tennis data into a usable prediction product.
         </p>
+        <nav aria-label="Project guide" className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+          <a className="rounded-full border bg-white/70 px-4 py-3" href="#pipeline">Data pipeline</a>
+          <a className="rounded-full border bg-white/70 px-4 py-3" href="#limitations">Limitations</a>
+        </nav>
       </header>
 
       <section className="space-y-6">
@@ -380,7 +384,7 @@ export default function AboutProjectPage() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section id="pipeline" className="scroll-mt-24 space-y-6">
         <SectionIntro label="Full pipeline" title="From ATP sources to a web-ready prediction layer">
           <p>
             The complete workflow is deliberately explicit: each stage has a clear role, output and boundary between
@@ -460,7 +464,7 @@ export default function AboutProjectPage() {
       </section>
 
       <section className="space-y-6">
-        <SectionIntro label="Web delivery" title="A static data-product app, hosted separately from the pipeline">
+        <SectionIntro label="Web delivery" title="A Next.js app hosted separately from the pipeline">
           <p>
             Vercel builds the frontend from the repository. The analytical workflow produces selected
             public CSVs before deployment.
@@ -521,7 +525,7 @@ export default function AboutProjectPage() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section id="limitations" className="scroll-mt-24 space-y-6">
         <SectionIntro label="Limitations" title="Transparent constraints in the current version">
           <p>
             The project is designed as a professional portfolio product, but the prediction layer remains experimental

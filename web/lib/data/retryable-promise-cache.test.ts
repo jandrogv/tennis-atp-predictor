@@ -36,3 +36,14 @@ test("evicts a rejected promise so a later call can retry", async () => {
   assert.equal(await cache.get("rankings.json", load), "loaded");
   assert.equal(calls, 2);
 });
+
+test("older rejection cannot evict a newer file version", async () => {
+  const cache = new RetryablePromiseCache();
+  let reject!: (e: Error) => void;
+  const old = cache.get("file", () => new Promise((_, fail) => { reject = fail; }), "oct");
+  const current = cache.get("file", async () => "updated", "nov");
+  reject(new Error("superseded"));
+  await assert.rejects(old);
+  assert.strictEqual(cache.get("file", async () => "stale", "nov"), current);
+  assert.equal(await current, "updated");
+});

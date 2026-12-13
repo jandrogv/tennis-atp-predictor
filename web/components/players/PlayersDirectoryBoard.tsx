@@ -1,5 +1,9 @@
 "use client";
 
+import { unpackRows, type ColumnRows } from "@/lib/data/columns";
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { directoryName, searchKey } from "@/lib/data/search";
+import { parseCsv } from "@/lib/data/csv-parser";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
@@ -19,68 +23,50 @@ type PreparedPlayer = PlayerDirectoryEntry & {
 };
 
 export function PlayersDirectoryBoard({
-  players,
+  data,
   totalPlayerCount
 }: {
-  players: PlayerDirectoryEntry[];
+  data: ColumnRows<PlayerDirectoryEntry>;
   totalPlayerCount: number;
 }) {
-  const [query, setQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState<ActiveFilter>("active");
-  const [country, setCountry] = useState("all");
-  const [surface, setSurface] = useState("all");
-  const [pageSize, setPageSize] = useState<PageSizeValue>("100");
-  const [page, setPage] = useState(1);
+  const players = useMemo(() => unpackRows(data), [data]);
+  const [query, setQuery] = useQueryValue<string>("q", "", undefined, true);
+  const [activeFilter, setActiveFilter] = useQueryValue<ActiveFilter>("status", "active", ["active", "all"], true);
+  const [country, setCountry] = useQueryValue<string>("country", "all", undefined, true);
+  const [surface, setSurface] = useQueryValue<string>("surface", "all", undefined, true);
+  const [pageSize, setPageSize] = useQueryValue<PageSizeValue>("size", "100", ["25", "50", "100"], true);
+  const [pageValue, setPageValue] = useQueryValue<string>("page", "1");
+  const setPage = (next: number) => setPageValue(String(next));
   const [allPlayers, setAllPlayers] = useState<PlayerDirectoryEntry[] | null>(null);
-  const [isLoadingAllPlayers, setIsLoadingAllPlayers] = useState(false);
-  const [allPlayersError, setAllPlayersError] = useState("");
+  const [failed, setFailed] = useState(false);
   const deferredQuery = useDeferredValue(query);
+  const pending = activeFilter === "all" && !allPlayers;
 
   useEffect(() => {
-    if (activeFilter !== "all" || allPlayers || isLoadingAllPlayers) {
-      return;
-    }
-
-    let isCancelled = false;
-    setIsLoadingAllPlayers(true);
-    setAllPlayersError("");
-
-    fetch("/data/web_players_directory.csv")
+    if (!pending || failed) return;
+    const controller = new AbortController();
+    fetch("/data/web_players_directory.csv", { signal: controller.signal })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Could not load player directory (${response.status})`);
-        }
+        if (!response.ok) throw new Error("Directory unavailable");
         return response.text();
       })
       .then((csv) => {
-        if (!isCancelled) {
-          setAllPlayers(parsePlayerDirectoryCsv(csv));
-        }
+        if (controller.signal.aborted) return;
+        const rows = parseCsv(csv) as PlayerDirectoryEntry[];
+        if (!rows.length || rows.some(row => !row.player_id || typeof row.player_name !== "string")) throw new Error("Incomplete directory");
+        setAllPlayers(rows);
       })
-      .catch((error) => {
-        if (!isCancelled) {
-          setAllPlayersError(error instanceof Error ? error.message : "Could not load all players.");
-        }
-      })
-      .finally(() => {
-        if (!isCancelled) {
-          setIsLoadingAllPlayers(false);
-        }
-      });
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [activeFilter, allPlayers, isLoadingAllPlayers]);
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, [pending, failed]);
 
   const sourcePlayers = activeFilter === "all" && allPlayers ? allPlayers : players;
-
   const preparedPlayers = useMemo<PreparedPlayer[]>(
     () =>
       sourcePlayers
         .map((player) => ({
           ...player,
-          searchText: player.player_name.toLowerCase()
+          searchText: searchKey(player.player_name) + " " + player.player_id
         }))
         .sort(comparePlayers),
     [sourcePlayers]
@@ -90,7 +76,7 @@ export function PlayersDirectoryBoard({
   const surfaces = useMemo(() => buildOptions(preparedPlayers.map((player) => player.best_surface)), [preparedPlayers]);
 
   const filteredPlayers = useMemo(() => {
-    const normalizedQuery = deferredQuery.trim().toLowerCase();
+    const normalizedQuery = searchKey(deferredQuery);
     return preparedPlayers
       .filter((player) => activeFilter === "all" || isActive(player))
       .filter((player) => country === "all" || player.country === country)
@@ -98,29 +84,19 @@ export function PlayersDirectoryBoard({
       .filter((player) => !normalizedQuery || player.searchText.includes(normalizedQuery));
   }, [activeFilter, country, deferredQuery, preparedPlayers, surface]);
 
-  const activeCount = useMemo(() => preparedPlayers.filter(isActive).length, [preparedPlayers]);
   const pageSizeNumber = Number(pageSize);
   const totalPages = Math.max(1, Math.ceil(filteredPlayers.length / pageSizeNumber));
+  const page = Math.max(1, Math.min(Number.parseInt(pageValue, 10) || 1, totalPages));
   const visiblePlayers = useMemo(() => {
     const safePage = Math.min(page, totalPages);
     const start = (safePage - 1) * pageSizeNumber;
     return filteredPlayers.slice(start, start + pageSizeNumber);
   }, [filteredPlayers, page, pageSizeNumber, totalPages]);
 
-  useEffect(() => {
-    setPage(1);
-  }, [activeFilter, country, pageSize, query, surface]);
-
-  useEffect(() => {
-    setPage((currentPage) => Math.min(currentPage, totalPages));
-  }, [totalPages]);
-
   const activeFilterCount = [
-    activeFilter !== "active",
     country !== "all",
     surface !== "all",
-    pageSize !== "100",
-    query.trim() !== ""
+    pageSize !== "100"
   ].filter(Boolean).length;
   const secondaryFilters = (
     <>
@@ -142,16 +118,16 @@ export function PlayersDirectoryBoard({
   return (
     <div className="space-y-5">
       <section className="atp-filter-panel">
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="mb-4 hidden gap-3 sm:flex sm:items-start sm:justify-between">
           <div>
             <h2 className="text-base font-semibold text-slate-950">Directory filters</h2>
-            <p className="text-sm text-slate-500">Search active players first, or load the compact full directory on demand.</p>
+            <p className="text-sm text-slate-500">Choose All to search {formatNumber(totalPlayerCount)} past and present players.</p>
           </div>
-          <FilterSummary>
+          {!pending && <FilterSummary>
             <strong className="text-slate-950">{formatNumber(filteredPlayers.length)}</strong> matching players
-          </FilterSummary>
+          </FilterSummary>}
         </div>
-        <div className="grid gap-3 lg:grid-cols-[minmax(260px,1fr)_180px] lg:items-end">
+        <div className="grid gap-3 grid-cols-[minmax(0,1fr)_7rem] lg:grid-cols-[minmax(260px,1fr)_180px] items-end">
           <FilterSearch value={query} onChange={setQuery} placeholder="Search player" label="Player search" />
           <SelectFilter
             label="Status"
@@ -160,7 +136,7 @@ export function PlayersDirectoryBoard({
               ["active", "Active"],
               ["all", "All"]
             ]}
-            onChange={(value) => setActiveFilter(value as ActiveFilter)}
+            onChange={(value) => { setFailed(false); setActiveFilter(value as ActiveFilter); }}
             includeAllOption={false}
           />
         </div>
@@ -168,17 +144,17 @@ export function PlayersDirectoryBoard({
         <MobileFiltersPanel activeCount={activeFilterCount}>{secondaryFilters}</MobileFiltersPanel>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-950/[0.06] pt-4 text-sm text-slate-500">
           <div className="flex flex-wrap items-center gap-2">
-            <FilterSummary>
+            {!pending && <FilterSummary>
               Showing <strong className="text-slate-950">{visiblePlayers.length}</strong> of <strong className="text-slate-950">{filteredPlayers.length}</strong>
-            </FilterSummary>
+            </FilterSummary>}
             <FilterChip>{activeFilter === "active" ? "Active players" : "All players"}</FilterChip>
-            <span className="text-sm text-slate-500">
-              Initial active payload: <strong className="text-slate-950">{activeCount}</strong> / <strong className="text-slate-950">{formatNumber(totalPlayerCount)}</strong>
-            </span>
+            {country !== "all" && <FilterChip>{country}</FilterChip>}
+            {surface !== "all" && <FilterChip>{surface}</FilterChip>}
           </div>
           <FilterReset
             onClick={() => {
               setQuery("");
+              setFailed(false);
               setActiveFilter("active");
               setCountry("all");
               setSurface("all");
@@ -189,18 +165,15 @@ export function PlayersDirectoryBoard({
         </div>
       </section>
 
-      {isLoadingAllPlayers ? (
-        <div className="rounded-xl border border-slate-950/[0.06] bg-white/[0.56] p-4 text-sm text-slate-500 shadow-card">
-          Loading the compact full player directory...
+      {pending ? (
+        <div className="atp-panel p-5 text-sm" role="status">
+          {failed ? <>Could not load all players. <button className="font-semibold underline" onClick={() => setFailed(false)}>Try again</button></>
+            : "Loading the full player directory…"}
         </div>
-      ) : null}
-
-      {allPlayersError ? <EmptyState title="Could not load all players" description={allPlayersError} /> : null}
-
-      {visiblePlayers.length > 0 ? (
+      ) : visiblePlayers.length > 0 ? (
         <>
           <div className="atp-table-shell">
-            <div className="overflow-x-auto">
+            <div id="directory-table" className="overflow-x-auto scroll-mt-24" tabIndex={0} role="region" aria-label="Player directory">
               <table className="atp-table">
                 <thead className="text-left">
                   <tr>
@@ -219,8 +192,8 @@ export function PlayersDirectoryBoard({
                   {visiblePlayers.map((player) => (
                     <tr key={player.player_id} className="align-top transition hover:bg-lime-50/35">
                       <td className="whitespace-nowrap px-4 py-3">
-                        <Link href={`/players/${player.player_id}`} className="inline-flex min-h-11 items-center font-semibold text-slate-950 underline decoration-lime-300/0 xl:min-h-0 underline-offset-4 transition hover:text-court-grass hover:decoration-lime-400">
-                          <DataValue value={player.player_name} />
+                        <Link prefetch={false} href={`/players/${player.player_id}`} className="inline-flex min-h-11 items-center font-semibold text-slate-950 underline decoration-lime-300/0 xl:min-h-0 underline-offset-4 transition hover:text-court-grass hover:decoration-lime-400">
+                          <DataValue value={directoryName(player)} />
                         </Link>
                         <p className="text-xs text-slate-400">ID <DataValue value={player.player_id} /></p>
                       </td>
@@ -255,7 +228,10 @@ export function PlayersDirectoryBoard({
               </table>
             </div>
           </div>
-          <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} />
+          <PaginationControls page={page} totalPages={totalPages} onPageChange={(next) => {
+            setPage(next);
+            document.getElementById("directory-table")?.focus();
+          }} />
         </>
       ) : (
         <EmptyState title="No players match these filters" description="Try another search, country or surface filter." />
@@ -361,53 +337,4 @@ function RecentRecordCell({ value }: { value: string }) {
       <span className="ml-1 text-[10px] font-medium uppercase text-slate-400">W-L</span>
     </td>
   );
-}
-
-function parsePlayerDirectoryCsv(csv: string): PlayerDirectoryEntry[] {
-  const lines = csv.trim().split(/\r?\n/);
-  if (lines.length <= 1) {
-    return [];
-  }
-
-  const headers = parseCsvLine(lines[0]);
-  return lines.slice(1).map((line) => {
-    const values = parseCsvLine(line);
-    return headers.reduce<Record<string, string>>((row, header, index) => {
-      row[header] = values[index] ?? "";
-      return row;
-    }, {}) as PlayerDirectoryEntry;
-  });
-}
-
-function parseCsvLine(line: string): string[] {
-  const values: string[] = [];
-  let current = "";
-  let inQuotes = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index];
-    const nextChar = line[index + 1];
-
-    if (char === '"' && inQuotes && nextChar === '"') {
-      current += '"';
-      index += 1;
-      continue;
-    }
-
-    if (char === '"') {
-      inQuotes = !inQuotes;
-      continue;
-    }
-
-    if (char === "," && !inQuotes) {
-      values.push(current);
-      current = "";
-      continue;
-    }
-
-    current += char;
-  }
-
-  values.push(current);
-  return values;
 }

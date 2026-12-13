@@ -51,12 +51,16 @@ export function getDrawStageWindow(stages: number[], selectedIndex: number, limi
   return stages.slice(start, start + size);
 }
 
+function tournamentSearchKey(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+}
+
 export function filterTournaments(tournaments: TournamentDetail[], filters: TournamentFilters): TournamentDetail[] {
-  const normalizedQuery = filters.query.trim().toLowerCase();
+  const normalizedQuery = tournamentSearchKey(filters.query);
   return tournaments
     .filter((tournament) => filters.surface === "all" || tournament.surface === filters.surface)
     .filter((tournament) => filters.year === "all" || tournament.year === filters.year)
-    .filter((tournament) => !normalizedQuery || tournament.tournament_name.toLowerCase().includes(normalizedQuery))
+    .filter((tournament) => !normalizedQuery || tournamentSearchKey([tournament.tournament_name, tournament.location, tournament.country].join(" ")).includes(normalizedQuery))
     .sort(compareTournaments);
 }
 

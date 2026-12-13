@@ -23,6 +23,7 @@ export function RankingMovement({ value, suffix = "" }: { value: string | number
       )}
       title={`${movedUp ? "Up" : "Down"} ${formatNumber(Math.abs(movement))}${suffix}`}
     >
+      <span className="sr-only">{movedUp ? "Up " : "Down "}</span>
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       {formatNumber(Math.abs(movement))}{suffix}
     </span>

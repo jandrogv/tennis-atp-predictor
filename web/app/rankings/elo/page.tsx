@@ -1,5 +1,6 @@
 import { createPageMetadata, staticPageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
+import { packRows } from "@/lib/data/columns";
 import { EloRankingsBoard } from "@/components/rankings/EloRankingsBoard";
 import { MetricCard } from "@/components/cards/MetricCard";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -20,13 +21,13 @@ export default async function EloRankingsPage() {
       <PageHeader
         title="Elo rankings"
       />
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="atp-summary">
         <MetricCard label="Overall Elo coverage" value={formatNumber(playersWithOverallElo)} detail="Players with general rating" />
         <MetricCard label="Hard court ratings" value={formatNumber(playersWithHard)} detail="Surface-specific entries" />
         <MetricCard label="Clay court ratings" value={formatNumber(playersWithClay)} detail="Surface-specific entries" />
         <MetricCard label="Grass court ratings" value={formatNumber(playersWithGrass)} detail="Surface-specific entries" />
       </section>
-      <EloRankingsBoard rankings={rankings} />
+      <EloRankingsBoard data={packRows(rankings)} />
     </div>
   );
 }

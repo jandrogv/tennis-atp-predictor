@@ -1,3 +1,4 @@
+import { packRows } from "@/lib/data/columns";
 import { createPageMetadata, staticPageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { AtpRankingsBoard } from "@/components/rankings/AtpRankingsBoard";
@@ -15,7 +16,7 @@ export default async function AtpRankingsPage() {
         title="ATP official rankings"
       />
       <AtpRankingsBoard
-        initialRankings={snapshot.rankings}
+        data={packRows(snapshot.rankings)}
         rankingDates={snapshot.dates}
         initialDate={snapshot.selectedDate}
       />

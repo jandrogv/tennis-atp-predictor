@@ -45,11 +45,12 @@ export function RankingTypeTabs<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-full border border-slate-950/[0.06] bg-white/45 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]">
+    <div className="atp-ranking-tabs inline-flex flex-wrap gap-1 rounded-full border border-slate-950/[0.06] bg-white/45 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]">
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
+          aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
             "min-h-11 rounded-full px-3 py-1.5 text-sm font-semibold xl:min-h-0 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30",

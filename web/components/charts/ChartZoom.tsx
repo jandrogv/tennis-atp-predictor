@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Maximize2, X } from "lucide-react";
 
@@ -68,6 +68,7 @@ function ChartZoomModal({
   onClose: () => void;
   children: ReactNode;
 }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -79,41 +80,36 @@ function ChartZoomModal({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
+    const modal = dialog.current;
+    const trigger = document.activeElement;
+    modal?.showModal();
     return () => {
+      modal?.close();
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
     };
-  }, [onClose, open]);
+  }, [open]);
 
   if (!open || typeof document === "undefined") {
     return null;
   }
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
-    >
-      <section
+    <dialog
+        ref={dialog}
         role="dialog"
+        onCancel={event => { event.preventDefault(); onClose(); }}
+        onClick={event => {
+          if (event.target !== event.currentTarget) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
+        }}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="max-h-[85vh] w-full max-w-6xl overflow-y-auto rounded-2xl border border-white/40 bg-[#f8faf5] shadow-2xl shadow-slate-950/30"
+        className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-6xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm overflow-y-auto rounded-2xl border border-white/40 bg-[#f8faf5] shadow-2xl shadow-slate-950/30"
       >
-        <div className="flex flex-col gap-4 border-b border-slate-950/[0.06] bg-white/65 p-5 backdrop-blur sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-950/[0.06] bg-white/65 p-5 backdrop-blur sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 id={titleId} className="text-xl font-semibold tracking-tight text-slate-950">
@@ -128,16 +124,14 @@ function ChartZoomModal({
           <button
             type="button"
             onClick={onClose}
-            autoFocus
             aria-label="Close expanded chart"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-950/[0.08] bg-white/80 text-slate-600 shadow-sm transition hover:border-lime-300 hover:bg-lime-50/70 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/45 focus-visible:ring-offset-2"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-950/[0.08] bg-white/80 text-slate-600 shadow-sm transition hover:border-lime-300 hover:bg-lime-50/70 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/45 focus-visible:ring-offset-2"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
         <div className="p-5">{children}</div>
-      </section>
-    </div>,
+    </dialog>,
     document.body
   );
 }

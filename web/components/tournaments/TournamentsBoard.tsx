@@ -1,6 +1,7 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { useDeferredValue, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { EmptyState } from "@/components/EmptyState";
 import { FilterMenu, FilterReset, FilterSearch, FilterSummary } from "@/components/filters";
@@ -17,8 +18,8 @@ import {
 import imageManifest from "@/public/images/tournaments/courts/manifest.json";
 
 export function TournamentsBoard({ tournaments, currentDate }: { tournaments: TournamentDetail[]; currentDate: string }) {
-  const [query, setQuery] = useState("");
-  const [surface, setSurface] = useState("all");
+  const [query, setQuery] = useQueryValue<string>("q", "");
+  const [surface, setSurface] = useQueryValue<string>("surface", "all");
   const searchParams = useSearchParams();
   const currentYear = currentDate.slice(0, 4);
   const year = resolveTournamentYear(searchParams.get("year"), currentDate);
@@ -43,10 +44,10 @@ export function TournamentsBoard({ tournaments, currentDate }: { tournaments: To
   const seasonMissing = year !== "all" && !tournaments.some((tournament) => tournament.year === year);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-6">
       <section className="rounded-xl border border-slate-950/[0.06] bg-white/42 p-4 shadow-[0_12px_32px_rgba(15,23,42,0.035)]">
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(19rem,1fr)_10rem_10rem_auto_auto] xl:items-end">
-          <FilterSearch value={query} onChange={setQuery} placeholder="Search tournament" label="Tournament search" />
+          <FilterSearch value={query} onChange={setQuery} placeholder="Search tournament" label="Tournament or city" />
           <FilterSelect label="Year" value={year} options={years} onChange={setYear} />
           <FilterSelect label="Surface" value={surface} options={surfaces} onChange={setSurface} />
           <FilterSummary>

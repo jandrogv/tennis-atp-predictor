@@ -32,7 +32,7 @@ const navGroups: NavGroup[] = [
       {
         title: "Compare",
         href: "/compare",
-        description: "Compare two players across ranking, Elo and recent performance context."
+        description: "Compare up to three players by ranking, Elo and recent form."
       },
       {
         title: "Players",

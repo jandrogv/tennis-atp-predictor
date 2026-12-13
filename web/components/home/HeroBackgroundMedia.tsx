@@ -1,113 +1,56 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/components/ui/utils";
 
 const HERO_POSTER = "/assets/home-motion/hero-court-poster.webp";
 const HERO_VIDEO = "/assets/home-motion/hero-court-ping-pong.mp4";
 
 export function HeroBackgroundMedia() {
-  const [isVideoReady, setIsVideoReady] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const ref = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) {
-      return;
-    }
-
-    let disposed = false;
-    let frameRequestId: number | null = null;
-    let fallbackFrameId: number | null = null;
-    let frameCheckPending = false;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
-      video.pause();
-      return;
-    }
-
-    const revealVideo = () => {
-      if (!disposed) {
-        setIsVideoReady(true);
-      }
-    };
-
-    const confirmDecodedFrame = () => {
-      if (frameCheckPending || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+    const video = ref.current;
+    if (!video) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    function sync() {
+      if (!video) return;
+      if (reduced.matches || paused || !visible || document.hidden) {
+        video.pause();
         return;
       }
-      frameCheckPending = true;
-
-      if (typeof video.requestVideoFrameCallback === "function") {
-        frameRequestId = video.requestVideoFrameCallback(() => {
-          frameCheckPending = false;
-          revealVideo();
-        });
-        return;
-      }
-
-      fallbackFrameId = window.requestAnimationFrame(() => {
-        frameCheckPending = false;
-        revealVideo();
-      });
-    };
-
-    const keepPosterVisible = () => {
-      setIsVideoReady(false);
-    };
-
-    video.addEventListener("loadeddata", confirmDecodedFrame);
-    video.addEventListener("playing", confirmDecodedFrame);
-    video.addEventListener("error", keepPosterVisible);
-
-    void video.play().then(confirmDecodedFrame).catch(keepPosterVisible);
-
+      if (!video.hasAttribute("src")) video.src = HERO_VIDEO;
+      void video.play().catch(() => setPlaying(false));
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
     return () => {
-      disposed = true;
-      if (frameRequestId !== null && typeof video.cancelVideoFrameCallback === "function") {
-        video.cancelVideoFrameCallback(frameRequestId);
-      }
-      if (fallbackFrameId !== null) {
-        window.cancelAnimationFrame(fallbackFrameId);
-      }
-      video.removeEventListener("loadeddata", confirmDecodedFrame);
-      video.removeEventListener("playing", confirmDecodedFrame);
-      video.removeEventListener("error", keepPosterVisible);
+      observer.disconnect();
+      reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      video.pause();
     };
-  }, []);
+  }, [paused]);
 
   return (
-    <div
-      className="pointer-events-none absolute inset-0 bg-[#365246] bg-cover bg-[position:center_55%]"
-      style={{ backgroundImage: `url(${HERO_POSTER})` }}
-      aria-hidden="true"
-    >
-      <img
-        src={HERO_POSTER}
-        alt=""
-        fetchPriority="high"
-        decoding="sync"
-        className={cn(
-          "absolute inset-0 h-full w-full object-cover object-[center_55%] transition-[opacity,transform] duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none",
-          isVideoReady ? "scale-[1.008] opacity-0" : "scale-100 opacity-100"
-        )}
-      />
-      <video
-        ref={videoRef}
-        className={cn(
-          "absolute inset-0 h-full w-full object-cover object-[center_55%] opacity-0 transition-opacity duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          isVideoReady ? "opacity-100" : "opacity-0"
-        )}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster={HERO_POSTER}
-      >
-        <source src={HERO_VIDEO} type="video/mp4" />
-      </video>
-    </div>
+    <>
+      <div className="pointer-events-none absolute inset-0 bg-slate-950" aria-hidden="true">
+        <img src={HERO_POSTER} alt="" fetchPriority="high" decoding="sync" className="absolute inset-0 h-full w-full object-cover object-[center_55%]" />
+        <video ref={ref} muted playsInline loop preload="none" poster={HERO_POSTER}
+          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          className={`absolute inset-0 h-full w-full object-cover object-[center_55%] transition-opacity duration-700 motion-reduce:hidden ${playing || paused ? "opacity-100" : "opacity-0"}`} />
+      </div>
+      {(playing || paused) && (
+        <button type="button" className="absolute bottom-5 right-5 z-20 min-h-11 rounded-full border border-white/30 bg-slate-950/75 px-4 text-xs font-medium text-white motion-reduce:hidden"
+          onClick={() => setPaused(!paused)}>{paused ? "Play video" : "Pause video"}</button>
+      )}
+    </>
   );
 }

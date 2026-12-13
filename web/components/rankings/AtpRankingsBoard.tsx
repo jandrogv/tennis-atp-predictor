@@ -1,5 +1,9 @@
 "use client";
 
+import { unpackRows, type ColumnRows } from "@/lib/data/columns";
+import { useQueryValue } from "@/components/filters/useQueryValue";
+import { searchKey } from "@/lib/data/search";
+import { useRankingPage } from "./RankingPages";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
@@ -17,35 +21,41 @@ import { parseCsv } from "@/lib/data/csv-parser";
 type SortKey = "atp_rank" | "rank_change" | "player" | "country" | "age" | "points" | "points_change";
 
 export function AtpRankingsBoard({
-  initialRankings,
+  data,
   rankingDates,
   initialDate
 }: {
-  initialRankings: AtpRankingTableRow[];
+  data: ColumnRows<AtpRankingTableRow>;
   rankingDates: string[];
   initialDate: string;
 }) {
-  const [query, setQuery] = useState("");
-  const [topN, setTopN] = useState<TopNValue>("25");
-  const [sortKey, setSortKey] = useState<SortKey>("atp_rank");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-  const [selectedDate, setSelectedDate] = useState(initialDate);
+  const initialRankings = useMemo(() => unpackRows(data), [data]);
+  const [query, setQuery] = useQueryValue<string>("q", "", undefined, true);
+  const [topN, setTopN] = useQueryValue<TopNValue>("rows", "25", ["10", "25", "50", "all"], true);
+  const [sortKey, setSortKey] = useQueryValue<SortKey>("sort", "atp_rank", ["atp_rank", "rank_change", "player", "country", "age", "points", "points_change"], true);
+  const [sortDirection, setSortDirection] = useQueryValue<"asc" | "desc">("order", "asc", ["asc", "desc"], true);
+  const [selectedDate, setSelectedDate] = useQueryValue<string>("date", initialDate, rankingDates, true);
   const [rankings, setRankings] = useState(initialRankings);
   const [loadingDate, setLoadingDate] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const cacheRef = useRef(new Map<string, AtpRankingTableRow[]>([[initialDate, initialRankings]]));
   const requestRef = useRef<AbortController | null>(null);
 
-  useEffect(() => () => requestRef.current?.abort(), []);
+  useEffect(() => {
+    loadDate(selectedDate);
+    return () => requestRef.current?.abort();
+  }, [selectedDate]);
 
   const rows = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = searchKey(query);
     const filtered = deduplicateByPlayerAndDate(rankings)
-      .filter((player) => !normalizedQuery || player.player_name.toLowerCase().includes(normalizedQuery))
+      .filter((player) => !normalizedQuery || searchKey(player.player_name).includes(normalizedQuery) || player.player_id?.includes(normalizedQuery))
       .sort((a, b) => compareRankings(a, b, sortKey, sortDirection));
     const limit = topN === "all" ? filtered.length : Number(topN);
     return filtered.slice(0, limit);
   }, [query, rankings, selectedDate, sortDirection, sortKey, topN]);
+
+  const { items, controls, range } = useRankingPage(rows);
 
   return (
     <div className="space-y-6">
@@ -55,15 +65,15 @@ export function AtpRankingsBoard({
             <p className="text-sm font-semibold text-slate-950">Ranking snapshot</p>
             <p className="mt-1 text-sm text-slate-500">Select a date and scan the official ATP ranking table.</p>
           </div>
-          <div className="grid gap-3 md:grid-cols-[minmax(220px,1fr)_180px_160px] xl:min-w-[650px]">
+          <div className="grid grid-cols-[minmax(0,1fr)_7rem] gap-3 max-md:[&>label]:col-span-2 md:grid-cols-[minmax(220px,1fr)_180px_160px] xl:min-w-[650px]">
             <SearchInput value={query} onChange={setQuery} />
-            <DateSelect value={selectedDate} dates={rankingDates} onChange={handleDateChange} />
+            <DateSelect value={selectedDate} dates={rankingDates} onChange={setSelectedDate} />
             <TopNSelect value={topN} onChange={setTopN} />
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
           <FilterSummary>
-            Showing <strong className="text-slate-950">{rows.length}</strong> players
+            Showing <strong className="text-slate-950">{range}</strong> players
           </FilterSummary>
           <FilterChip>{formatDate(selectedDate)}</FilterChip>
         </div>
@@ -76,8 +86,8 @@ export function AtpRankingsBoard({
         </div>
       ) : rows.length > 0 ? (
         <div className="atp-table-shell">
-          <div className="overflow-x-auto">
-            <table className="atp-table">
+          <div id="ranking-table" className="overflow-x-auto scroll-mt-24" tabIndex={0} role="region" aria-label="Rankings">
+            <table className="atp-table atp-rankings">
               <thead className="text-left">
                 <tr>
                   <SortableHeader label="Rank" sortKey="atp_rank" active={sortKey} direction={sortDirection} onSort={handleSort} align="center" />
@@ -90,7 +100,7 @@ export function AtpRankingsBoard({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {rows.map((player) => {
+                {items.map((player) => {
                   const topTen = (toNumber(player.atp_rank) ?? 99999) <= 10;
                   return (
                     <tr
@@ -116,6 +126,7 @@ export function AtpRankingsBoard({
                         <div>
                           {hasValue(player.player_id) ? (
                             <Link
+                              prefetch={false}
                               href={getPlayerProfilePath(player.player_id)}
                               className="inline-flex min-h-11 items-center font-semibold text-slate-950 underline decoration-lime-300/0 xl:min-h-0 underline-offset-4 transition hover:text-court-grass hover:decoration-lime-400"
                             >
@@ -124,6 +135,7 @@ export function AtpRankingsBoard({
                           ) : (
                             <p className="font-semibold text-slate-950"><DataValue value={player.player_name} /></p>
                           )}
+                          <p className="text-xs font-medium text-slate-700 md:hidden">{formatNumber(player.atp_points)} pts</p>
                           <p className="text-xs text-slate-400">ID <DataValue value={player.player_id} /></p>
                         </div>
                       </td>
@@ -146,12 +158,16 @@ export function AtpRankingsBoard({
               </tbody>
             </table>
           </div>
+          {controls}
         </div>
       ) : (
+        <div className="text-center" role="status">
         <EmptyState
           title={loadError ? "Could not load this ranking snapshot" : "No ATP ranking rows found"}
           description={loadError ?? "Try another ranking date, player search or Top N value."}
         />
+        {loadError && <button className="mt-3 min-h-11 rounded-lg border bg-white px-5 font-semibold" onClick={() => loadDate(selectedDate)}>Retry</button>}
+        </div>
       )}
     </div>
   );
@@ -165,8 +181,7 @@ export function AtpRankingsBoard({
     setSortDirection("asc");
   }
 
-  function handleDateChange(nextDate: string) {
-    setSelectedDate(nextDate);
+  function loadDate(nextDate: string) {
     setLoadError(null);
     const cached = cacheRef.current.get(nextDate);
     if (cached) {
@@ -188,11 +203,13 @@ export function AtpRankingsBoard({
         return response.text();
       })
       .then((text) => {
+        if (controller.signal.aborted) return;
         const loaded = parseCsv(text) as AtpRankingTableRow[];
         cacheRef.current.set(nextDate, loaded);
         setRankings(loaded);
       })
       .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
         if (error instanceof DOMException && error.name === "AbortError") return;
         setLoadError("The selected date could not be loaded. Choose another ranking snapshot and try again.");
       })
@@ -239,7 +256,7 @@ function SortableHeader({
   align?: "left" | "center";
 }) {
   return (
-    <th className={`px-4 py-3 ${align === "center" ? "text-center" : ""}`}>
+    <th aria-sort={active === sortKey ? (direction === "asc" ? "ascending" : "descending") : undefined} className={`px-4 py-3 ${align === "center" ? "text-center" : ""}`}>
       <button
         type="button"
         onClick={() => onSort(sortKey)}

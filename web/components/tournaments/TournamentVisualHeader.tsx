@@ -22,7 +22,7 @@ export function TournamentVisualHeader({
   const image = getTournamentImage(tournament, imageManifest as TournamentImageManifest);
   const currentDate = new Date().toISOString().slice(0, 10);
   const status = getTournamentStatus(tournament, currentDate);
-  const location = [tournament.location, tournament.country].filter(hasValue).join(", ");
+  const location = [tournament.location?.replace(/,\s*$/, ""), tournament.country].filter(hasValue).join(", ");
   const metadata = [
     { label: "Prize money", value: tournament.prize_money },
     { label: "Draw size", value: tournament.draw_size },

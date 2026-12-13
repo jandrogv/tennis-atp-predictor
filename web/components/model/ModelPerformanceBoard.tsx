@@ -106,11 +106,11 @@ export function ModelPerformanceBoard({
   );
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-8">
       <ModelOverview summary={summary} selectedModel={selectedModel} />
 
       {includesPostMatchElo ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-slate-700" role="note">
+        <div className="rounded-xl border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 p-5 text-sm leading-6 text-slate-700" role="note">
           <p className="font-semibold text-slate-950">Legacy evaluation — experimental results</p>
           <p className="mt-1">
             These scores include Elo inputs calculated after the match result. The same holdout was used for model

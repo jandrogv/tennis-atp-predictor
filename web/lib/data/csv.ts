@@ -9,18 +9,17 @@ export type { CsvRow } from "@/lib/data/csv-parser";
 const DATA_DIR = path.join(process.cwd(), "public", "data");
 const dataFileCache = new RetryablePromiseCache();
 
-export async function readCsv<T>(fileName: string): Promise<T[]> {
-  return dataFileCache.get(`csv:${fileName}`, async () => {
-    const filePath = path.join(DATA_DIR, fileName);
-    const text = await fs.readFile(filePath, "utf-8");
-    return parseCsv(text) as T[];
-  });
+async function readFile<T>(name: string, format: string, parse: (text: string) => T): Promise<T> {
+  const file = path.join(DATA_DIR, name);
+  const stat = await fs.stat(file, { bigint: true });
+  const version = [stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].join(":");
+  return dataFileCache.get(`${format}:${name}`, async () => parse(await fs.readFile(file, "utf-8")), version);
 }
 
-export async function readJson<T>(fileName: string): Promise<T> {
-  return dataFileCache.get(`json:${fileName}`, async () => {
-    const filePath = path.join(DATA_DIR, fileName);
-    const text = await fs.readFile(filePath, "utf-8");
-    return JSON.parse(text) as T;
-  });
+export function readCsv<T>(fileName: string): Promise<T[]> {
+  return readFile(fileName, "csv", text => parseCsv(text) as T[]);
+}
+
+export function readJson<T>(fileName: string): Promise<T> {
+  return readFile(fileName, "json", text => JSON.parse(text) as T);
 }

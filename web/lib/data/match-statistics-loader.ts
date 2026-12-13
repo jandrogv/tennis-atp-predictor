@@ -51,7 +51,7 @@ export const loadCurrentYearMatchStatistics = browserLoader.load;
 export const getMatchStatisticsById = browserLoader.getById;
 export const getMatchStatisticsByIds = browserLoader.getByIds;
 
-function validateMatchStatisticsFile(value: unknown, currentYear: number): MatchStatisticsCurrentFile {
+export function validateMatchStatisticsFile(value: unknown, currentYear: number): MatchStatisticsCurrentFile {
   if (!isRecord(value)) throw new Error("Match statistics payload is not an object");
   if (value.schemaVersion !== 1) throw new Error(`Unsupported match statistics schema ${String(value.schemaVersion)}`);
   if (value.year !== currentYear) throw new Error(`Match statistics payload has year ${String(value.year)}; expected ${currentYear}`);

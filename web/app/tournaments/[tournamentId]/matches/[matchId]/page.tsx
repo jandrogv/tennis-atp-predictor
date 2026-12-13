@@ -13,7 +13,7 @@ export async function generateMetadata({
   const resolvedParams = await params;
   const [tournaments, match] = await Promise.all([
     getTournamentDetails(),
-    getCurrentMatchStatisticsById(resolvedParams.matchId)
+    getCurrentMatchStatisticsById(resolvedParams.matchId).catch(() => undefined)
   ]);
   const tournament = tournaments.find(
     (row) => row.tournament_slug === resolvedParams.tournamentId || row.tournament_id === resolvedParams.tournamentId
@@ -49,11 +49,15 @@ export default async function TournamentMatchStatisticsPage({
   );
   if (!tournament) notFound();
 
+  // Project one match from the same server-side index used by metadata.
+  const record = await getCurrentMatchStatisticsById(resolvedParams.matchId).catch(() => null);
+
   return (
     <TournamentMatchStatisticsDetail
       tournamentId={tournament.tournament_slug}
       tournamentName={tournament.tournament_name}
-      matchId={resolvedParams.matchId}
+      loadFailed={record === null}
+      record={record?.tournament.slug === tournament.tournament_slug ? record : undefined}
     />
   );
 }

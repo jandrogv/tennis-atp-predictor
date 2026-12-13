@@ -57,7 +57,7 @@ export function PrivacyNotice() {
       role="region"
       aria-labelledby="privacy-notice-title"
       aria-describedby="privacy-notice-description"
-      className="fixed inset-x-4 bottom-4 z-[80] mx-auto max-w-2xl rounded-xl border border-slate-950/[0.10] bg-[rgba(248,250,245,0.96)] p-4 shadow-[0_20px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl sm:p-5"
+      className="fixed inset-x-4 bottom-4 z-[80] max-h-[calc(100dvh-2rem)] overflow-y-auto mx-auto max-w-2xl rounded-xl border border-slate-950/[0.10] bg-[rgba(248,250,245,0.96)] p-4 shadow-[0_20px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl sm:p-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>

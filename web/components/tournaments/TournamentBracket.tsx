@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useQueryValue } from "@/components/filters/useQueryValue";
 import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, Minimize2 } from "lucide-react";
 import { FilterMenu, type FilterOption } from "@/components/filters";
@@ -31,7 +32,9 @@ const STAGE_LABELS: Record<number, string> = {
 
 export function TournamentBracket({ matches }: { matches: TournamentMatch[] }) {
   const bracket = useMemo(() => buildBracketData(matches), [matches]);
-  const [selectedDepth, setSelectedDepth] = useState(() => Math.min(bracket.maxDepth, 3));
+  const [depth, changeDepth] = useQueryValue<string>("round", String(Math.min(bracket.maxDepth, 3)), bracket.stages.map(String));
+  const selectedDepth = Number(depth);
+  const setSelectedDepth = (next: number) => changeDepth(String(next));
   const [expanded, setExpanded] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -106,7 +109,8 @@ export function TournamentBracket({ matches }: { matches: TournamentMatch[] }) {
           <div>
             <p className="text-sm font-semibold text-slate-950">Tournament draw</p>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              {expanded ? "Explore four rounds around the selected stage." : "Explore the draw and results from each stage."}
+              <span className="md:hidden">Select a round or highlight a player’s path.</span>
+              <span className="hidden md:inline">{expanded ? "Explore four rounds around the selected stage." : "Explore the draw and results from each stage."}</span>
             </p>
           </div>
           <div className="flex flex-wrap items-end gap-2">
@@ -116,7 +120,7 @@ export function TournamentBracket({ matches }: { matches: TournamentMatch[] }) {
               value={String(selectedDepth)}
               options={stageOptions}
               onChange={(value) => setSelectedDepth(Number(value))}
-              className="w-[12.5rem]"
+              className="w-full sm:w-[12.5rem]"
               ariaLabel="Select tournament stage"
             />
             <BracketIconButton
@@ -401,7 +405,7 @@ function BracketMatchCard({
 
   return (
     <div
-      className={cn("h-[108px] w-[264px] transition-opacity duration-150", dimmed && "opacity-60")}
+      className={cn("h-[108px] w-full md:w-[264px] transition-opacity duration-150", dimmed && "opacity-60")}
       onClick={stopClearingSelection}
       onMouseEnter={() => onHoverNode?.(node)}
       onMouseLeave={() => onHoverNode?.(null)}

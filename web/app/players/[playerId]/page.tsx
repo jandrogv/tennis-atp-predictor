@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { PlayerProfileView } from "@/components/players/PlayerProfileView";
 import {
   getMatchCards,
@@ -46,22 +45,20 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
     notFound();
   }
   const ranking = rankings.find((player) => normalizePlayerId(player.player_id) === playerId);
-  const playerNameById: Record<string, string> = Object.fromEntries(
-    [
-      ...profiles.map((player) => [normalizePlayerId(player.player_id), player.player_name] as const),
-      ...rankings.map((player) => [normalizePlayerId(player.player_id), player.player_name] as const)
-    ]
-      .filter(([id, name]) => id && name)
-  );
+  const opponents = new Set(recentMatches.map(match => normalizePlayerId(match.opponent_id)));
+  const playerNameById: Record<string, string> = {};
+  for (const collection of [profiles, rankings]) {
+    for (const player of collection) {
+      const id = normalizePlayerId(player.player_id);
+      if (opponents.has(id) && player.player_name) playerNameById[id] = player.player_name;
+    }
+  }
   const relatedMatches = matchCards.filter(
     (match) => normalizePlayerId(match.player_1_id) === playerId || normalizePlayerId(match.player_2_id) === playerId
   );
 
   return (
     <div>
-      <PageHeader
-        title={profile.player_name}
-      />
       <PlayerProfileView
         profile={profile}
         ranking={ranking}
