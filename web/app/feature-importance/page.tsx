@@ -9,15 +9,6 @@ export default async function FeatureImportancePage() {
   const [features, summary] = await Promise.all([getFeatureImportance(), getModelSummary()]);
 
   return (
-    <div className="space-y-10">
-      <header className="mx-auto max-w-3xl space-y-3 text-center">
-        <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-5xl">Feature importance</h1>
-        <p className="mx-auto max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-          Explore how much the model relies on each input, with filters for Elo, ATP, head-to-head,
-          form and match-stat feature groups.
-        </p>
-      </header>
-      <FeatureImportanceBoard features={features} summary={summary} />
-    </div>
+    <FeatureImportanceBoard features={features} summary={summary} />
   );
 }

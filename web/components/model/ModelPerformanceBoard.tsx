@@ -1,9 +1,8 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { TriangleAlert } from "lucide-react";
 
 import { EmptyState } from "@/components/EmptyState";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ModelHeader, modelName } from "./ModelHeader";
 import type {
   ConfusionMatrixCell,
   ModelBaseline,
@@ -12,56 +11,17 @@ import type {
   ModelSummary,
   ProbabilityBin
 } from "@/lib/data/types";
-import { formatNumber, formatNullable, formatPercent, toNumber } from "@/lib/formatters";
+import { formatNumber, formatPercent, toNumber } from "@/lib/formatters";
 
-type PrimaryMetricKey = "accuracy" | "roc_auc" | "precision" | "recall" | "f1";
+const primaryMetrics = [
+  { key: "roc_auc", label: "ROC AUC", detail: "How well scores separate winners from losers." },
+  { key: "accuracy", label: "Accuracy", detail: "Share of matches where the model picked the winner." },
+  { key: "precision", label: "Precision", detail: "Share of positive predictions that were correct." },
+  { key: "recall", label: "Recall", detail: "Share of actual positives the model identified." },
+  { key: "f1", label: "F1", detail: "Harmonic mean of precision and recall." }
+] as const;
 
-const primaryMetrics: Array<{
-  key: PrimaryMetricKey;
-  label: string;
-  detail: string;
-  emphasis?: "strong";
-}> = [
-  {
-    key: "roc_auc",
-    label: "ROC AUC",
-    detail: "How well the model ranks winners above losers.",
-    emphasis: "strong"
-  },
-  {
-    key: "accuracy",
-    label: "Accuracy",
-    detail: "Share of correct picks in the evaluation sample."
-  },
-  {
-    key: "precision",
-    label: "Precision",
-    detail: "How often predicted positives were correct."
-  },
-  {
-    key: "recall",
-    label: "Recall",
-    detail: "How many actual positives the model found."
-  },
-  {
-    key: "f1",
-    label: "F1",
-    detail: "Balanced view of precision and recall."
-  }
-];
-
-const comparisonMetrics: Array<{ key: PrimaryMetricKey; label: string }> = [
-  { key: "roc_auc", label: "ROC AUC" },
-  { key: "accuracy", label: "Accuracy" },
-  { key: "precision", label: "Precision" },
-  { key: "recall", label: "Recall" },
-  { key: "f1", label: "F1" }
-];
-
-function getModelLabel(model: string | null | undefined) {
-  if (!model) return "Model artifact unavailable";
-  return model.replace(/_/g, " ");
-}
+type PrimaryMetricKey = (typeof primaryMetrics)[number]["key"];
 
 function getCalibrationLabel(model: string | null | undefined) {
   if (!model) return "Calibration status unavailable";
@@ -69,15 +29,6 @@ function getCalibrationLabel(model: string | null | undefined) {
   if (lower.includes("calibrated_sigmoid")) return "Sigmoid calibrated probabilities";
   if (lower.includes("calibrated")) return "Calibrated probabilities";
   return "Raw model probabilities";
-}
-
-function getBaseLearnerLabel(model: string | null | undefined) {
-  if (!model) return "Model artifact";
-  const lower = model.toLowerCase();
-  if (lower.includes("xgboost")) return "XGBoost family";
-  if (lower.includes("random_forest")) return "Random Forest family";
-  if (lower.includes("tensorflow")) return "TensorFlow family";
-  return "Model artifact";
 }
 
 export function ModelPerformanceBoard({
@@ -95,8 +46,14 @@ export function ModelPerformanceBoard({
   probabilityBins: ProbabilityBin[];
   diagnostics: ModelDiagnostics | null;
 }) {
+  const header = (
+    <ModelHeader title="Model performance" related={<Link href="/feature-importance">Feature importance</Link>}>
+      Compare historical results with a baseline that picks the higher-ranked player.
+    </ModelHeader>
+  );
+
   if (!summary && metrics.length === 0) {
-    return <EmptyState title="Model data unavailable" description="Published model data is not available for this release." />;
+    return <>{header}<EmptyState title="Model data unavailable" description="Published model data is not available for this release." /></>;
   }
 
   const baselineRow = baseline[0] ?? null;
@@ -105,338 +62,68 @@ export function ModelPerformanceBoard({
     (feature) => feature === "ELO_DIFF" || feature === "ELO_SURFACE_DIFF"
   );
 
-  return (
-    <div className="space-y-8">
-      <ModelOverview summary={summary} selectedModel={selectedModel} />
+  const current = metrics.find((row) => row.model === selectedModel);
 
-      {includesPostMatchElo ? (
-        <div className="rounded-xl border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 p-5 text-sm leading-6 text-slate-700" role="note">
-          <p className="font-semibold text-slate-950">Legacy evaluation — experimental results</p>
-          <p className="mt-1">
-            These scores include Elo inputs calculated after the match result. The same holdout was used for model
-            selection and reporting, so the scores can overstate independent pre-match performance. A replacement
-            with verified chronology has not yet been evaluated.
+  return (
+    <div className="mx-auto max-w-6xl pb-8">
+      {header}
+      {includesPostMatchElo && (
+        <aside role="note" className="mb-6 sm:mb-9 flex items-start gap-3 text-sm leading-6 text-slate-700">
+          <TriangleAlert className="mt-1 size-4 shrink-0 text-amber-700" aria-hidden="true" />
+          <p className="max-w-4xl">
+            <strong className="font-semibold text-slate-950">Legacy evaluation — experimental results. </strong>
+            The Elo inputs include the match result. The same matches were used to select and score the model.
+            Both can inflate these scores. An independent pre-match evaluation is still pending.
+          </p>
+        </aside>
+      )}
+
+      <section aria-label="Historical evaluation metrics" className="border-y border-slate-900/20 py-6 sm:py-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-950">{modelName(selectedModel)}</h2>
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
+            <span>{formatNumber(summary?.n_train_rows ?? current?.n_train)} training rows</span>
+            <span>{formatNumber(summary?.n_test_rows ?? current?.n_test)} test rows</span>
+            <span>{formatNumber(summary?.n_features)} features</span>
           </p>
         </div>
-      ) : null}
-
-      <PerformanceAtGlance summary={summary} metrics={metrics} selectedModel={selectedModel} />
-
-      <BaselineComparison baseline={baselineRow} diagnostics={diagnostics} selectedModel={selectedModel} />
-
-      <CalibrationAndErrors confusionMatrix={confusionMatrix} probabilityBins={probabilityBins} />
-
-      <MetricsExplainer />
-
-      <MethodologyNotes summary={summary} selectedModel={selectedModel} />
-
-      <ModelComparisonSection metrics={metrics} selectedModel={selectedModel} />
-    </div>
-  );
-}
-
-function ModelSection({
-  eyebrow,
-  title,
-  description,
-  children,
-  className = ""
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <section className={`space-y-5 ${className}`}>
-      <div className="max-w-3xl border-l border-lime-300/55 pl-4">
-        <p className="atp-eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">{title}</h2>
-        {description ? <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">{description}</p> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function ModelOverview({
-  summary,
-  selectedModel
-}: {
-  summary: ModelSummary | null;
-  selectedModel: string;
-}) {
-  return (
-    <section className="atp-dark-panel overflow-hidden p-5 sm:p-7 lg:p-8">
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        <div className="flex h-full flex-col justify-center space-y-6">
-          <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-lime-300">Current prediction model</p>
-            <div className="space-y-3">
-              <h2 className="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-                {getModelLabel(selectedModel)}
-              </h2>
-              <p className="max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
-                The same historical matches were used to select the model and report its scores.
-              </p>
+        <dl className="mt-7 grid grid-cols-6 gap-y-6 md:grid-cols-5 md:gap-x-5">
+          {primaryMetrics.map(({ key, label, detail }, index) => (
+            <div key={key} className={index < 2 ? "col-span-3 md:col-span-1" : "col-span-2 md:col-span-1"}>
+              <dt className="text-sm font-medium text-slate-600">{label}</dt>
+              <dd className="mt-1">
+                <span className={`text-[clamp(1.45rem,4vw,3.2rem)] font-semibold leading-tight tracking-[-0.055em] ${index === 0 ? "text-lime-800" : "text-slate-950"}`}>
+                  {formatPercent(getPrimaryMetricValue(summary, metrics, selectedModel, key))}
+                </span>
+                <span className="mt-2 block max-w-[24ch] pr-2 text-xs leading-5 text-slate-600 max-md:sr-only">{detail}</span>
+              </dd>
             </div>
-          </div>
+          ))}
+        </dl>
+        <details className="mt-4 text-sm md:hidden">
+          <summary className="cursor-pointer py-3 font-semibold">How to read the scores</summary>
+          {primaryMetrics.map(({ label, detail }) => <p key={label} className="mb-2"><strong>{label}. </strong>{detail}</p>)}
+        </details>
+      </section>
 
-          <div className="flex flex-wrap gap-2">
-            <Badge className="border-white/15 bg-white/10 text-white hover:bg-white/10">{getBaseLearnerLabel(selectedModel)}</Badge>
-            <Badge className="border-lime-300/30 bg-lime-300/10 text-lime-200 hover:bg-lime-300/10">
-              {getCalibrationLabel(selectedModel)}
-            </Badge>
-            <Badge className="border-white/15 bg-white/10 text-slate-200 hover:bg-white/10">Web artifact</Badge>
-          </div>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-          <DarkStat label="Test rows" value={formatNullable(summary?.n_test_rows)} />
-          <DarkStat label="Feature count" value={formatNullable(summary?.n_features)} />
-          <DarkStat label="Probability output" value={getCalibrationLabel(selectedModel)} />
-        </div>
-      </div>
-
-      <div className="mt-8 border-t border-white/10 pt-5">
-        <p className="text-sm leading-6 text-slate-300">
-          Feature names are explained with context in <Link href="/feature-importance" className="inline-flex min-h-11 items-center font-semibold text-lime-200 underline xl:min-h-0 decoration-lime-300/40 underline-offset-4 transition hover:text-lime-100">Feature Importance</Link>.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function PerformanceAtGlance({
-  summary,
-  metrics,
-  selectedModel
-}: {
-  summary: ModelSummary | null;
-  metrics: ModelMetric[];
-  selectedModel: string;
-}) {
-  return (
-    <ModelSection
-      eyebrow="Performance at a glance"
-      title="Historical evaluation metrics"
-      description="These metrics summarize how the current model performed on the later-season evaluation split."
-    >
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-        {primaryMetrics.map((metric) => (
-          <MetricTile
-            key={metric.key}
-            label={metric.label}
-            detail={metric.detail}
-            value={formatPercent(getPrimaryMetricValue(summary, metrics, selectedModel, metric.key))}
-            emphasis={metric.emphasis === "strong"}
-          />
-        ))}
-      </div>
-    </ModelSection>
-  );
-}
-
-function BaselineComparison({
-  baseline,
-  diagnostics,
-  selectedModel
-}: {
-  baseline: ModelBaseline | null;
-  diagnostics: ModelDiagnostics | null;
-  selectedModel: string;
-}) {
-  if (!baseline && !diagnostics) {
-    return (
-      <ModelSection
-        eyebrow="Baseline vs model"
-        title="Ranking baseline comparison"
-        description="The baseline comparison is included when the required ranking fields are available."
-      >
-        <EmptyState title="Baseline comparison unavailable" description="This run did not publish baseline metrics." />
-      </ModelSection>
-    );
-  }
-
-  const baselineName = baseline?.baseline_name ?? "Higher ATP ranked player";
-  const modelAccuracy = diagnostics?.accuracy ?? baseline?.model_accuracy;
-  const modelRocAuc = diagnostics?.roc_auc ?? baseline?.model_roc_auc;
-  const baselineAccuracy = diagnostics?.baseline_accuracy ?? baseline?.accuracy;
-  const baselineRocAuc = diagnostics?.baseline_roc_auc ?? baseline?.roc_auc;
-  const accuracyLift = diagnostics?.accuracy_lift ?? baseline?.accuracy_lift;
-  const rocAucLift = diagnostics?.roc_auc_lift ?? baseline?.roc_auc_lift;
-  const rows = diagnostics?.n_test_rows ?? baseline?.n_test_rows;
-
-  return (
-    <ModelSection
-      eyebrow="Baseline vs model"
-      title="Does the model beat a simple ranking rule?"
-      description="The baseline picks the higher-ranked player. The difference in scores describes this sample and cannot establish a predictive advantage."
-    >
-      <Card className="atp-card atp-card-interactive overflow-hidden">
-        <CardContent className="p-5 sm:p-6">
-          <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
-            <ComparisonPanel
-              label="Baseline"
-              name={baselineName}
-              accuracy={baselineAccuracy}
-              rocAuc={baselineRocAuc}
-              rows={rows}
-            />
-            <div className="hidden items-center justify-center text-xs font-semibold uppercase tracking-[0.24em] text-slate-400 lg:flex">
-              vs
-            </div>
-            <ComparisonPanel
-              label="Current model"
-              name={getModelLabel(selectedModel)}
-              accuracy={modelAccuracy}
-              rocAuc={modelRocAuc}
-              rows={rows}
-              tone="model"
-            />
-          </div>
-
-          <div className="mt-5 border-t border-slate-950/5 pt-5">
-            <div className="mb-4">
-              <p className="text-sm font-semibold text-slate-950">Model improvement over baseline</p>
-              <p className="mt-1 text-sm leading-6 text-slate-600">
-                These values show how much the trained model improves over the simple ATP-ranking rule.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <LiftStat label="Accuracy lift" value={formatSignedPercent(accuracyLift)} />
-              <LiftStat label="ROC AUC lift" value={formatSignedPercent(rocAucLift)} />
-            </div>
-          </div>
-
-          {baseline?.notes || diagnostics?.notes ? (
-            <p className="mt-4 text-xs leading-5 text-slate-500">{baseline?.notes ?? diagnostics?.notes}</p>
-          ) : null}
-        </CardContent>
-      </Card>
-    </ModelSection>
-  );
-}
-
-function CalibrationAndErrors({
-  confusionMatrix,
-  probabilityBins
-}: {
-  confusionMatrix: ConfusionMatrixCell[];
-  probabilityBins: ProbabilityBin[];
-}) {
-  return (
-    <ModelSection
-      eyebrow="Calibration and errors"
-      title="Where the model is right, wrong and overconfident"
-      description="This section separates outcome errors from probability behavior so the model can be inspected beyond headline scores."
-    >
-      <div className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid gap-12 py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-14">
+        <BaselineComparison baseline={baselineRow} diagnostics={diagnostics} selectedModel={selectedModel} />
         <ConfusionMatrixView cells={confusionMatrix} />
-        <ProbabilityBinsView bins={probabilityBins} />
       </div>
-    </ModelSection>
-  );
-}
-
-function MetricsExplainer() {
-  return (
-    <ModelSection
-      eyebrow="How to read these metrics"
-      title="A compact guide for non-technical review"
-      description="Accuracy and ROC AUC answer different questions. Reading them together gives a more reliable picture than either metric alone."
-    >
-      <Card className="atp-card atp-card-interactive">
-        <CardContent className="grid gap-0 divide-y divide-slate-950/5 p-0 md:grid-cols-2 md:divide-x md:divide-y-0">
-          <ExplanationItem
-            label="Accuracy"
-            value="The percentage of test matches where the predicted winner was correct."
-          />
-          <ExplanationItem
-            label="ROC AUC"
-            value="How well the model ranks the eventual winner above the loser across probability thresholds."
-          />
-          <ExplanationItem
-            label="Why both matter"
-            value="Accuracy is intuitive, while ROC AUC shows ranking quality even when probabilities need calibration."
-          />
-          <ExplanationItem
-            label="Baseline"
-            value="A simple ATP ranking rule gives a reference point for whether the model adds signal."
-          />
-        </CardContent>
-      </Card>
-    </ModelSection>
-  );
-}
-
-function MethodologyNotes({
-  summary,
-  selectedModel
-}: {
-  summary: ModelSummary | null;
-  selectedModel: string;
-}) {
-  return (
-    <ModelSection
-      eyebrow="Methodology notes"
-      title="What this artifact represents"
-      description="The page reads curated evaluation outputs. Metrics are calculated before publication, not in the browser."
-    >
-      <Card className="atp-card atp-card-interactive overflow-hidden">
-        <CardContent className="grid gap-0 p-0 lg:grid-cols-[0.9fr_1.1fr] lg:divide-x lg:divide-slate-950/5">
-          <div className="space-y-4 p-5 sm:p-6">
-            <div>
-              <CardTitle className="text-base">Artifact summary</CardTitle>
-              <p className="mt-1 text-sm leading-6 text-slate-500">Model details from the latest data export.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <MethodologyPoint label="Model artifact" value={getModelLabel(selectedModel)} />
-              <MethodologyPoint label="Probability output" value={getCalibrationLabel(selectedModel)} />
-              <MethodologyPoint label="Evaluation rows" value={formatNullable(summary?.n_test_rows)} />
-              <MethodologyPoint label="Feature count" value={formatNullable(summary?.n_features)} />
-            </div>
-          </div>
-
-          <div className="space-y-4 p-5 sm:p-6">
-            <div>
-              <CardTitle className="text-base">Pipeline context</CardTitle>
-              <p className="mt-1 text-sm leading-6 text-slate-500">Training, evaluation and prediction remain separate pipeline stages.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <CompactStat label="Training data" value={formatNumber(toNumber(summary?.n_train_rows))} />
-              <CompactStat label="Test data" value={formatNumber(toNumber(summary?.n_test_rows))} />
-              <CompactStat label="Features" value={formatNumber(toNumber(summary?.n_features))} />
-            </div>
-            <div className="atp-hover-lift rounded-2xl border border-slate-950/5 bg-white/55 p-4">
-              <p className="text-sm leading-6 text-slate-600">
-                The web page displays generated CSV artifacts so metrics stay tied to the run that produced the deployed model files.
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </ModelSection>
-  );
-}
-
-function ModelComparisonSection({ metrics, selectedModel }: { metrics: ModelMetric[]; selectedModel: string }) {
-  return (
-    <ModelSection
-      eyebrow="Model comparison"
-      title="Candidate model results from the same evaluation run"
-      description="The comparison table keeps the raw candidate metrics visible, while the compact bars help scan accuracy and ROC AUC quickly."
-    >
-      {metrics.length > 0 ? (
-        <div className="space-y-5">
-          <ModelMetricsTable metrics={metrics} selectedModel={selectedModel} />
-          <ModelMetricsBars metrics={metrics} selectedModel={selectedModel} />
+      <Calibration bins={probabilityBins} />
+      <Candidates metrics={metrics} selectedModel={selectedModel} />
+      <section className="grid gap-4 border-t border-slate-900/20 pt-8 md:grid-cols-[1fr_2fr]">
+        <h2 className="text-2xl font-semibold tracking-tight">Evaluation method</h2>
+        <div className="space-y-3 leading-7 text-slate-600">
+          <p>Training, evaluation and prediction run offline. The later matches in the evaluation sample were used
+            for both model selection and reporting. The scores describe that sample only.</p>
+          <p>{getCalibrationLabel(selectedModel)} are used for {modelName(selectedModel)}.
+            Accuracy describes the final pick. ROC AUC measures ranking across thresholds.
+            Calibration shows how closely probabilities match observed frequencies.</p>
+          <Link className="inline-block py-2 font-semibold text-slate-950 underline decoration-lime-500 underline-offset-4" href="/about-project#pipeline">How the data is prepared</Link>
         </div>
-      ) : (
-        <EmptyState title="Model comparison unavailable" description="No candidate model metrics were published for this run." />
-      )}
-    </ModelSection>
+      </section>
+    </div>
   );
 }
 
@@ -452,322 +139,220 @@ function getPrimaryMetricValue(
   return toNumber(selectedMetric?.[key]);
 }
 
-function MetricTile({
-  label,
-  value,
-  detail,
-  emphasis = false
+function BaselineComparison({
+  baseline,
+  diagnostics,
+  selectedModel
 }: {
-  label: string;
-  value: string;
-  detail: string;
-  emphasis?: boolean;
+  baseline: ModelBaseline | null;
+  diagnostics: ModelDiagnostics | null;
+  selectedModel: string;
 }) {
+  if (!baseline && !diagnostics) {
+    return <EmptyState title="Baseline comparison unavailable" description="This run did not publish baseline metrics." />;
+  }
+
+  const baselineName = baseline?.baseline_name ?? "Higher ATP ranked player";
+  const modelAccuracy = diagnostics?.accuracy ?? baseline?.model_accuracy;
+  const modelRocAuc = diagnostics?.roc_auc ?? baseline?.model_roc_auc;
+  const baselineAccuracy = diagnostics?.baseline_accuracy ?? baseline?.accuracy;
+  const baselineRocAuc = diagnostics?.baseline_roc_auc ?? baseline?.roc_auc;
+  const accuracyLift = diagnostics?.accuracy_lift ?? baseline?.accuracy_lift;
+  const rocAucLift = diagnostics?.roc_auc_lift ?? baseline?.roc_auc_lift;
+  const rows = diagnostics?.n_test_rows ?? baseline?.n_test_rows;
+
+  const comparisons = [
+    { label: "Accuracy", model: modelAccuracy, reference: baselineAccuracy, difference: accuracyLift },
+    { label: "ROC AUC", model: modelRocAuc, reference: baselineRocAuc, difference: rocAucLift }
+  ];
+
   return (
-    <div
-      className={
-        emphasis
-          ? "atp-hover-lift rounded-2xl border border-lime-300/35 bg-lime-100/35 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)]"
-          : "atp-hover-lift rounded-2xl border border-slate-950/6 bg-white/60 p-5 shadow-[0_12px_35px_rgba(15,23,42,0.04)]"
-      }
-    >
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{label}</p>
-      <p className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-slate-950">{value}</p>
-      <p className="mt-3 text-xs leading-5 text-slate-500">{detail}</p>
-    </div>
+    <section>
+      <h2 className="text-2xl font-semibold tracking-tight">Model vs. ATP ranking</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-600">
+        The gaps below are in percentage points and apply only to these {formatNumber(rows)} test rows.
+      </p>
+      {comparisons.map(({ label, model, reference, difference }) => {
+        const lift = toNumber(difference);
+        return (
+          <div className="mt-6" key={label}>
+            <h3 className="flex justify-between gap-2 font-semibold">
+              {label}
+              <span className="text-sm tabular-nums">{lift === null ? "n/a" : `${lift > 0 ? "+" : ""}${(lift * 100).toFixed(1)} pp`}</span>
+            </h3>
+            <dl className="mt-2 space-y-2 text-sm">
+              {[model, reference].map((value, i) => (
+                <div key={i} className="grid grid-cols-[minmax(0,40%)_1fr_auto] items-center gap-3">
+                  <dt className="text-slate-600">{i ? baselineName : modelName(selectedModel)}</dt>
+                  <dd className="col-span-2 flex items-center gap-3 font-semibold tabular-nums">
+                    <Bar value={value} accent={!i} />
+                    <span className="w-14 text-right">{formatPercent(value)}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        );
+      })}
+      {(baseline?.notes || diagnostics?.notes) && (
+        <details className="mt-3 text-sm text-slate-600">
+          <summary className="cursor-pointer py-3 font-medium">Ranking rule and exclusions</summary>
+          <p className="leading-6">{baseline?.notes || diagnostics?.notes}</p>
+        </details>
+      )}
+    </section>
   );
 }
 
-function ComparisonPanel({
-  label,
-  name,
-  accuracy,
-  rocAuc,
-  rows,
-  tone = "baseline"
-}: {
-  label: string;
-  name: string;
-  accuracy: string | number | null | undefined;
-  rocAuc: string | number | null | undefined;
-  rows?: string | number | null | undefined;
-  tone?: "baseline" | "model";
-}) {
+function Bar({ value, accent }: { value?: string; accent: boolean }) {
+  const width = Math.min(100, Math.max(0, (toNumber(value) ?? 0) * 100));
   return (
-    <div
-      className={
-        tone === "model"
-          ? "atp-hover-lift rounded-2xl border border-lime-300/30 bg-lime-100/30 p-5"
-          : "atp-hover-lift rounded-2xl border border-slate-950/6 bg-white/65 p-5"
-      }
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{label}</p>
-          <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-slate-950">{name}</h3>
-        </div>
-        {tone === "model" ? <Badge className="border-lime-300/40 bg-lime-100 text-slate-800 hover:bg-lime-100">Current</Badge> : null}
-      </div>
-      <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 2xl:grid-cols-3">
-        <CompactStat label="Accuracy" value={formatPercent(toNumber(accuracy))} />
-        <CompactStat label="ROC AUC" value={formatPercent(toNumber(rocAuc))} />
-        <CompactStat label="Rows" value={formatNullable(rows)} />
-      </div>
-    </div>
+    <span aria-hidden="true" className="block h-2 flex-1 bg-slate-900/[0.07]">
+      <span className={`block h-full ${accent ? "bg-lime-500" : "bg-slate-700"}`} style={{ width: `${width}%` }} />
+    </span>
   );
 }
 
 function ConfusionMatrixView({ cells }: { cells: ConfusionMatrixCell[] }) {
-  const cellCount = (actual: string, predicted: string) =>
-    cells.find((cell) => String(cell.actual_class) === actual && String(cell.predicted_class) === predicted)?.count ?? 0;
-
   return (
-    <Card className="atp-card atp-card-interactive">
-      <CardHeader className="pb-3">
-        <p className="atp-eyebrow">Error map</p>
-        <CardTitle className="text-lg">Confusion matrix</CardTitle>
-        <p className="text-sm leading-6 text-slate-600">
-          The confusion matrix shows where the model was correct and where it confused the two match outcomes.
-        </p>
-      </CardHeader>
-      <CardContent>
-        {cells.length === 0 ? (
-          <EmptyState title="Confusion matrix unavailable" description="No confusion matrix rows were published." />
-        ) : (
-          <div className="grid grid-cols-2 gap-3">
-            <MatrixCell label="True negative" helper="Actual 0, predicted 0" value={cellCount("0", "0")} tone="good" />
-            <MatrixCell label="False positive" helper="Actual 0, predicted 1" value={cellCount("0", "1")} tone="warn" />
-            <MatrixCell label="False negative" helper="Actual 1, predicted 0" value={cellCount("1", "0")} tone="warn" />
-            <MatrixCell label="True positive" helper="Actual 1, predicted 1" value={cellCount("1", "1")} tone="good" />
-          </div>
-        )}
-      </CardContent>
-    </Card>
+    <section>
+      <h2 className="text-2xl font-semibold tracking-tight">Confusion matrix</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Rows show actual outcomes. The shaded diagonal marks correct predictions.</p>
+      {!cells.length ? <EmptyState title="Confusion matrix unavailable" description="No confusion matrix rows were published." /> : (
+        <table className="mt-5 w-full table-fixed text-center text-xs sm:text-sm">
+          <thead className="text-slate-600">
+            <tr><td /><th scope="col" className="pb-3 font-medium">Predicted 0</th><th scope="col" className="pb-3 font-medium">Predicted 1</th></tr>
+          </thead>
+          <tbody>
+            {["0", "1"].map((actual) => (
+              <tr key={actual} className="border-t border-slate-900/10">
+                <th scope="row" className="text-left font-medium text-slate-600">Actual {actual}</th>
+                {["0", "1"].map((predicted) => {
+                  const value = cells.find((cell) => String(cell.actual_class) === actual && String(cell.predicted_class) === predicted);
+                  const correct = actual === predicted;
+                  return (
+                    <td key={predicted} className={`py-5 ${correct ? "bg-lime-300/30" : ""}`}>
+                      <span className="block text-3xl font-semibold tracking-tight">{formatNumber(value?.count)}</span>
+                      <span className="text-xs text-slate-600">{correct ? "True" : "False"} {predicted === "1" ? "positive" : "negative"}</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
 
-function ProbabilityBinsView({ bins }: { bins: ProbabilityBin[] }) {
+function Calibration({ bins }: { bins: ProbabilityBin[] }) {
+  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  const points = bins.flatMap((bin) => {
+    const x = toNumber(bin.mean_probability);
+    const y = toNumber(bin.actual_positive_rate);
+    if (x === null || y === null || x < 0 || y < 0 || x > 1 || y > 1) return [];
+    return [{ x: 48 + 400 * x, y: 272 - 252 * y, bin }];
+  }).sort((a, b) => a.x - b.x);
+
   return (
-    <Card className="atp-card atp-card-interactive overflow-hidden">
-      <CardHeader className="pb-3">
-        <p className="atp-eyebrow">Calibration</p>
-        <CardTitle className="text-lg">Probability calibration</CardTitle>
-        <p className="text-sm leading-6 text-slate-600">
-          This view groups predictions by confidence range and compares predicted probability with actual outcomes.
-        </p>
-      </CardHeader>
-      <CardContent>
-        {bins.length === 0 ? (
-          <EmptyState title="Probability bins unavailable" description="No probability distribution rows were published." />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="atp-table min-w-full text-sm">
-              <thead>
-                <tr>
-                  <th>Bin</th>
-                  <th>Rows</th>
-                  <th>Predicted</th>
-                  <th>Actual</th>
-                  <th>Accuracy</th>
-                </tr>
+    <section className="border-y border-slate-900/20 py-10 lg:py-14">
+      <h2 className="text-2xl font-semibold tracking-tight">Probability calibration</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+        When the model assigns a 70% chance, how often does the outcome occur?
+        Each point compares the average prediction in a range with the observed positive rate.
+      </p>
+      {!bins.length ? <EmptyState title="Probability bins unavailable" description="No probability distribution rows were published." /> : (
+        <div className="mt-7 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          {points.length > 0 && (
+            <figure className="mx-auto w-full max-w-xl">
+              <figcaption className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-600">
+                <span>Observed rate ↑</span>
+                <span className="flex items-center gap-2"><span className="w-6 border-t border-dashed border-slate-500" /> Perfect calibration</span>
+              </figcaption>
+              <svg role="img" aria-label="Observed rates against predicted probabilities. Values are listed in the calibration table." viewBox="0 0 476 306" className="w-full">
+                {ticks.map(tick => (
+                  <g key={tick} fontSize="14" fill="#475569">
+                    <path d={`M48 ${272 - tick * 252}h400 M${48 + tick * 400} 20v252`} stroke="#0f172a" strokeOpacity=".12" />
+                    <text x="40" y={277 - tick * 252} textAnchor="end">{tick * 100}%</text>
+                    <text x={48 + tick * 400} y="298" textAnchor="middle">{tick * 100}%</text>
+                  </g>
+                ))}
+                <path d="M48 272L448 20" fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="5 5" />
+                <polyline points={points.map(p => `${p.x},${p.y}`).join(" ")} fill="none" stroke="#0f172a" strokeWidth="2" />
+                {points.map(({ x, y, bin }) => (
+                  <circle key={bin.probability_bin} cx={x} cy={y} r="5" fill="#bef264" stroke="#0f172a" strokeWidth="2">
+                    <title>{`${formatPercent(bin.mean_probability)} predicted, ${formatPercent(bin.actual_positive_rate)} observed`}</title>
+                  </circle>
+                ))}
+              </svg>
+              <p className="mt-2 text-right text-xs font-medium text-slate-600">Predicted probability →</p>
+            </figure>
+          )}
+          <div className="overflow-x-auto" role="region" aria-label="Calibration by probability range" tabIndex={0}>
+            <table className="w-full whitespace-nowrap text-right text-xs tabular-nums sm:text-sm">
+              <thead className="text-slate-600">
+                <tr>{["Range", "Rows", "Predicted", "Observed", "Accuracy"].map(label => (
+                  <th scope="col" key={label} className="pb-3 pl-3 font-medium first:pl-0 first:text-left">{label}</th>
+                ))}</tr>
               </thead>
               <tbody>
-                {bins.map((bin) => (
-                  <tr key={bin.probability_bin}>
-                    <td className="font-medium text-slate-900">{bin.probability_bin}</td>
-                    <td>{formatNullable(bin.rows)}</td>
-                    <td>
-                      <MetricBar label="" value={toNumber(bin.mean_probability)} />
-                    </td>
-                    <td>{formatPercent(toNumber(bin.actual_positive_rate))}</td>
-                    <td>{formatPercent(toNumber(bin.accuracy))}</td>
+                {bins.map(bin => (
+                  <tr key={bin.probability_bin} className="border-t border-slate-900/10 hover:bg-lime-100/40">
+                    <th scope="row" className="py-2 text-left text-xs font-normal tracking-normal text-slate-600 sm:text-sm">{bin.probability_bin}</th>
+                    <td>{formatNumber(bin.rows)}</td>
+                    <td>{formatPercent(bin.mean_probability)}</td>
+                    <td className="font-semibold">{formatPercent(bin.actual_positive_rate)}</td>
+                    <td>{formatPercent(bin.accuracy)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        )}
-      </CardContent>
-    </Card>
+        </div>
+      )}
+    </section>
   );
 }
 
-function ModelMetricsTable({ metrics, selectedModel }: { metrics: ModelMetric[]; selectedModel: string }) {
+function Candidates({ metrics, selectedModel }: { metrics: ModelMetric[]; selectedModel: string }) {
   return (
-    <Card className="atp-card overflow-hidden">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-lg">Candidate metrics</CardTitle>
-        <p className="text-sm text-slate-600">Every row is read from the published model metrics artifact.</p>
-      </CardHeader>
-      <CardContent className="p-0">
-        <div className="overflow-x-auto px-5 pb-5 sm:px-6 sm:pb-6">
-          <table className="atp-table min-w-full text-[0.94rem]">
-            <thead>
+    <section className="py-10 lg:py-14">
+      <h2 className="text-2xl font-semibold tracking-tight">Candidate models</h2>
+      <p className="mt-2 text-sm text-slate-600">All candidates were evaluated on the same historical sample.</p>
+      {!metrics.length ? <EmptyState title="Model comparison unavailable" description="No candidate model metrics were published for this run." /> : (
+        <div className="mt-6 overflow-x-auto" role="region" aria-label="Candidate metrics" tabIndex={0}>
+          <table className="w-full text-right text-sm tabular-nums">
+            <thead className="text-slate-600">
               <tr>
-                <th className="px-4 py-4 text-left">Model</th>
-                {comparisonMetrics.map((metric) => (
-                  <th key={metric.key} className="px-4 py-4 text-center">{metric.label}</th>
+                {["Model", ...primaryMetrics.map(item => item.label), "Train", "Test"].map(label => (
+                  <th scope="col" className="whitespace-nowrap pb-3 pl-6 font-medium first:pl-0 first:text-left" key={label}>{label}</th>
                 ))}
-                <th className="px-4 py-4 text-center">Train</th>
-                <th className="px-4 py-4 text-center">Test</th>
               </tr>
             </thead>
             <tbody>
-              {metrics.map((metric) => {
-                const isSelected = metric.model === selectedModel;
-                return (
-                  <tr key={metric.model} className={isSelected ? "bg-lime-100/30" : undefined}>
-                    <td className="min-w-[15rem] px-4 py-4 font-semibold text-slate-950">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span>{getModelLabel(metric.model)}</span>
-                        {isSelected ? <Badge>Current</Badge> : null}
-                      </div>
+              {metrics.map(row => (
+                <tr key={row.model} className="border-t border-slate-900/10">
+                  <th scope="row" className="min-w-36 py-5 text-left text-sm font-semibold normal-case tracking-normal text-slate-950">
+                    {modelName(row.model)}
+                    {row.model === selectedModel && <span className="block text-xs text-lime-800">Selected</span>}
+                  </th>
+                  {primaryMetrics.map(({ key }) => (
+                    <td className="pl-6" key={key}>
+                      {formatPercent(row[key])}
+                      {(key === "accuracy" || key === "roc_auc") && (
+                        <div className="mt-1 flex min-w-20"><Bar value={row[key]} accent={row.model === selectedModel} /></div>
+                      )}
                     </td>
-                    {comparisonMetrics.map((item) => (
-                      <td key={item.key} className="px-4 py-4 text-center font-semibold tabular-nums text-slate-900">
-                        {formatPercent(toNumber(metric[item.key]))}
-                      </td>
-                    ))}
-                    <td className="px-4 py-4 text-center font-semibold tabular-nums text-slate-900">{formatNullable(metric.n_train)}</td>
-                    <td className="px-4 py-4 text-center font-semibold tabular-nums text-slate-900">{formatNullable(metric.n_test)}</td>
-                  </tr>
-                );
-              })}
+                  ))}
+                  <td className="pl-6">{formatNumber(row.n_train)}</td>
+                  <td className="pl-6">{formatNumber(row.n_test)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-      </CardContent>
-    </Card>
+      )}
+    </section>
   );
-}
-
-function ModelMetricsBars({ metrics, selectedModel }: { metrics: ModelMetric[]; selectedModel: string }) {
-  const displayedMetrics = selectBarMetrics(metrics);
-
-  return (
-    <Card className="atp-card atp-card-interactive">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-lg">Accuracy vs ROC AUC</CardTitle>
-        <p className="text-sm text-slate-600">Two-column scan of the XGBoost candidates when available. Highlighted rows match the current model.</p>
-      </CardHeader>
-      <CardContent className="grid gap-4 md:grid-cols-2">
-        {displayedMetrics.map((metric) => {
-          const selected = metric.model === selectedModel;
-          return (
-            <div
-              key={metric.model}
-              className={
-                selected
-                  ? "rounded-2xl border border-lime-300/30 bg-lime-100/30 p-4"
-                  : "rounded-2xl border border-slate-950/6 bg-white/55 p-4"
-              }
-            >
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-slate-900">{getModelLabel(metric.model)}</p>
-                {selected ? <Badge>Current</Badge> : null}
-              </div>
-              <div className="space-y-4">
-                <MetricBar label="Accuracy" value={toNumber(metric.accuracy)} tone="lime" />
-                <MetricBar label="ROC AUC" value={toNumber(metric.roc_auc)} tone="slate" />
-              </div>
-            </div>
-          );
-        })}
-      </CardContent>
-    </Card>
-  );
-}
-
-function selectBarMetrics(metrics: ModelMetric[]) {
-  const preferredModels = ["xgboost", "xgboost_calibrated_sigmoid"];
-  const preferred = preferredModels
-    .map((modelName) => metrics.find((metric) => metric.model === modelName))
-    .filter((metric): metric is ModelMetric => Boolean(metric));
-  if (preferred.length > 0) return preferred;
-  return metrics.slice(0, 2);
-}
-
-function MetricBar({ label, value, tone = "lime" }: { label: string; value: number | null; tone?: "lime" | "slate" }) {
-  const width = value === null ? 0 : Math.max(0, Math.min(100, value * 100));
-  return (
-    <div className="space-y-1.5">
-      {label ? (
-        <div className="flex items-center justify-between text-xs font-medium text-slate-600">
-          <span>{label}</span>
-          <span>{formatPercent(value)}</span>
-        </div>
-      ) : null}
-      <div className="h-2 overflow-hidden rounded-full bg-slate-950/6">
-        <div className={tone === "lime" ? "h-full rounded-full bg-lime-400" : "h-full rounded-full bg-slate-800"} style={{ width: `${width}%` }} />
-      </div>
-    </div>
-  );
-}
-
-function MatrixCell({ label, helper, value, tone }: { label: string; helper: string; value: string | number; tone: "good" | "warn" }) {
-  return (
-    <div
-      className={
-        tone === "good"
-          ? "atp-hover-lift rounded-2xl border border-lime-300/30 bg-lime-100/35 p-4"
-          : "atp-hover-lift rounded-2xl border border-amber-300/30 bg-amber-50/70 p-4"
-      }
-    >
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{label}</p>
-      <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950">{formatNumber(value)}</p>
-      <p className="mt-2 text-xs text-slate-500">{helper}</p>
-    </div>
-  );
-}
-
-function LiftStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="atp-hover-lift rounded-2xl border border-slate-950/5 bg-white/60 p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{label}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-slate-950">{value}</p>
-    </div>
-  );
-}
-
-function DarkStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="atp-hover-lift rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">{label}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white">{value}</p>
-    </div>
-  );
-}
-
-function CompactStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="atp-hover-lift atp-inset p-3">
-      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-slate-950">{value}</p>
-    </div>
-  );
-}
-
-function MethodologyPoint({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="atp-hover-lift rounded-2xl border border-slate-950/5 bg-white/55 p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{label}</p>
-      <p className="mt-2 text-sm font-medium leading-5 text-slate-900">{value}</p>
-    </div>
-  );
-}
-
-function ExplanationItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="p-5 sm:p-6">
-      <p className="text-sm font-semibold text-slate-950">{label}</p>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{value}</p>
-    </div>
-  );
-}
-
-function formatSignedPercent(value: string | number | null | undefined) {
-  const numeric = toNumber(value);
-  if (numeric === null) return "n/a";
-  const sign = numeric > 0 ? "+" : "";
-  return `${sign}${formatPercent(numeric)}`;
 }

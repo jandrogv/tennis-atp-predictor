@@ -1,13 +1,13 @@
 "use client";
 
 import { useQueryValue } from "@/components/filters/useQueryValue";
-import { type ReactNode, useMemo } from "react";
+import Link from "next/link";
+import { useMemo } from "react";
 
 import { EmptyState } from "@/components/EmptyState";
-import { FilterChip, FilterMenu, FilterSummary } from "@/components/filters";
+import { FilterMenu } from "@/components/filters";
 import { TopNSelect, type TopNValue } from "@/components/rankings/RankingControls";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ModelHeader, modelName } from "./ModelHeader";
 import type { FeatureImportance, ModelSummary } from "@/lib/data/types";
 import { formatNumber, formatPercent, toNumber } from "@/lib/formatters";
 
@@ -65,343 +65,119 @@ export function FeatureImportanceBoard({
   const signalFamilies = useMemo(() => buildSignalFamilies(sortedFeatures), [sortedFeatures]);
   const topFeature = sortedFeatures[0] ?? null;
   const selectedGroupLabel = featureGroups.find((option) => option.value === group)?.label ?? "All groups";
-  const sourceModel = summary?.selected_model?.replace(/_/g, " ") ?? "n/a";
-
-  if (features.length === 0) {
-    return <EmptyState title="No feature importance found" description="No published feature ranking is available." />;
-  }
+  const maxImportance = Math.max(...filteredFeatures.map(row => toNumber(row.importance) ?? 0), 0);
+  const hasLegacyInputs = features.some(row => row.feature === "ELO_DIFF" || row.feature === "ELO_SURFACE_DIFF");
 
   return (
-    <div className="space-y-8">
-      <FeatureImportanceOverview
-        featureCount={features.length}
-        sourceModel={sourceModel}
-        topFeature={topFeature}
-      />
+    <div className="mx-auto max-w-6xl pb-8">
+      <ModelHeader title="Feature importance" related={<Link href="/model">Model performance</Link>}>
+        {summary?.selected_model ? modelName(summary.selected_model) : "The model"} ranks inputs by their overall contribution.
+        These weights cannot establish cause or explain a single match.
+      </ModelHeader>
 
-      <FeatureRankingControls
-        group={group}
-        topN={topN}
-        filteredCount={filteredFeatures.length}
-        selectedGroupLabel={selectedGroupLabel}
-        onGroupChange={setGroup}
-        onTopNChange={setTopN}
-      />
-
-      <FeatureImportanceTable features={filteredFeatures} />
-      <WhatModelLearned insights={learningInsights} />
-      <TopSignalFamilies families={signalFamilies} />
-    </div>
-  );
-}
-
-function FeatureImportanceSection({
-  eyebrow,
-  title,
-  description,
-  children,
-  className = ""
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <section className={`space-y-5 ${className}`}>
-      <div className="max-w-3xl border-l border-lime-300/55 pl-4">
-        <p className="atp-eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">{title}</h2>
-        {description ? <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">{description}</p> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function FeatureImportanceOverview({
-  featureCount,
-  sourceModel,
-  topFeature
-}: {
-  featureCount: number;
-  sourceModel: string;
-  topFeature: FeatureImportance | null;
-}) {
-  return (
-    <FeatureImportanceSection
-      eyebrow="Feature importance overview"
-      title="What this ranking is showing"
-      description="Feature importance ranks the inputs used by the current model artifact. It helps inspect the model as a whole, not one individual prediction."
-    >
-      <Card className="atp-card atp-card-interactive overflow-hidden">
-        <CardContent className="space-y-5 p-5 sm:p-6">
-          <div className="grid gap-3 md:grid-cols-3">
-            <OverviewStat label="Top signal" value={topFeature?.feature ?? "n/a"} detail="Highest-ranked row" />
-            <OverviewStat label="Features ranked" value={formatNumber(featureCount)} detail="Rows in the artifact" />
-            <OverviewStat label="Highest importance" value={formatPercent(topFeature?.importance, 3)} detail="Relative global weight" />
-          </div>
-
-          <div className="rounded-3xl border border-slate-950/6 bg-slate-950 p-5 text-white shadow-[0_24px_70px_rgba(15,23,42,0.14)]">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lime-300">Reading guide</p>
-                <p className="mt-3 text-sm leading-6 text-slate-300">
-                  Importance values come from the latest published evaluation for{" "}
-                  <span className="font-semibold text-white">{sourceModel}</span>. They are useful for global inspection, but they do
-                  not prove causality and do not explain one specific match by themselves.
-                </p>
+      {!topFeature ? (
+        <EmptyState title="No feature importance found" description="No published feature ranking is available." />
+      ) : (
+        <>
+          <div className="flex flex-col gap-5 border-y border-slate-900/20 py-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <p className="text-sm text-slate-600">Highest weight across {formatNumber(features.length)} features</p>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-4 text-xl font-semibold tracking-tight sm:text-2xl">
+                <span className="[overflow-wrap:anywhere]">{topFeature.feature}</span>
+                <span className="text-lime-800">{formatPercent(topFeature.importance, 3)}</span>
+              </p>
+            </div>
+            <div className="grid gap-3 min-[365px]:grid-cols-[1.4fr_1fr] sm:flex sm:items-end">
+              <div className="sm:w-52">
+                <FilterMenu label="Feature group" value={group} options={featureGroups} onChange={setGroup} />
               </div>
-              <div className="grid gap-2 text-sm sm:grid-cols-3 lg:w-[34rem]">
-                <GuidePoint label="Global" value="Model artifact overall" />
-                <GuidePoint label="Not causal" value="No direct effect claim" />
-                <GuidePoint label="Exact rows" value="Names and values unchanged" />
-              </div>
+              <TopNSelect value={topN} onChange={setTopN} />
             </div>
           </div>
-        </CardContent>
-      </Card>
-    </FeatureImportanceSection>
-  );
-}
-function WhatModelLearned({ insights }: { insights: LearningInsight[] }) {
-  const insightGroups = insights.map((insight) => insight.group).join(", ");
-  const storyline = insights.slice(0, 4);
-
-  return (
-    <FeatureImportanceSection
-      eyebrow="What the model learned"
-      title="A readable storyline from the top signal families"
-      description="The steps below translate the highest-ranked available feature families into tennis concepts. They summarize global model behavior, not a local match explanation."
-    >
-      <Card className="atp-card atp-card-interactive overflow-hidden">
-        <CardContent className="p-0">
-          <div className="border-b border-slate-950/5 p-5 sm:p-6">
-            <p className="max-w-3xl text-sm leading-6 text-slate-700">
-              In this artifact, the strongest available families read as {insightGroups || "available model signals"}. The
-              sequence is derived from ranked rows and existing feature names, then translated into human-readable checkpoints.
+          {hasLegacyInputs && (
+            <p className="mt-4 text-sm leading-6 text-slate-700" role="note">
+              <strong>Legacy inputs.</strong> The post-match Elo values include outcome information.
+              They cannot be used to predict a match in advance.
             </p>
-          </div>
+          )}
 
-          <div className="relative grid divide-y divide-slate-950/5 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-            <div className="pointer-events-none absolute left-6 right-6 top-8 hidden h-px bg-slate-950/10 lg:block" />
-            {storyline.map((insight, index) => (
-              <StorylineStep key={`${insight.group}-${insight.feature}`} insight={insight} index={index} />
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </FeatureImportanceSection>
-  );
-}
-function TopSignalFamilies({ families }: { families: SignalFamily[] }) {
-  return (
-    <FeatureImportanceSection
-      eyebrow="Top signal families"
-      title="What each feature family means"
-      description="Families are derived from the current feature names using the existing grouping rules. Counts are calculated from the loaded ranking rows."
-    >
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {families.map((family) => (
-          <FamilyCard key={family.group} family={family} />
-        ))}
-      </div>
-    </FeatureImportanceSection>
-  );
-}
-
-function FeatureRankingControls({
-  group,
-  topN,
-  filteredCount,
-  selectedGroupLabel,
-  onGroupChange,
-  onTopNChange
-}: {
-  group: FeatureGroup;
-  topN: TopNValue;
-  filteredCount: number;
-  selectedGroupLabel: string;
-  onGroupChange: (value: FeatureGroup) => void;
-  onTopNChange: (value: TopNValue) => void;
-}) {
-  return (
-    <FeatureImportanceSection
-      eyebrow="Feature ranking controls"
-      title="Filter the complete ranking"
-      description="Use the controls to inspect a specific signal family or change how many rows are shown in the full table."
-    >
-      <section className="atp-filter-panel space-y-4">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-slate-950">Ranking table view</p>
-            <p className="mt-1 text-sm text-slate-500">Controls affect only the table below and preserve the existing filter behavior.</p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <FeatureGroupFilter value={group} onChange={onGroupChange} />
-            <TopNSelect value={topN} onChange={onTopNChange} />
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-          <FilterSummary>
-            Showing <strong className="text-slate-950">{filteredCount}</strong> features
-          </FilterSummary>
-          <FilterChip>{selectedGroupLabel}</FilterChip>
-        </div>
-      </section>
-    </FeatureImportanceSection>
-  );
-}
-
-function FeatureGroupFilter({
-  value,
-  onChange
-}: {
-  value: FeatureGroup;
-  onChange: (value: FeatureGroup) => void;
-}) {
-  return (
-    <div className="w-full min-w-[220px]">
-      <FilterMenu label="Feature group" value={value} options={featureGroups} onChange={onChange} />
-    </div>
-  );
-}
-
-function FeatureImportanceTable({ features }: { features: FeatureImportance[] }) {
-  const maxImportance = Math.max(...features.map((feature) => toNumber(feature.importance) ?? 0), 0);
-
-  return (
-    <FeatureImportanceSection
-      eyebrow="Full feature ranking table"
-      title="Complete inspectable ranking"
-      description="Importance values are shown exactly from the artifact. Bars are relative to the highest visible value and help with scanning."
-    >
-      <Card className="atp-card overflow-hidden">
-        <CardHeader className="pb-3">
-          <div>
-            <CardTitle>Feature ranking</CardTitle>
-            <p className="mt-1 text-sm text-slate-500">
-              The table preserves rank, feature name, group and importance from the current feature importance output.
-            </p>
-          </div>
-        </CardHeader>
-        <CardContent className="p-0">
-          {features.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="atp-table min-w-full">
-                <thead className="text-left">
+          <section className="pt-8">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-2xl font-semibold tracking-tight">Feature ranking</h2>
+              <p role="status" className="text-sm text-slate-600">
+                Showing <strong>{filteredFeatures.length}</strong> features · {selectedGroupLabel}
+              </p>
+            </div>
+            {filteredFeatures.length > 0 ? (
+              <table className="w-full table-fixed text-left text-xs sm:text-sm">
+                <caption className="caption-bottom pt-3 text-left text-xs leading-5 text-slate-600">
+                  Bars are relative to the highest visible weight. Ranks refer to the full model.
+                </caption>
+                <thead className="text-slate-600">
                   <tr>
-                    <th className="px-4 py-3">Rank</th>
-                    <th className="px-4 py-3">Feature</th>
-                    <th className="px-4 py-3">Group</th>
-                    <th className="px-4 py-3">Importance</th>
+                    <th scope="col" className="w-10 pb-3 font-medium sm:w-20">Rank</th>
+                    <th scope="col" className="pb-3 font-medium">Feature</th>
+                    <th scope="col" className="hidden w-[15%] pb-3 font-medium sm:table-cell">Group</th>
+                    <th scope="col" className="w-24 pb-3 text-right font-medium sm:w-[34%]">Importance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {features.map((feature) => {
-                    const highlighted = highlightedFeatures.has(feature.feature);
-                    const importance = toNumber(feature.importance) ?? 0;
-                    const width = maxImportance > 0 ? Math.max(4, (importance / maxImportance) * 100) : 0;
+                <tbody className="divide-y divide-slate-900/10 border-y border-slate-900/15">
+                  {filteredFeatures.map(row => {
+                    const value = toNumber(row.importance);
+                    const width = maxImportance > 0 ? Math.max(0, value ?? 0) * 100 / maxImportance : 0;
+                    const label = featureGroupLabel(classifyFeature(row.feature));
                     return (
-                      <tr key={feature.feature} className={`transition hover:bg-lime-50/35 ${highlighted ? "bg-emerald-50/45" : ""}`}>
-                        <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-950">
-                          <span className="inline-flex min-w-10 justify-center rounded-md bg-slate-950 px-2 py-1 text-xs font-semibold text-white">
-                            #{formatNumber(feature.rank)}
-                          </span>
-                        </td>
-                        <td className="min-w-[240px] px-4 py-3 font-semibold text-slate-950">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span>{feature.feature}</span>
-                            {highlighted ? <Badge tone="success">Tracked signal</Badge> : null}
+                      <tr key={row.feature} className="hover:bg-lime-100/40">
+                        <td className="py-3 tabular-nums text-slate-600">{formatNumber(row.rank)}</td>
+                        <th scope="row" className="py-3 pr-2 text-xs font-semibold normal-case tracking-normal text-slate-950 sm:text-sm [overflow-wrap:anywhere]">
+                          {row.feature}
+                          {highlightedFeatures.has(row.feature) && <span className="ml-2 text-xs font-medium text-lime-800">Tracked signal</span>}
+                          <span className="mt-1 block font-normal text-slate-600 sm:hidden">{label}</span>
+                        </th>
+                        <td className="hidden text-slate-600 sm:table-cell">{label}</td>
+                        <td>
+                          <div className="flex flex-col-reverse items-end gap-1 sm:flex-row sm:items-center sm:gap-4">
+                            <div className="h-1.5 w-full bg-slate-900/[0.07] sm:flex-1" aria-hidden="true">
+                              <div className={`h-full ${value === maxImportance ? "bg-lime-500" : "bg-slate-800"}`} style={{ width: `${width}%` }} />
+                            </div>
+                            <span className="w-20 text-right font-semibold tabular-nums">{formatPercent(value, 3)}</span>
                           </div>
-                        </td>
-                        <td className="whitespace-nowrap px-4 py-3">
-                          <Badge>{featureGroupLabel(classifyFeature(feature.feature))}</Badge>
-                        </td>
-                        <td className="min-w-[220px] px-4 py-3">
-                          <ImportanceBar value={importance} max={maxImportance} />
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
-            </div>
-          ) : (
-            <EmptyState title="No feature rows found" description="Try another group or Top N value." />
-          )}
-        </CardContent>
-      </Card>
-    </FeatureImportanceSection>
-  );
-}
+            ) : <EmptyState title="No feature rows found" description="Try another group or Top N value." />}
+          </section>
 
-function OverviewStat({ label, value, detail }: { label: string; value: string; detail: string }) {
-  return (
-    <div className="atp-hover-lift atp-inset p-4">
-      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-      <p className="mt-2 text-lg font-semibold tracking-[-0.02em] text-slate-950">{value}</p>
-      <p className="mt-1 text-xs leading-5 text-slate-500">{detail}</p>
-    </div>
-  );
-}
-
-function GuidePoint({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="atp-hover-lift rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-      <p className="text-sm font-semibold text-white">{label}</p>
-      <p className="mt-2 text-sm leading-6 text-slate-300">{value}</p>
-    </div>
-  );
-}
-
-function StorylineStep({ insight, index }: { insight: LearningInsight; index: number }) {
-  return (
-    <div className="relative p-5 sm:p-6">
-      <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-lime-300/35 bg-lime-50 text-xs font-bold text-court-grass shadow-sm">
-        {String(index + 1).padStart(2, "0")}
-      </div>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <Badge tone={highlightedFeatures.has(insight.feature) ? "success" : "neutral"}>{insight.group}</Badge>
-        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Rank #{insight.rank}</span>
-      </div>
-      <p className="mt-3 font-semibold leading-6 text-slate-950">{insight.feature}</p>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{insight.interpretation}</p>
-      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
-        Importance {formatPercent(insight.importance, 3)}
-      </p>
-    </div>
-  );
-}
-function FamilyCard({ family }: { family: SignalFamily }) {
-  return (
-    <div className="atp-hover-lift rounded-2xl border border-slate-950/6 bg-white/55 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.035)]">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{family.count} features</p>
-          <h3 className="mt-2 text-lg font-semibold tracking-[-0.025em] text-slate-950">{family.label}</h3>
-        </div>
-        <Badge tone={family.group === "elo" ? "success" : "neutral"}>{family.label}</Badge>
-      </div>
-      <p className="mt-4 text-sm leading-6 text-slate-600">{familyDescription(family.group)}</p>
-      <p className="mt-4 rounded-xl border border-slate-950/5 bg-white/55 p-3 text-xs leading-5 text-slate-500">
-        This family is shown to explain the type of signal represented in the ranking. Individual feature rows remain in the
-        complete table below.
-      </p>
-    </div>
-  );
-}
-function ImportanceBar({ value, max, dark = false }: { value: number; max: number; dark?: boolean }) {
-  const width = max > 0 ? Math.max(4, (value / max) * 100) : 0;
-  return (
-    <div className="flex items-center gap-3">
-      <div className={dark ? "h-2 flex-1 overflow-hidden rounded-full bg-white/10" : "h-2 flex-1 overflow-hidden rounded-full bg-slate-100"}>
-        <div className={dark ? "h-full rounded-full bg-lime-300" : "h-full rounded-full bg-slate-950"} style={{ width: `${width}%` }} />
-      </div>
-      <span className={dark ? "w-16 text-right font-semibold tabular-nums text-lime-200" : "w-16 text-right font-semibold tabular-nums text-slate-900"}>
-        {formatPercent(value, 3)}
-      </span>
+          <section className="my-12 grid gap-6 lg:grid-cols-[1fr_2fr]">
+            <h2 className="text-2xl font-semibold tracking-tight">Leading signals</h2>
+            <dl className="divide-y divide-slate-900/10">
+              {learningInsights.map(item => (
+                <div key={item.feature} className="py-5 first:pt-0">
+                  <dt className="flex flex-wrap justify-between gap-2 font-semibold">
+                    {item.group}
+                    <span className="text-sm font-medium tabular-nums text-slate-600">#{item.rank} · {formatPercent(item.importance, 3)}</span>
+                  </dt>
+                  <dd className="mt-2 text-sm leading-6 text-slate-600 [overflow-wrap:anywhere]">{item.interpretation}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section className="grid gap-6 border-t border-slate-900/20 pt-10 lg:grid-cols-[1fr_2fr]">
+            <h2 className="text-2xl font-semibold tracking-tight">Feature groups</h2>
+            <dl className="divide-y divide-slate-900/10 text-sm">
+              {signalFamilies.map(family => (
+                <div key={family.group} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[8rem_1fr]">
+                  <dt className="font-semibold leading-6">{family.label} · {family.count}</dt>
+                  <dd className="leading-6 text-slate-600">{familyDescription(family.group)}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </>
+      )}
     </div>
   );
 }
@@ -526,7 +302,7 @@ function narrativeInterpretation(group: SpecificFeatureGroup, feature: string): 
 }
 
 function familyDescription(group: SpecificFeatureGroup): string {
-  if (group === "elo") return "Strength-style model signals, including overall or surface-adjusted Elo features when present.";
+  if (group === "elo") return "Overall and surface-specific ratings based on the strength of previous opponents.";
   if (group === "atp") return "Official ranking and points context derived before the match.";
   if (group === "h2h") return "Player-vs-player and surface matchup context where history is available.";
   if (group === "form") return "Recent result windows that summarize short-term player performance.";

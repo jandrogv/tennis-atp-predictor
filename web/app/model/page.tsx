@@ -23,22 +23,13 @@ export default async function ModelPage() {
   ]);
 
   return (
-    <div className="space-y-10">
-      <header className="mx-auto max-w-3xl space-y-3 text-center">
-        <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-5xl">Model performance</h1>
-        <p className="mx-auto max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-          Compare candidate models and the ATP ranking baseline on the historical matches used for
-          model selection.
-        </p>
-      </header>
-      <ModelPerformanceBoard
-        summary={summary}
-        metrics={metrics}
-        baseline={baseline}
-        confusionMatrix={confusionMatrix}
-        probabilityBins={probabilityBins}
-        diagnostics={diagnostics}
-      />
-    </div>
+    <ModelPerformanceBoard
+      summary={summary}
+      metrics={metrics}
+      baseline={baseline}
+      confusionMatrix={confusionMatrix}
+      probabilityBins={probabilityBins}
+      diagnostics={diagnostics}
+    />
   );
 }
