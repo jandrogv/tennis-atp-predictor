@@ -19,13 +19,31 @@ The project is built around a practical question: how can a tennis prediction co
 | Machine learning | Candidate comparison, calibration experiments and temporal leakage audits |
 | Product development | Responsive exploration across matches, players, rankings, tournaments and model evidence |
 
-## Explore the product
+## Alcaraz vs Sinner on clay
 
-### Match predictions
+**Does the player with the higher overall rating also lead on clay?** Elo estimates a player’s strength from match results. Overall Elo uses matches across surfaces. Clay Elo focuses on matches played on clay.
 
-Upcoming matches pair model probabilities with rankings, Elo context and the signals behind the forecast. The detail view is designed to support interpretation rather than present certainty.
+[**Compare Alcaraz and Sinner on clay**](https://atpinsight-two.vercel.app/compare?players=207989%2C206173&surface=Clay) · [Choose other players](https://atpinsight-two.vercel.app/compare)
+
+<a href="https://atpinsight-two.vercel.app/compare?players=207989%2C206173&amp;surface=Clay">
+  <picture>
+    <source media="(max-width: 520px)" srcset="docs/assets/screenshots/alcaraz-sinner-mobile.png">
+    <img src="docs/assets/screenshots/alcaraz-sinner.png" alt="Jannik Sinner leads Carlos Alcaraz on overall Elo, while Alcaraz leads on clay.">
+  </picture>
+</a>
+
+In the view captured on 15 December 2026, **Jannik Sinner led overall** by 119.5 Elo points, while **Carlos Alcaraz led on clay** by 34.4. Switch from **Clay** to **Hard** in the app to see how the comparison changes.
+
+*The horizontal axes follow match order. Equal positions on the two lines can represent different dates.*
+
+## Inside a match prediction
+
+Surface ratings are one part of a match preview. Open a match to see the estimated win probabilities alongside each player’s ranking, recent form and head-to-head record. A short playing history gives the model less evidence to work with.
 
 ![ATP Insight prediction detail](docs/assets/screenshots/Predictions%20Detail.png)
+
+<details>
+<summary>Explore player profiles, tournament draws and model performance</summary>
 
 ### Player profiles and comparison
 
@@ -45,19 +63,13 @@ The model area documents candidate performance, the ranking baseline, calibratio
 
 ![ATP Insight model performance](docs/assets/screenshots/Model.png)
 
-## Product capabilities
+</details>
 
-| Area | Experience |
-|---|---|
-| Home | Current tournaments, featured matches and entry points into the analytical product |
-| Predictions | Upcoming match probabilities with confidence and model-signal context |
-| Players | Searchable directory, player profiles and performance history |
-| Compare | Side-by-side ranking, Elo, surface and recent-form comparison |
-| Rankings | ATP standings plus general and surface-specific Elo views |
-| Tournaments | Current and historical events, results and draw context |
-| Model | Candidate comparison, baseline, calibration and feature-importance views |
+## From match records to the app
 
-## From records to product
+I cleaned historical ATP results, matched player identities across tournaments and calculated ratings in match order. I compared models in Python, defined the requirements and designed the interface. I used Codex to implement it in Next.js and TypeScript. The app reads versioned data files. The published figures can lag behind recent results.
+
+[Data pipeline](docs/data-pipeline.md) · [How Elo works](docs/rating-system.md) · [Architecture](docs/architecture.md)
 
 ~~~mermaid
 flowchart LR
@@ -70,13 +82,12 @@ flowchart LR
     G --> H["ATP Insight web application"]
 ~~~
 
-The public application consumes a compact, curated presentation layer. Large datasets, credentials, generated model artifacts and operational source systems are intentionally excluded from this portfolio repository.
-
-## Analytical methodology
+<details>
+<summary>Data quality and tennis features</summary>
 
 ### Data and quality
 
-Historical tournament, player, ranking and match records are standardized before analysis. The workflow resolves identifiers and names, aligns dates and surfaces, validates required fields and preserves chronological order. Coverage and missingness are treated as part of the analytical evidence, not hidden implementation details.
+Historical tournament, player, ranking and match records are standardized before analysis. The workflow resolves identifiers and names, aligns dates and surfaces, validates required fields and preserves chronological order. The data quality checks document coverage gaps and missing values.
 
 ### Tennis-specific signals
 
@@ -89,7 +100,16 @@ Historical tournament, player, ranking and match records are standardized before
 
 Elo provides a dynamic view of strength: ratings change after each result, with larger movements when the outcome is more surprising. Surface-specific ratings add context for hard, clay and grass courts while acknowledging that sparse histories create greater uncertainty.
 
-### Modeling and evaluation
+</details>
+
+## What the model scores can tell us
+
+Two Elo features in the October 2026 evaluation included the result of the match being scored. Model selection and reporting also used the same matches. That makes the historical scores unsuitable for estimating performance on unseen matches or claiming an advantage over the ranking baseline.
+
+[Inspect the model](https://atpinsight-two.vercel.app/model) · [Read the evaluation](docs/evaluation.md) · [Review the limitations](docs/limitations.md)
+
+<details>
+<summary>Historical results from 5 October 2026 and their limitations</summary>
 
 The 5 October 2026 run compared two models on the same 1,146 matches and selected XGBoost without sigmoid calibration. **The evaluation contains outcome leakage.** Two Elo inputs include the result of the match being predicted, and model selection reused the reporting sample.
 
@@ -101,6 +121,8 @@ The 5 October 2026 run compared two models on the same 1,146 matches and selecte
 
 These historical scores can overstate future performance. The [evaluation report](docs/evaluation.md) explains the sample changes since June and why the ranking comparison cannot establish a predictive advantage.
 
+</details>
+
 ## Technology
 
 | Layer | Technologies |
@@ -110,7 +132,8 @@ These historical scores can overstate future performance. The [evaluation report
 | Product | Next.js, React, TypeScript, Tailwind CSS and accessible UI primitives |
 | Delivery | Static curated data, responsive visualization, SEO and Vercel |
 
-## Documentation
+<details>
+<summary>Technical documentation</summary>
 
 ### Product and architecture
 
@@ -133,9 +156,11 @@ These historical scores can overstate future performance. The [evaluation report
 - [Future improvements](docs/future-improvements.md)
 - [Asset attribution](docs/asset-attribution.md)
 
+</details>
+
 ## Limitations and responsible use
 
-Coverage varies across seasons, players, surfaces and match-stat fields. New or lower-ranked players have less historical evidence; incomplete serve statistics reduce some rolling features; and rankings or ratings cannot capture injuries, fatigue, travel, withdrawals or late lineup changes. Model quality can also shift as the tour evolves.
+Coverage varies across seasons, players, surfaces and match-stat fields. New or lower-ranked players have less historical evidence. Incomplete serve statistics reduce the coverage of some rolling features. Rankings and ratings cannot capture injuries, fatigue, travel, withdrawals or late lineup changes. Model quality can also shift as the tour evolves.
 
 ATP Insight is an experimental analytics and portfolio project. Its probabilities are not betting or financial advice, and future results are not guaranteed. Read the full [limitations and responsible-use notes](docs/limitations.md).
 
