@@ -43,7 +43,7 @@ export function PlayerProfileView({
   const winLossRecord = formatWinLoss(profile);
   const currentSurfaceEloAvailable = hasAnyCurrentSurfaceElo(ranking);
   const surfacePerformanceRows = buildSurfacePerformanceRows(surfaceSummary, ranking);
-  const historicalMatches = ranking?.matches_played ?? profile.historical_matches;
+  const historicalMatches = profile.historical_matches || ranking?.matches_played || "";
   const surfacePerformanceYear = inferSurfacePerformanceYear(recentMatches, relatedMatches);
   const bestSurfacePerformance = getBestSurfacePerformance(surfacePerformanceRows);
 

@@ -129,7 +129,8 @@ test("sitemap stays focused on representative, canonical portfolio URLs", async 
     tournamentUrls.map((url) => decodeURIComponent(new URL(url).pathname.split("/").at(-1))),
     expectedTournamentSlugs
   );
-  assert.ok(entries.length >= 140 && entries.length <= 170, `unexpected focused sitemap size: ${entries.length}`);
+  assert.equal(entries.length, STATIC_ROUTES.length + expectedPlayerIds.length + expectedTournamentSlugs.length,
+    "sitemap should contain only the static routes, top players and published tournament pages");
 
   assert.doesNotMatch(sitemapRouteSource, /getTournamentMatches|getCurrentMatchStatistics/);
   assert.doesNotMatch(sitemapBuilderSource, /has_match_statistics|statistics\.matches|lastModified:\s*new Date\(\)/);

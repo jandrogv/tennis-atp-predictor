@@ -24,6 +24,8 @@ export async function generateMetadata({
     !tournament?.tournament_slug ||
     !match ||
     match.status !== "completed" ||
+    match.year !== Number(tournament.year) ||
+    match.tournament.id !== tournament.tournament_id ||
     match.tournament.slug !== tournament.tournament_slug ||
     !playerOne ||
     !playerTwo
@@ -57,7 +59,8 @@ export default async function TournamentMatchStatisticsPage({
       tournamentId={tournament.tournament_slug}
       tournamentName={tournament.tournament_name}
       loadFailed={record === null}
-      record={record?.tournament.slug === tournament.tournament_slug ? record : undefined}
+      record={record?.tournament.slug === tournament.tournament_slug &&
+        record.tournament.id === tournament.tournament_id && record.year === Number(tournament.year) ? record : undefined}
     />
   );
 }

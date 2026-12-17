@@ -1,0 +1,2324 @@
+ranking_date,player_id,player_name,atp_rank,atp_points,atp_points_change,atp_rank_change,country,age,source_file
+2026-11-30,100644,Alexander Zverev,1,10350,0.0,0.0,GER,29,atp_rankings_2026_11_30.csv
+2026-11-30,206173,Jannik Sinner,2,7950,0.0,0.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,207989,Carlos Alcaraz,3,7600,0.0,0.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,210097,Ben Shelton,4,5570,0.0,0.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,106421,Daniil Medvedev,5,4220,0.0,0.0,RUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,209950,Arthur Fils,6,3825,0.0,0.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,207925,Flavio Cobolli,7,3680,0.0,0.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,126207,Frances Tiafoe,8,3590,0.0,0.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,126203,Taylor Fritz,9,3300,0.0,0.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,212588,Rafael Jodar,10,3234,0.0,0.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,200282,Alex De Minaur,11,3170,0.0,0.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,104925,Novak Djokovic,12,2940,0.0,0.0,SRB,39,atp_rankings_2026_11_30.csv
+2026-11-30,126205,Tommy Paul,13,2925,0.0,0.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,208103,Jiri Lehecka,14,2540,0.0,0.0,CZE,25,atp_rankings_2026_11_30.csv
+2026-11-30,210084,Jakub Mensik,15,2500,0.0,0.0,CZE,21,atp_rankings_2026_11_30.csv
+2026-11-30,200221,Alejandro Davidovich Fokina,16,2500,0.0,0.0,ESP,27,atp_rankings_2026_11_30.csv
+2026-11-30,200000,Felix Auger Aliassime,17,2465,0.0,0.0,CAN,26,atp_rankings_2026_11_30.csv
+2026-11-30,134770,Casper Ruud,18,2435,0.0,0.0,NOR,27,atp_rankings_2026_11_30.csv
+2026-11-30,206909,Brandon Nakashima,19,2360,0.0,0.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,202103,Francisco Cerundolo,20,2220,0.0,0.0,ARG,28,atp_rankings_2026_11_30.csv
+2026-11-30,209260,Luciano Darderi,21,2160,0.0,0.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,210530,Learner Tien,22,2145,0.0,0.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,126094,Andrey Rublev,23,2085,0.0,0.0,RUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,111575,Karen Khachanov,24,1980,0.0,0.0,RUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,122330,Alexander Bublik,25,1885,0.0,0.0,KAZ,29,atp_rankings_2026_11_30.csv
+2026-11-30,200473,Valentin Vacherot,26,1790,0.0,0.0,MON,28,atp_rankings_2026_11_30.csv
+2026-11-30,207518,Lorenzo Musetti,27,1785,0.0,0.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,210696,Alexander Blockx,28,1640,0.0,0.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,144869,Tomas Martin Etcheverry,29,1640,0.0,0.0,ARG,27,atp_rankings_2026_11_30.csv
+2026-11-30,128034,Hubert Hurkacz,30,1625,0.0,0.0,POL,29,atp_rankings_2026_11_30.csv
+2026-11-30,126214,Alejandro Tabilo,31,1595,0.0,0.0,CHI,29,atp_rankings_2026_11_30.csv
+2026-11-30,209860,Ignacio Buse,32,1495,0.0,1.0,PER,22,atp_rankings_2026_11_30.csv
+2026-11-30,209414,Luca Van Assche,33,1492,0.0,1.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,209259,Arthur Fery,34,1485,-22.0,-2.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,210506,Alex Michelsen,35,1480,0.0,0.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,126774,Stefanos Tsitsipas,36,1430,0.0,0.0,GRE,28,atp_rankings_2026_11_30.csv
+2026-11-30,208286,Matteo Arnaldi,37,1321,0.0,0.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,200005,Ugo Humbert,38,1320,0.0,0.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,105526,Jan Lennard Struff,39,1296,0.0,0.0,GER,36,atp_rankings_2026_11_30.csv
+2026-11-30,122298,Botic Van De Zandschulp,40,1280,0.0,0.0,NED,31,atp_rankings_2026_11_30.csv
+2026-11-30,132686,Nuno Borges,41,1241,0.0,0.0,POR,29,atp_rankings_2026_11_30.csv
+2026-11-30,126610,Matteo Berrettini,42,1223,0.0,1.0,ITA,30,atp_rankings_2026_11_30.csv
+2026-11-30,210017,Daniel Merida Aguilar,43,1220,-17.0,-1.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,200267,Zizou Bergs,44,1220,0.0,0.0,BEL,27,atp_rankings_2026_11_30.csv
+2026-11-30,111460,Quentin Halys,45,1214,0.0,0.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,211663,Joao Fonseca,46,1200,0.0,0.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,202058,Thiago Agustin Tirante,47,1197,0.0,0.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,210338,Arthur Gea,48,1146,0.0,0.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,208363,Mariano Navone,49,1095,0.0,0.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,134868,Tallon Griekspoor,50,1075,0.0,0.0,NED,30,atp_rankings_2026_11_30.csv
+2026-11-30,133430,Denis Shapovalov,51,1055,0.0,0.0,CAN,27,atp_rankings_2026_11_30.csv
+2026-11-30,111815,Cameron Norrie,52,1045,0.0,0.0,GBR,31,atp_rankings_2026_11_30.csv
+2026-11-30,202104,Sebastian Baez,53,1040,0.0,0.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,207678,Juan Manuel Cerundolo,54,1015,0.0,0.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,209920,Raphael Collignon,55,968,0.0,0.0,BEL,24,atp_rankings_2026_11_30.csv
+2026-11-30,210262,Jaime Faria,56,941,0.0,0.0,POR,23,atp_rankings_2026_11_30.csv
+2026-11-30,126239,Arthur Rinderknech,57,920,0.0,0.0,FRA,31,atp_rankings_2026_11_30.csv
+2026-11-30,207830,Tomas Machac,58,899,0.0,1.0,CZE,26,atp_rankings_2026_11_30.csv
+2026-11-30,105173,Adrian Mannarino,59,898,0.0,1.0,FRA,38,atp_rankings_2026_11_30.csv
+2026-11-30,209226,Adolfo Daniel Vallejo,60,897,0.0,1.0,PAR,22,atp_rankings_2026_11_30.csv
+2026-11-30,208233,Mattia Bellucci,61,879,0.0,1.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,206681,Fabian Marozsan,62,875,0.0,1.0,HUN,27,atp_rankings_2026_11_30.csv
+2026-11-30,200175,Miomir Kecmanovic,63,871,0.0,1.0,SRB,27,atp_rankings_2026_11_30.csv
+2026-11-30,208014,Rinky Hijikata,64,848,-61.0,-6.0,AUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,200116,Camilo Ugo Carabelli,65,845,0.0,0.0,ARG,27,atp_rankings_2026_11_30.csv
+2026-11-30,105870,Yannick Hanfmann,66,835,0.0,1.0,GER,35,atp_rankings_2026_11_30.csv
+2026-11-30,210319,Ethan Quinn,67,831,0.0,1.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,200240,Vit Kopriva,68,828,0.0,1.0,CZE,29,atp_rankings_2026_11_30.csv
+2026-11-30,207680,Facundo Diaz Acosta,69,828,-8.0,-3.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,144719,Jaume Munar,70,825,0.0,0.0,ESP,29,atp_rankings_2026_11_30.csv
+2026-11-30,211776,Martin Landaluce,71,822,0.0,0.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,127157,Daniel Altmaier,72,822,0.0,0.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,144684,Alex Molcan,73,820,0.0,0.0,SVK,28,atp_rankings_2026_11_30.csv
+2026-11-30,126128,Roman Safiullin,74,807,0.0,0.0,RUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,209279,Terence Atmane,75,787,0.0,0.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,105807,Pablo Carreno Busta,76,773,0.0,0.0,ESP,35,atp_rankings_2026_11_30.csv
+2026-11-30,208260,Zachary Svajda,77,759,0.0,0.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,209098,Hamad Medjedovic,78,751,0.0,0.0,SRB,23,atp_rankings_2026_11_30.csv
+2026-11-30,208882,Roman Andres Burruchaga,79,735,0.0,0.0,ARG,24,atp_rankings_2026_11_30.csv
+2026-11-30,208169,Titouan Droguet,80,732,0.0,0.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,111794,Kamil Majchrzak,81,725,0.0,0.0,POL,30,atp_rankings_2026_11_30.csv
+2026-11-30,105932,Nikoloz Basilashvili,82,696,0.0,2.0,GEO,34,atp_rankings_2026_11_30.csv
+2026-11-30,105902,James Duckworth,83,693,-14.0,0.0,AUS,34,atp_rankings_2026_11_30.csv
+2026-11-30,206499,Aleksandar Kovacevic,84,693,0.0,1.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,209409,Coleman Wong,85,692,0.0,1.0,HKG,22,atp_rankings_2026_11_30.csv
+2026-11-30,208021,Kyrian Jacquet,86,688,0.0,1.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,205734,Thiago Seyboth Wild,87,680,0.0,1.0,BRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,209976,Dino Prizmic,88,679,0.0,1.0,CRO,21,atp_rankings_2026_11_30.csv
+2026-11-30,210389,Toby Samuel,89,679,-43.0,-7.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,207985,Jacob Fearnley,90,671,0.0,0.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,106000,Damir Dzumhur,91,661,0.0,0.0,BIH,34,atp_rankings_2026_11_30.csv
+2026-11-30,105477,Marco Trungelliti,92,660,0.0,0.0,ARG,36,atp_rankings_2026_11_30.csv
+2026-11-30,126127,Benjamin Bonzi,93,657,0.0,0.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,207352,Bu Yunchaokete,94,646,0.0,0.0,CHN,24,atp_rankings_2026_11_30.csv
+2026-11-30,202385,Jenson Brooksby,95,638,0.0,0.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,106218,Marcos Giron,96,638,0.0,0.0,USA,33,atp_rankings_2026_11_30.csv
+2026-11-30,202261,Otto Virtanen,97,634,0.0,0.0,FIN,25,atp_rankings_2026_11_30.csv
+2026-11-30,200436,Zsombor Piros,98,624,0.0,0.0,HUN,27,atp_rankings_2026_11_30.csv
+2026-11-30,200443,Adam Walton,99,619,0.0,0.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,210116,Michael Zheng,100,616,0.0,0.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,105227,Marin Cilic,101,613,0.0,0.0,CRO,38,atp_rankings_2026_11_30.csv
+2026-11-30,207686,Alexander Shevchenko,102,609,0.0,0.0,KAZ,26,atp_rankings_2026_11_30.csv
+2026-11-30,200624,Sebastian Korda,103,590,0.0,0.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,102093,Martin Damm,104,588,0.0,0.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,144750,Lloyd Harris,105,579,0.0,0.0,RSA,29,atp_rankings_2026_11_30.csv
+2026-11-30,207411,Jesper De Jong,106,575,0.0,0.0,NED,26,atp_rankings_2026_11_30.csv
+2026-11-30,200059,Yibing Wu,107,571,0.0,0.0,CHN,27,atp_rankings_2026_11_30.csv
+2026-11-30,106198,Hugo Dellien,108,566,0.0,0.0,BOL,33,atp_rankings_2026_11_30.csv
+2026-11-30,210460,Nishesh Basavareddy,109,545,0.0,0.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,144895,Corentin Moutet,110,540,0.0,0.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,132283,Lorenzo Sonego,111,539,0.0,0.0,ITA,31,atp_rankings_2026_11_30.csv
+2026-11-30,200384,Hugo Gaston,112,531,0.0,0.0,FRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,207494,Dalibor Svrcina,113,530,0.0,0.0,CZE,24,atp_rankings_2026_11_30.csv
+2026-11-30,206889,Clement Chidekh,114,527,0.0,2.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,123828,Jan Choinski,115,520,-7.0,-1.0,GBR,30,atp_rankings_2026_11_30.csv
+2026-11-30,210012,Henrique Rocha,116,520,-7.0,-1.0,POR,22,atp_rankings_2026_11_30.csv
+2026-11-30,208013,Dane Sweeny,117,512,31.0,6.0,AUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,106331,Christopher Oconnell,118,505,0.0,0.0,AUS,32,atp_rankings_2026_11_30.csv
+2026-11-30,200514,Jurij Rodionov,119,498,0.0,0.0,AUT,27,atp_rankings_2026_11_30.csv
+2026-11-30,124079,Pedro Martinez,120,497,0.0,0.0,ESP,29,atp_rankings_2026_11_30.csv
+2026-11-30,208316,Valentin Royer,121,493,0.0,0.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,124116,Sebastian Ofner,122,491,0.0,0.0,AUT,30,atp_rankings_2026_11_30.csv
+2026-11-30,207182,Emilio Nava,123,477,0.0,1.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,127339,Borna Gojo,124,469,0.0,1.0,CRO,28,atp_rankings_2026_11_30.csv
+2026-11-30,208859,Francesco Passaro,125,465,0.0,1.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,200647,Sho Shimabukuro,126,457,0.0,1.0,JPN,29,atp_rankings_2026_11_30.csv
+2026-11-30,111513,Laslo Djere,127,454,0.0,1.0,SRB,31,atp_rankings_2026_11_30.csv
+2026-11-30,200615,Alexei Popyrin,128,448,0.0,1.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,200711,Nicolas Mejia,129,446,-75.0,-12.0,COL,26,atp_rankings_2026_11_30.csv
+2026-11-30,209262,Tristan Schoolkate,130,445,38.0,13.0,AUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,208278,Shintaro Mochizuki,131,444,0.0,-1.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,208024,Max Alcala Gurri,132,442,0.0,-1.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,207663,Nikolas Sanchez Izquierdo,133,438,0.0,-1.0,ESP,27,atp_rankings_2026_11_30.csv
+2026-11-30,208852,Stefanos Sakellaridis,134,431,0.0,-1.0,GRE,22,atp_rankings_2026_11_30.csv
+2026-11-30,213608,Moise Kouame,135,429,0.0,-1.0,FRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,208361,Gustavo Heide,136,429,0.0,-1.0,BRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,105777,Grigor Dimitrov,137,422,0.0,-1.0,BUL,35,atp_rankings_2026_11_30.csv
+2026-11-30,207681,Francisco Comesana,138,421,0.0,-1.0,ARG,26,atp_rankings_2026_11_30.csv
+2026-11-30,210536,Rei Sakamoto,139,420,0.0,-1.0,JPN,20,atp_rankings_2026_11_30.csv
+2026-11-30,126952,Soon Woo Kwon,140,419,0.0,-1.0,KOR,28,atp_rankings_2026_11_30.csv
+2026-11-30,126846,Aleksandar Vukic,141,418,0.0,-1.0,AUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,210748,Federico Cina,142,415,0.0,-1.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,208659,Giovanni Mpetshi Perricard,143,411,0.0,-1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212063,Matej Dodig,144,406,0.0,0.0,CRO,21,atp_rankings_2026_11_30.csv
+2026-11-30,126504,Andrea Pellegrino,145,404,0.0,0.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,208010,Pablo Llamas Ruiz,146,403,0.0,0.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,208843,Jerome Kym,147,403,0.0,0.0,SUI,23,atp_rankings_2026_11_30.csv
+2026-11-30,105916,Marton Fucsovics,148,400,0.0,0.0,HUN,34,atp_rankings_2026_11_30.csv
+2026-11-30,209147,Vilius Gaubas,149,389,0.0,2.0,LTU,21,atp_rankings_2026_11_30.csv
+2026-11-30,210464,Darwin Blanch,150,386,0.0,2.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,111581,Michael Mmoh,151,386,0.0,2.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,208119,Liam Draxl,152,379,0.0,2.0,CAN,24,atp_rankings_2026_11_30.csv
+2026-11-30,210157,Dylan Dietrich,153,379,0.0,2.0,SUI,22,atp_rankings_2026_11_30.csv
+2026-11-30,209899,Ilia Simakin,154,367,-25.0,-4.0,RUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,210167,Tom Gentzsch,155,363,0.0,1.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,209903,Lukas Neumayer,156,362,0.0,1.0,AUT,24,atp_rankings_2026_11_30.csv
+2026-11-30,124186,Alexandre Muller,157,361,0.0,1.0,FRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,207733,Jack Draper,158,360,0.0,1.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,111190,Zhizhen Zhang,159,354,0.0,1.0,CHN,30,atp_rankings_2026_11_30.csv
+2026-11-30,105583,Dusan Lajovic,160,353,0.0,1.0,SRB,36,atp_rankings_2026_11_30.csv
+2026-11-30,106121,Taro Daniel,161,350,0.0,1.0,JPN,33,atp_rankings_2026_11_30.csv
+2026-11-30,104527,Stan Wawrinka,162,343,0.0,2.0,SUI,41,atp_rankings_2026_11_30.csv
+2026-11-30,211618,Jan Kumstat,163,341,-7.0,0.0,CZE,19,atp_rankings_2026_11_30.csv
+2026-11-30,209113,Gabriel Diallo,164,339,0.0,1.0,CAN,25,atp_rankings_2026_11_30.csv
+2026-11-30,200303,Pavel Kotov,165,339,0.0,1.0,RUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,126129,Billy Harris,166,339,0.0,1.0,GBR,31,atp_rankings_2026_11_30.csv
+2026-11-30,200462,Andrea Guerrieri,167,339,0.0,1.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210136,Mark Lajal,168,336,0.0,1.0,EST,23,atp_rankings_2026_11_30.csv
+2026-11-30,212082,Joel Schwaerzler,169,334,0.0,1.0,AUT,20,atp_rankings_2026_11_30.csv
+2026-11-30,206904,Gauthier Onclin,170,333,0.0,1.0,BEL,25,atp_rankings_2026_11_30.csv
+2026-11-30,149282,Nicolai Budkov Kjaer,171,331,0.0,1.0,NOR,20,atp_rankings_2026_11_30.csv
+2026-11-30,209849,Sascha Gueymard Wayenburg,172,325,0.0,1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,106065,Marco Cecchinato,173,325,0.0,1.0,ITA,34,atp_rankings_2026_11_30.csv
+2026-11-30,213149,Felix Balshaw,174,324,0.0,1.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,207815,Guido Ivan Justo,175,324,6.0,4.0,ARG,28,atp_rankings_2026_11_30.csv
+2026-11-30,106071,Bernard Tomic,176,322,0.0,0.0,AUS,34,atp_rankings_2026_11_30.csv
+2026-11-30,209983,Mika Brunold,177,320,0.0,0.0,SUI,22,atp_rankings_2026_11_30.csv
+2026-11-30,208210,Chris Rodesch,178,317,0.0,2.0,LUX,25,atp_rankings_2026_11_30.csv
+2026-11-30,208540,Inaki Montes De La Torre,179,316,0.0,2.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,206307,Joao Lucas Reis Da Silva,180,315,0.0,2.0,BRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,212309,Diego Dedura Palomero,181,315,8.0,4.0,GER,18,atp_rankings_2026_11_30.csv
+2026-11-30,202127,Clement Tabur,182,308,0.0,1.0,FRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,208293,Gonzalo Bueno,183,307,0.0,1.0,PER,22,atp_rankings_2026_11_30.csv
+2026-11-30,207799,Matheus Pucinelli De Almeida,184,305,0.0,2.0,BRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,105882,Stefano Travaglia,185,305,0.0,2.0,ITA,34,atp_rankings_2026_11_30.csv
+2026-11-30,208004,Harold Mayot,186,304,0.0,2.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,209284,Elmer Moller,187,302,-94.0,-38.0,DEN,23,atp_rankings_2026_11_30.csv
+2026-11-30,209957,Jack Pinnington Jones,188,302,0.0,2.0,GBR,23,atp_rankings_2026_11_30.csv
+2026-11-30,200008,Alexis Galarneau,189,297,0.0,3.0,CAN,27,atp_rankings_2026_11_30.csv
+2026-11-30,207729,Tristan Boyer,190,296,0.0,3.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210412,Juan Manuel La Serna,191,294,30.0,21.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,202333,Keegan Smith,192,292,-11.0,-3.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,122554,David Jorda Sanchis,193,290,6.0,7.0,ESP,32,atp_rankings_2026_11_30.csv
+2026-11-30,207608,Timofey Skatov,194,290,0.0,0.0,KAZ,25,atp_rankings_2026_11_30.csv
+2026-11-30,202146,Luka Pavlovic,195,288,0.0,0.0,FRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,210005,Kilian Feldbausch,196,288,0.0,0.0,SUI,21,atp_rankings_2026_11_30.csv
+2026-11-30,210318,Andre Ilagan,197,288,0.0,0.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,200416,August Holmgren,198,286,0.0,0.0,DEN,28,atp_rankings_2026_11_30.csv
+2026-11-30,210220,Edas Butvilas,199,285,0.0,0.0,LTU,22,atp_rankings_2026_11_30.csv
+2026-11-30,211902,Henry Searle,200,281,25.0,19.0,GBR,20,atp_rankings_2026_11_30.csv
+2026-11-30,200670,J J Wolf,201,280,0.0,0.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,208364,Franco Roncadelli,202,279,10.0,8.0,URU,26,atp_rankings_2026_11_30.csv
+2026-11-30,200188,Matteo Martineau,203,279,0.0,-1.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,144642,Tomas Barrios Vera,204,278,0.0,-1.0,CHI,28,atp_rankings_2026_11_30.csv
+2026-11-30,211711,Braden Shick,205,278,0.0,-1.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,206750,Daniil Glinka,206,278,0.0,-1.0,EST,26,atp_rankings_2026_11_30.csv
+2026-11-30,210297,Lautaro Midon,207,275,-44.0,-29.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,202359,Marvin Moeller,208,274,0.0,-2.0,GER,27,atp_rankings_2026_11_30.csv
+2026-11-30,210178,Juan Carlos Prado Angelo,209,273,-25.0,-18.0,BOL,21,atp_rankings_2026_11_30.csv
+2026-11-30,200677,Rio Noguchi,210,272,0.0,-2.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,210472,Oliver Tarvet,211,270,0.0,-2.0,GBR,23,atp_rankings_2026_11_30.csv
+2026-11-30,207546,Pol Martin Tiffon,212,268,0.0,-1.0,ESP,27,atp_rankings_2026_11_30.csv
+2026-11-30,106293,Kimmer Coppejans,213,267,8.0,3.0,BEL,32,atp_rankings_2026_11_30.csv
+2026-11-30,200748,Andres Andrade,214,261,0.0,-1.0,ECU,27,atp_rankings_2026_11_30.csv
+2026-11-30,106281,Liam Broady,215,261,0.0,0.0,GBR,32,atp_rankings_2026_11_30.csv
+2026-11-30,202354,Matthew Dellavedova,216,259,5.0,8.0,AUS,26,atp_rankings_2026_11_30.csv
+2026-11-30,212256,Colton Smith,217,256,0.0,1.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,134840,Raul Brancaccio,218,256,0.0,2.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,200329,Remy Bertola,219,255,0.0,2.0,SUI,28,atp_rankings_2026_11_30.csv
+2026-11-30,125802,Ilya Ivashka,220,254,0.0,2.0,BLR,32,atp_rankings_2026_11_30.csv
+2026-11-30,208854,Aidan Mayo,221,254,0.0,2.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,106329,Thiago Monteiro,222,253,0.0,3.0,BRA,32,atp_rankings_2026_11_30.csv
+2026-11-30,209875,Alex Barrena,223,253,0.0,3.0,ARG,24,atp_rankings_2026_11_30.csv
+2026-11-30,106057,Facundo Mena,224,251,-22.0,-17.0,ARG,34,atp_rankings_2026_11_30.csv
+2026-11-30,129911,Marat Sharipov,225,250,0.0,4.0,RUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,144821,Genaro Alberto Olivieri,226,250,8.0,12.0,ARG,28,atp_rankings_2026_11_30.csv
+2026-11-30,211617,Maxim Mrva,227,249,0.0,3.0,CZE,19,atp_rankings_2026_11_30.csv
+2026-11-30,208069,Max Houkes,228,248,-13.0,-14.0,NED,26,atp_rankings_2026_11_30.csv
+2026-11-30,209405,Daniel Rincon,229,248,4.0,6.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,106109,Alex Bolt,230,247,-10.0,-13.0,AUS,33,atp_rankings_2026_11_30.csv
+2026-11-30,117357,Omar Jasika,231,247,19.0,19.0,AUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,208353,Francesco Maestrelli,232,246,0.0,1.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,210221,Jay Dylan Hara Friend,233,246,0.0,1.0,JPN,22,atp_rankings_2026_11_30.csv
+2026-11-30,209992,Juncheng Shang,234,242,0.0,3.0,CHN,21,atp_rankings_2026_11_30.csv
+2026-11-30,200335,Felipe Meligeni Alves,235,242,75.0,87.0,BRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,208134,Luca Nardi,236,241,0.0,4.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,208819,Max Hans Rehberg,237,241,0.0,4.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,208279,Alejandro Moro Canas,238,241,0.0,4.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,207784,Harry Wendelken,239,240,-7.0,-8.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,202475,Philip Henning,240,239,-5.0,-4.0,RSA,26,atp_rankings_2026_11_30.csv
+2026-11-30,105732,Pierre Hugues Herbert,241,238,0.0,2.0,FRA,35,atp_rankings_2026_11_30.csv
+2026-11-30,133297,Yosuke Watanuki,242,238,0.0,2.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,212020,Michele Ribecai,243,238,-4.0,-4.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,209874,Maks Kasnikowski,244,237,0.0,1.0,POL,23,atp_rankings_2026_11_30.csv
+2026-11-30,122669,Juan Pablo Varillas,245,235,-12.0,-13.0,PER,31,atp_rankings_2026_11_30.csv
+2026-11-30,105138,Roberto Bautista Agut,246,233,0.0,0.0,ESP,38,atp_rankings_2026_11_30.csv
+2026-11-30,200516,Patrick Kypson,247,233,0.0,0.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210053,Luka Mikrut,248,231,0.0,0.0,CRO,22,atp_rankings_2026_11_30.csv
+2026-11-30,208269,Felix Gill,249,230,-21.0,-22.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,202358,Chun Hsin Tseng,250,228,0.0,-1.0,TPE,25,atp_rankings_2026_11_30.csv
+2026-11-30,209857,Leandro Riedi,251,227,0.0,0.0,SUI,24,atp_rankings_2026_11_30.csv
+2026-11-30,211542,Filippo Romano,252,227,6.0,6.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,126964,Vitaliy Sachko,253,225,0.0,-1.0,UKR,29,atp_rankings_2026_11_30.csv
+2026-11-30,111576,Sumit Nagal,254,225,0.0,-1.0,IND,29,atp_rankings_2026_11_30.csv
+2026-11-30,106426,Cristian Garin,255,224,0.0,-1.0,CHI,30,atp_rankings_2026_11_30.csv
+2026-11-30,208118,Eliot Spizzirri,256,223,0.0,-1.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,210202,Rodrigo Pacheco Mendez,257,223,0.0,-1.0,MEX,21,atp_rankings_2026_11_30.csv
+2026-11-30,209406,Abedallah Shelbayh,258,221,0.0,-1.0,JOR,23,atp_rankings_2026_11_30.csv
+2026-11-30,207130,Matias Soto,259,220,0.0,0.0,CHI,27,atp_rankings_2026_11_30.csv
+2026-11-30,210478,Sebastian Gorzny,260,218,0.0,1.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,208502,Dominic Stricker,261,217,0.0,1.0,SUI,24,atp_rankings_2026_11_30.csv
+2026-11-30,200318,Yu Hsiou Hsu,262,217,0.0,1.0,TPE,27,atp_rankings_2026_11_30.csv
+2026-11-30,211533,Gianluca Cadenasso,263,216,0.0,1.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,123921,Calvin Hemery,264,216,0.0,1.0,FRA,31,atp_rankings_2026_11_30.csv
+2026-11-30,111456,Mackenzie Mcdonald,265,215,0.0,1.0,USA,31,atp_rankings_2026_11_30.csv
+2026-11-30,212044,Yi Zhou,266,214,0.0,1.0,CHN,21,atp_rankings_2026_11_30.csv
+2026-11-30,106148,Roberto Carballes Baena,267,213,0.0,1.0,ESP,33,atp_rankings_2026_11_30.csv
+2026-11-30,207527,Buvaysar Gadamauri,268,210,0.0,3.0,BEL,26,atp_rankings_2026_11_30.csv
+2026-11-30,206470,Cezar Cretu,269,210,-2.0,1.0,ROU,25,atp_rankings_2026_11_30.csv
+2026-11-30,111578,Stefan Kozlov,270,210,-9.0,-10.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,209254,Valerio Aboian,271,210,0.0,1.0,ARG,24,atp_rankings_2026_11_30.csv
+2026-11-30,209951,Petr Bar Biryukov,272,209,2.0,2.0,RUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,212225,Thomas Faurel,273,208,22.0,20.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,208913,Juan Bautista Torres,274,208,21.0,16.0,ARG,24,atp_rankings_2026_11_30.csv
+2026-11-30,106177,Oriol Roca Batalla,275,205,0.0,0.0,ESP,33,atp_rankings_2026_11_30.csv
+2026-11-30,106310,Alexander Ritschard,276,204,-8.0,-7.0,SUI,32,atp_rankings_2026_11_30.csv
+2026-11-30,210119,Andrej Nedic,277,204,0.0,-1.0,BIH,22,atp_rankings_2026_11_30.csv
+2026-11-30,124187,Reilly Opelka,278,200,0.0,-1.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,209407,Max Basing,279,200,0.0,-1.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,209890,Mili Poljicak,280,199,0.0,-1.0,CRO,22,atp_rankings_2026_11_30.csv
+2026-11-30,210558,Hynek Barton,281,199,0.0,-1.0,CZE,22,atp_rankings_2026_11_30.csv
+2026-11-30,144645,Zdenek Kolar,282,198,0.0,-1.0,CZE,30,atp_rankings_2026_11_30.csv
+2026-11-30,200277,Charles Broom,283,197,0.0,-1.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,211627,Hayato Matsuoka,284,197,43.0,54.0,JPN,21,atp_rankings_2026_11_30.csv
+2026-11-30,212251,Daniel Milavsky,285,197,0.0,-2.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,209318,Petr Nesterov,286,196,0.0,-2.0,BUL,23,atp_rankings_2026_11_30.csv
+2026-11-30,111806,Fajing Sun,287,196,0.0,-2.0,CHN,30,atp_rankings_2026_11_30.csv
+2026-11-30,207797,Jonas Forejtek,288,193,0.0,-1.0,CZE,25,atp_rankings_2026_11_30.csv
+2026-11-30,208457,Radu Mihai Papoe,289,190,0.0,-1.0,ROU,24,atp_rankings_2026_11_30.csv
+2026-11-30,201987,Masamichi Imamura,290,190,73.0,129.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,212051,Joaquin  Aguilar Cardozo,291,186,6.0,6.0,URU,21,atp_rankings_2026_11_30.csv
+2026-11-30,200572,Nick Hardt,292,185,0.0,2.0,DOM,26,atp_rankings_2026_11_30.csv
+2026-11-30,207129,Yanki Erel,293,185,0.0,2.0,TUR,26,atp_rankings_2026_11_30.csv
+2026-11-30,209355,Timo Legout,294,184,25.0,36.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,127108,Igor Ribeiro Marcondes,295,183,22.0,32.0,BRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,211566,Patrick Schoen,296,182,24.0,37.0,SUI,21,atp_rankings_2026_11_30.csv
+2026-11-30,207969,Stefan Dostanic,297,181,0.0,-1.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,209322,Martin Krumich,298,180,0.0,1.0,CZE,23,atp_rankings_2026_11_30.csv
+2026-11-30,212219,Mees Rottgering,299,179,0.0,1.0,NED,19,atp_rankings_2026_11_30.csv
+2026-11-30,209898,Dali Blanch,300,179,7.0,14.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,133872,Enrico Dalla Valle,301,178,0.0,1.0,ITA,28,atp_rankings_2026_11_30.csv
+2026-11-30,105841,Lorenzo Giustino,302,177,-3.0,-4.0,ITA,35,atp_rankings_2026_11_30.csv
+2026-11-30,202239,Florian Broska,303,175,0.0,2.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,206662,Georgii Kravchenko,304,175,-12.0,-12.0,UKR,26,atp_rankings_2026_11_30.csv
+2026-11-30,109303,Stefano Napolitano,305,174,0.0,2.0,ITA,31,atp_rankings_2026_11_30.csv
+2026-11-30,202400,Alastair Gray,306,174,-21.0,-20.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,212241,Carlo Alberto Caniato,307,174,0.0,1.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,211639,Alejo Sanchez Quilez,308,174,5.0,13.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,208046,Pedro Boscardin Dias,309,174,0.0,0.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,202262,Filip Cristian Jianu,310,174,-14.0,-21.0,ROU,25,atp_rankings_2026_11_30.csv
+2026-11-30,209911,Guy Den Ouden,311,173,0.0,0.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,202260,Henri Squire,312,173,0.0,0.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,131911,Lucas Poullain,313,173,0.0,0.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,144817,Marc Andrea Huesler,314,171,0.0,1.0,SUI,30,atp_rankings_2026_11_30.csv
+2026-11-30,209952,Sean Cuenin,315,171,0.0,1.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,208029,Holger Rune,316,170,0.0,2.0,DEN,23,atp_rankings_2026_11_30.csv
+2026-11-30,209506,Francesco Forti,317,169,0.0,3.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,111200,Elias Ymer,318,167,-8.0,-14.0,SWE,30,atp_rankings_2026_11_30.csv
+2026-11-30,200259,Ugo Blanchet,319,167,0.0,4.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210682,Federico Bondioli,320,167,11.0,15.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,208144,Giles Hussey,321,166,0.0,3.0,GBR,29,atp_rankings_2026_11_30.csv
+2026-11-30,210340,Philip Sekulic,322,166,-12.0,-21.0,AUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,202147,Florent Bax,323,166,-21.0,-32.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,207415,Daniel Michalski,324,164,-7.0,-7.0,POL,26,atp_rankings_2026_11_30.csv
+2026-11-30,210317,James Mccabe,325,163,-12.0,-19.0,AUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,207760,Anton Matusevich,326,162,0.0,0.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,207491,Sandro Kopp,327,162,-14.0,-24.0,AUT,26,atp_rankings_2026_11_30.csv
+2026-11-30,213178,Cruz Hewitt,328,161,0.0,0.0,AUS,17,atp_rankings_2026_11_30.csv
+2026-11-30,210129,Samuele Pieri,329,161,-13.0,-19.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,126652,Jay Clarke,330,159,-49.0,-57.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,106362,Laurent Lokoli,331,158,0.0,1.0,FRA,32,atp_rankings_2026_11_30.csv
+2026-11-30,212785,Carlos Maria Zarate,332,158,-1.0,-1.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,106380,Gonzalo Villanueva,333,158,-3.0,-4.0,ARG,31,atp_rankings_2026_11_30.csv
+2026-11-30,213760,Pavel Lagutin,334,157,6.0,11.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,211346,Andres Martin,335,156,14.0,27.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,211500,Tiago Pereira,336,156,0.0,0.0,POR,22,atp_rankings_2026_11_30.csv
+2026-11-30,210054,Matthew William Donald,337,155,12.0,24.0,CZE,22,atp_rankings_2026_11_30.csv
+2026-11-30,212268,Max Schoenhaus,338,155,-8.0,-13.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,132052,Christian Langmo,339,155,19.0,40.0,USA,30,atp_rankings_2026_11_30.csv
+2026-11-30,211661,Juan Estevez,340,155,14.0,24.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,208937,Kasidit Samrej,341,153,4.0,11.0,THA,25,atp_rankings_2026_11_30.csv
+2026-11-30,200610,Oliver Crawford,342,152,0.0,-1.0,GBR,27,atp_rankings_2026_11_30.csv
+2026-11-30,123755,Daniel Elahi Galan,343,152,0.0,-1.0,COL,30,atp_rankings_2026_11_30.csv
+2026-11-30,208230,Alibek Kachmazov,344,151,0.0,-1.0,RUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,209274,Carl Emil Overbeck,345,151,-4.0,-8.0,DEN,25,atp_rankings_2026_11_30.csv
+2026-11-30,106393,Frederico Ferreira Silva,346,151,-7.0,-12.0,POR,31,atp_rankings_2026_11_30.csv
+2026-11-30,210377,Luciano Emanuel Ambrogi,347,151,8.0,13.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,121411,Moez Echargui,348,151,0.0,-2.0,TUN,33,atp_rankings_2026_11_30.csv
+2026-11-30,144870,Federico Agustin Gomez,349,150,-100.0,-121.0,ARG,30,atp_rankings_2026_11_30.csv
+2026-11-30,109054,Daniel Masur,350,150,0.0,-2.0,GER,32,atp_rankings_2026_11_30.csv
+2026-11-30,207669,Robert Strombachs,351,150,2.0,4.0,LAT,27,atp_rankings_2026_11_30.csv
+2026-11-30,210285,Sebastian Sorger,352,149,13.0,24.0,AUT,20,atp_rankings_2026_11_30.csv
+2026-11-30,202122,Yuta Shimizu,353,149,12.0,20.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,117359,Jake Delaney,354,149,0.0,-1.0,AUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,212222,Raphael Perot,355,148,0.0,-1.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,209131,Eliakim Coulibaly,356,147,-4.0,-12.0,CIV,24,atp_rankings_2026_11_30.csv
+2026-11-30,209326,Murphy Cassone,357,147,0.0,-1.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,207213,Duje Ajdukovic,358,147,25.0,45.0,CRO,25,atp_rankings_2026_11_30.csv
+2026-11-30,210545,Luis Carlos Alvarez,359,146,75.0,203.0,MEX,22,atp_rankings_2026_11_30.csv
+2026-11-30,207368,Mert Alkaya,360,146,-24.0,-41.0,TUR,26,atp_rankings_2026_11_30.csv
+2026-11-30,117361,Akira Santillan,361,145,5.0,6.0,AUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,210668,Massimo Giunta,362,144,0.0,-4.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210715,Yaroslav Demin,363,143,0.0,-4.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,106044,Nicolas Kicker,364,142,-7.0,-14.0,ARG,34,atp_rankings_2026_11_30.csv
+2026-11-30,211621,Arthur Nagel,365,142,-7.0,-14.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,202199,Carlos Sanchez Jover,366,142,-9.0,-19.0,ESP,26,atp_rankings_2026_11_30.csv
+2026-11-30,200184,Andrey Chepelev,367,142,5.0,7.0,RUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,144826,Aziz Dougaz,368,140,0.0,-3.0,TUN,29,atp_rankings_2026_11_30.csv
+2026-11-30,206703,Paul Jubb,369,140,0.0,-3.0,GBR,27,atp_rankings_2026_11_30.csv
+2026-11-30,210425,Svyatoslav Gulin,370,139,1.0,0.0,RUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,106220,Dimitar Kuzmanov,371,139,0.0,-3.0,BUL,33,atp_rankings_2026_11_30.csv
+2026-11-30,200666,Jie Cui,372,138,0.0,0.0,CHN,28,atp_rankings_2026_11_30.csv
+2026-11-30,105062,Mikhail Kukushkin,373,136,0.0,2.0,KAZ,38,atp_rankings_2026_11_30.csv
+2026-11-30,106162,Franco Agamenone,374,136,0.0,4.0,ITA,33,atp_rankings_2026_11_30.csv
+2026-11-30,210000,Karan Singh,375,136,-6.0,-12.0,IND,23,atp_rankings_2026_11_30.csv
+2026-11-30,206867,Tommaso Compagnucci,376,135,-1.0,1.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,212207,Ognjen Milic,377,135,-3.0,-6.0,SRB,19,atp_rankings_2026_11_30.csv
+2026-11-30,200495,Eduardo Ribeiro,378,135,15.0,30.0,BRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,200014,Digvijaypratap Singh,379,135,6.0,10.0,IND,26,atp_rankings_2026_11_30.csv
+2026-11-30,207764,Ryan Nijboer,380,134,3.0,6.0,NED,27,atp_rankings_2026_11_30.csv
+2026-11-30,105613,Norbert Gombos,381,133,0.0,0.0,SVK,36,atp_rankings_2026_11_30.csv
+2026-11-30,133975,Benjamin Hassan,382,133,6.0,11.0,LBN,31,atp_rankings_2026_11_30.csv
+2026-11-30,213635,Jacopo Vasami,383,132,0.0,1.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,208426,Tiago Torres,384,132,-1.0,-2.0,POR,24,atp_rankings_2026_11_30.csv
+2026-11-30,207732,Miguel Damas,385,132,-7.0,-16.0,ESP,26,atp_rankings_2026_11_30.csv
+2026-11-30,213001,Mika Petkovic,386,132,-1.0,-3.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,148679,Henry Bernet,387,131,0.0,-2.0,SUI,19,atp_rankings_2026_11_30.csv
+2026-11-30,126663,Juan Pablo Ficovich,388,131,-22.0,-49.0,ARG,29,atp_rankings_2026_11_30.csv
+2026-11-30,209080,Blaise Bicknell,389,131,4.0,5.0,JAM,25,atp_rankings_2026_11_30.csv
+2026-11-30,210513,Tuncay Duran,390,130,50.0,140.0,TUR,22,atp_rankings_2026_11_30.csv
+2026-11-30,212305,Juan Cruz Martin Manzano,391,130,3.0,4.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,208328,Max Wiskandt,392,130,3.0,4.0,GER,24,atp_rankings_2026_11_30.csv
+2026-11-30,210028,Ozan Baris,393,129,0.0,-5.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210085,Lui Maxted,394,129,-24.0,-54.0,GBR,22,atp_rankings_2026_11_30.csv
+2026-11-30,213194,Jack Kennedy,395,128,-1.0,-8.0,USA,18,atp_rankings_2026_11_30.csv
+2026-11-30,210107,Bor Artnak,396,128,0.0,-6.0,SLO,22,atp_rankings_2026_11_30.csv
+2026-11-30,211768,Manas Dhamne,397,128,0.0,-6.0,IND,18,atp_rankings_2026_11_30.csv
+2026-11-30,210399,Edward Winter,398,127,0.0,-6.0,AUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,101495,Miguel Tobon,399,127,0.0,-2.0,COL,20,atp_rankings_2026_11_30.csv
+2026-11-30,211451,Gilles Arnaud Bailly,400,127,24.0,46.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,200672,Sergey Fomin,401,127,-8.0,-21.0,UZB,25,atp_rankings_2026_11_30.csv
+2026-11-30,209850,Robin Bertrand,402,126,0.0,-4.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,210093,Sander Jong,403,125,0.0,-4.0,NED,26,atp_rankings_2026_11_30.csv
+2026-11-30,207993,Justin Boulais,404,125,0.0,-4.0,CAN,25,atp_rankings_2026_11_30.csv
+2026-11-30,212174,Enzo Aguiard,405,124,0.0,-4.0,AUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,207231,Mathys Erhard,406,122,-2.0,-4.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208431,Semen Pankin,407,122,7.0,16.0,RUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,211504,Jack Loge,408,122,0.0,-3.0,BEL,22,atp_rankings_2026_11_30.csv
+2026-11-30,208071,Oleksii Krutykh,409,122,13.0,22.0,UKR,26,atp_rankings_2026_11_30.csv
+2026-11-30,211324,Mitsuki Wei Kang Leong,410,121,4.0,10.0,MAS,22,atp_rankings_2026_11_30.csv
+2026-11-30,212958,Spencer Johnson,411,120,0.0,-5.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,127123,Mateus Alves,412,120,7.0,13.0,BRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,134329,Blake Ellis,413,120,6.0,11.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,212978,Izan Almazan Valiente,414,120,0.0,-4.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,208342,Tyler Zink,415,120,0.0,-4.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208322,Eric Vanshelboim,416,119,-1.0,-7.0,UKR,25,atp_rankings_2026_11_30.csv
+2026-11-30,105655,Hiroki Moriya,417,119,0.0,-4.0,JPN,36,atp_rankings_2026_11_30.csv
+2026-11-30,106423,Thanasi Kokkinakis,418,118,0.0,-4.0,AUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,126939,Khumoun Sultanov,419,118,0.0,-4.0,UZB,28,atp_rankings_2026_11_30.csv
+2026-11-30,133997,Sergi Perez Contri,420,117,-1.0,-4.0,ESP,28,atp_rankings_2026_11_30.csv
+2026-11-30,111454,Li Tu,421,115,6.0,9.0,AUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,200309,Marek Gengel,422,115,4.0,5.0,CZE,31,atp_rankings_2026_11_30.csv
+2026-11-30,126627,Johan Nikles,423,115,-2.0,-5.0,SUI,29,atp_rankings_2026_11_30.csv
+2026-11-30,126409,Hugo Grenier,424,115,0.0,-3.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,210042,Gabriele Piraino,425,115,0.0,-3.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,208285,Fausto Tabacco,426,115,13.0,24.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,106172,Maxime Chazal,427,113,0.0,-1.0,FRA,33,atp_rankings_2026_11_30.csv
+2026-11-30,209937,Giorgio Tabacco,428,113,52.0,184.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211636,Lucio Ratti,429,113,-9.0,-25.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,209167,Olle Wallin,430,112,-5.0,-13.0,SWE,25,atp_rankings_2026_11_30.csv
+2026-11-30,209246,Alan Magadan,431,111,10.0,20.0,MEX,25,atp_rankings_2026_11_30.csv
+2026-11-30,200125,Mykyta Mashtakov,432,111,3.0,2.0,UKR,27,atp_rankings_2026_11_30.csv
+2026-11-30,207728,Moerani Bouzige,433,111,11.0,28.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,212025,Yannik Kelm,434,110,8.0,14.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,207704,Alex Marti Pujolras,435,110,0.0,-7.0,ESP,27,atp_rankings_2026_11_30.csv
+2026-11-30,207664,Luca Staeheli,436,110,2.0,0.0,SUI,26,atp_rankings_2026_11_30.csv
+2026-11-30,202290,Dhakshineswar Suresh,437,109,0.0,-8.0,IND,26,atp_rankings_2026_11_30.csv
+2026-11-30,202326,Ivan Marrero Curbelo,438,108,-11.0,-26.0,ESP,28,atp_rankings_2026_11_30.csv
+2026-11-30,209191,Oleksandr Ovcharenko,439,108,50.0,187.0,UKR,25,atp_rankings_2026_11_30.csv
+2026-11-30,122078,Dmitry Popko,440,108,15.0,43.0,KAZ,30,atp_rankings_2026_11_30.csv
+2026-11-30,106292,Hernan Casanova,441,108,0.0,-9.0,ARG,32,atp_rankings_2026_11_30.csv
+2026-11-30,132573,Luca Castelnuovo,442,108,0.0,-9.0,SUI,29,atp_rankings_2026_11_30.csv
+2026-11-30,208253,Niels Visker,443,108,0.0,-8.0,NED,25,atp_rankings_2026_11_30.csv
+2026-11-30,210498,Gerard Campana Lee,444,108,0.0,-7.0,KOR,22,atp_rankings_2026_11_30.csv
+2026-11-30,210274,Sebastian Dominko,445,107,0.0,-7.0,SLO,23,atp_rankings_2026_11_30.csv
+2026-11-30,208063,Paulo Andre Saraiva Dos Santos,446,107,0.0,-7.0,BRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,144716,Oleg Prihodko,447,105,0.0,-4.0,UKR,29,atp_rankings_2026_11_30.csv
+2026-11-30,144923,Louis Wessels,448,105,0.0,-4.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,144985,Ergi Kirkin,449,104,21.0,69.0,TUR,27,atp_rankings_2026_11_30.csv
+2026-11-30,209394,Anton Shepp,450,103,5.0,16.0,NZL,24,atp_rankings_2026_11_30.csv
+2026-11-30,106203,Pedro Sakamoto,451,103,3.0,8.0,BRA,33,atp_rankings_2026_11_30.csv
+2026-11-30,207186,Arthur Weber,452,102,0.0,-5.0,FRA,34,atp_rankings_2026_11_30.csv
+2026-11-30,213360,Niels Mcdonald,453,102,0.0,-4.0,GER,18,atp_rankings_2026_11_30.csv
+2026-11-30,200632,Evan Zhu,454,102,2.0,6.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,210025,Branko Djuric,455,101,11.0,34.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,209916,Marko Topo,456,101,1.0,-1.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,144973,Santiago Fa Rodriguez Taverna,457,101,-3.0,-12.0,ARG,27,atp_rankings_2026_11_30.csv
+2026-11-30,129814,Ivan Ivanov,458,101,0.0,-6.0,BUL,18,atp_rankings_2026_11_30.csv
+2026-11-30,144972,Geoffrey Blancaneaux,459,101,-5.0,-17.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,210120,Gabriel Debru,460,100,28.0,94.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212275,Thijs Boogaard,461,100,0.0,-8.0,NED,18,atp_rankings_2026_11_30.csv
+2026-11-30,208389,James Trotter,462,100,0.0,-8.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,200096,Dragos Nicolae Madaras,463,100,-6.0,-22.0,SWE,29,atp_rankings_2026_11_30.csv
+2026-11-30,134068,Vadym Ursu,464,100,0.0,-8.0,UKR,29,atp_rankings_2026_11_30.csv
+2026-11-30,211558,Karim Bennani,465,100,0.0,-7.0,MAR,19,atp_rankings_2026_11_30.csv
+2026-11-30,208143,Garrett Johns,466,100,-7.0,-26.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,209088,Quinn Vandecasteele,467,98,0.0,-2.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,211628,Koki Matsuda,468,98,0.0,-4.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,211501,Kenta Miyoshi,469,97,0.0,-1.0,JPN,22,atp_rankings_2026_11_30.csv
+2026-11-30,207171,Hamish Stewart,470,97,0.0,-1.0,GBR,27,atp_rankings_2026_11_30.csv
+2026-11-30,207202,Karl Poling,471,97,-3.0,-14.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,126107,Michael Geerts,472,97,-50.0,-115.0,BEL,31,atp_rankings_2026_11_30.csv
+2026-11-30,211707,Amit Vales,473,97,3.0,6.0,ISR,21,atp_rankings_2026_11_30.csv
+2026-11-30,200297,Aziz Ouakaa,474,97,5.0,12.0,TUN,27,atp_rankings_2026_11_30.csv
+2026-11-30,105413,Andrej Martin,475,96,-53.0,-126.0,SVK,37,atp_rankings_2026_11_30.csv
+2026-11-30,144814,Eero Vasa,476,96,-3.0,-13.0,FIN,29,atp_rankings_2026_11_30.csv
+2026-11-30,212216,Trevor Svajda,477,95,0.0,-4.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,210382,Maximus Jones,478,95,0.0,-4.0,THA,22,atp_rankings_2026_11_30.csv
+2026-11-30,106283,Mitchell Krueger,479,95,0.0,-4.0,USA,32,atp_rankings_2026_11_30.csv
+2026-11-30,209923,Romain Faucon,480,95,-1.0,-9.0,BEL,24,atp_rankings_2026_11_30.csv
+2026-11-30,208240,Alexandr Binda,481,95,0.0,-4.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208653,Isaac Becroft,482,95,0.0,-4.0,NZL,26,atp_rankings_2026_11_30.csv
+2026-11-30,208649,Andrew Fenty,483,94,0.0,-3.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,124040,Colin Sinclair,484,94,0.0,-3.0,NMI,31,atp_rankings_2026_11_30.csv
+2026-11-30,202271,Lorenzo Joaquin Rodriguez,485,94,13.0,42.0,ARG,27,atp_rankings_2026_11_30.csv
+2026-11-30,208902,Johannus Monday,486,93,0.0,-4.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,211897,Naoya Honda,487,93,22.0,80.0,JPN,20,atp_rankings_2026_11_30.csv
+2026-11-30,210731,Filip Jeff Planinsek,488,93,-3.0,-16.0,SLO,25,atp_rankings_2026_11_30.csv
+2026-11-30,123809,Ivan Gakhov,489,92,0.0,-5.0,RUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,200366,Olukayode Alafia Damina Ayeni,490,92,-28.0,-83.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,207834,Juan Alejandro Hernandez Serrano,491,92,-6.0,-24.0,MEX,27,atp_rankings_2026_11_30.csv
+2026-11-30,206325,Pedro Vives Marcos,492,91,9.0,28.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,208861,Keisuke Saitoh,493,91,-1.0,-8.0,JPN,25,atp_rankings_2026_11_30.csv
+2026-11-30,206922,Luca Wiedenmann,494,90,-1.0,-7.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,207785,George Loffhagen,495,89,0.0,-5.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,213036,Luis Guto Miguel,496,89,14.0,48.0,BRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,209338,Daniel Siniakov,497,89,0.0,-6.0,CZE,23,atp_rankings_2026_11_30.csv
+2026-11-30,209163,Emile Hudd,498,89,0.0,-5.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,144970,Constantin Bittoun Kouzmine,499,89,-2.0,-11.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,200255,Alexander Weis,500,88,0.0,-6.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,209931,Lukas Pokorny,501,88,0.0,-5.0,SVK,24,atp_rankings_2026_11_30.csv
+2026-11-30,144907,Adrian Oetzbach,502,87,0.0,-4.0,GER,29,atp_rankings_2026_11_30.csv
+2026-11-30,207708,Dusan Obradovic,503,87,0.0,-4.0,SRB,25,atp_rankings_2026_11_30.csv
+2026-11-30,209079,Samir Banerjee,504,86,0.0,-4.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211577,Antoine Ghibaudo,505,86,0.0,-4.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,210744,Kaylan Bigun,506,86,0.0,-4.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,200550,Vladyslav Orlov,507,86,0.0,-4.0,UKR,31,atp_rankings_2026_11_30.csv
+2026-11-30,209140,Millen Hurrion,508,85,0.0,-2.0,GBR,27,atp_rankings_2026_11_30.csv
+2026-11-30,208126,John Echeverria,509,85,0.0,-2.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,123961,Murkel Alejandro Dellien Velasco,510,85,-10.0,-34.0,BOL,29,atp_rankings_2026_11_30.csv
+2026-11-30,200452,Patrick Zahraj,511,85,0.0,-3.0,GER,27,atp_rankings_2026_11_30.csv
+2026-11-30,209867,Daniil Ostapenkov,512,84,0.0,-3.0,BLR,23,atp_rankings_2026_11_30.csv
+2026-11-30,206589,Gabi Adrian Boitan,513,84,0.0,-3.0,ROU,27,atp_rankings_2026_11_30.csv
+2026-11-30,213003,Pierluigi Basile,514,84,-3.0,-17.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,207407,Peter Makk,515,84,0.0,-3.0,HUN,25,atp_rankings_2026_11_30.csv
+2026-11-30,208153,Giuseppe La Vela,516,84,0.0,-3.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,106187,Denis Yevseyev,517,84,-12.0,-47.0,KAZ,33,atp_rankings_2026_11_30.csv
+2026-11-30,126535,Carlos Taberner,518,83,0.0,-3.0,ESP,29,atp_rankings_2026_11_30.csv
+2026-11-30,206467,Federico Arnaboldi,519,83,0.0,-2.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,200385,Dan Added,520,83,0.0,-1.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,212839,Oliver Bonding,521,82,29.0,139.0,GBR,19,atp_rankings_2026_11_30.csv
+2026-11-30,206553,Luca Potenza,522,82,0.0,-1.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,210200,Yanaki Milev,523,82,1.0,3.0,BUL,22,atp_rankings_2026_11_30.csv
+2026-11-30,210223,Leonardo Rossi,524,82,0.0,-2.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212455,Lucas Andrade Da Silva,525,81,14.0,49.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,210494,Theo Papamalamis,526,81,0.0,-3.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212090,Sergio Callejon Hernando,527,81,-8.0,-35.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,210726,Cesar Bouchelaghem,528,81,0.0,-4.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,207134,Fitriadi M Rifqi,529,80,-3.0,-13.0,INA,27,atp_rankings_2026_11_30.csv
+2026-11-30,208025,Alex Martinez,530,79,-6.0,-26.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,210034,Shunsuke Mitsui,531,79,-1.0,-3.0,JPN,24,atp_rankings_2026_11_30.csv
+2026-11-30,126340,Viktor Durasovic,532,79,0.0,0.0,NOR,29,atp_rankings_2026_11_30.csv
+2026-11-30,209354,Ioannis Xilas,533,79,-5.0,-19.0,GRE,25,atp_rankings_2026_11_30.csv
+2026-11-30,209142,Sebastian Gima,534,79,0.0,-1.0,ROU,24,atp_rankings_2026_11_30.csv
+2026-11-30,212029,Dimitris Sakellaridis,535,79,0.0,-1.0,GRE,20,atp_rankings_2026_11_30.csv
+2026-11-30,212405,Gavin Young,536,78,0.0,-1.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,210086,Lorenzo Angelini,537,78,-3.0,-12.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,208223,Alvaro Guillen Meza,538,78,0.0,-1.0,ECU,23,atp_rankings_2026_11_30.csv
+2026-11-30,212784,Maximo Zeitune,539,78,0.0,-1.0,ARG,19,atp_rankings_2026_11_30.csv
+2026-11-30,212077,Lorenzo Carboni,540,78,0.0,-1.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,111187,Kaichi Uchida,541,78,22.0,104.0,JPN,32,atp_rankings_2026_11_30.csv
+2026-11-30,212711,Daniel Jade,542,77,1.0,0.0,FRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,207200,Cyril Vandermeersch,543,77,-8.0,-38.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,209518,Tibo Colson,544,76,0.0,-4.0,BEL,26,atp_rankings_2026_11_30.csv
+2026-11-30,202090,Adrian Andreev,545,76,0.0,-4.0,BUL,25,atp_rankings_2026_11_30.csv
+2026-11-30,126555,Tung Lin Wu,546,76,-4.0,-17.0,TPE,28,atp_rankings_2026_11_30.csv
+2026-11-30,207893,Daniel De Jonge,547,76,0.0,-4.0,NED,27,atp_rankings_2026_11_30.csv
+2026-11-30,200266,Javier Barranco Cosano,548,75,17.0,77.0,ESP,28,atp_rankings_2026_11_30.csv
+2026-11-30,211901,Yanis Ghazouani Durand,549,75,-3.0,-13.0,FRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,213713,Melios Efstathiou,550,75,3.0,11.0,CYP,,atp_rankings_2026_11_30.csv
+2026-11-30,209403,Faris Zakaryia,551,75,-4.0,-20.0,EGY,25,atp_rankings_2026_11_30.csv
+2026-11-30,106249,Joao Domingues,552,75,2.0,-1.0,POR,33,atp_rankings_2026_11_30.csv
+2026-11-30,208532,Thiago Cigarran,553,75,9.0,30.0,ARG,26,atp_rankings_2026_11_30.csv
+2026-11-30,209209,Filip Misolic,554,74,0.0,-9.0,AUT,25,atp_rankings_2026_11_30.csv
+2026-11-30,209120,Yassine Dlimi,555,74,0.0,-9.0,MAR,23,atp_rankings_2026_11_30.csv
+2026-11-30,210557,Petr Brunclik,556,74,-14.0,-61.0,CZE,20,atp_rankings_2026_11_30.csv
+2026-11-30,209278,Alec Beckley,557,73,0.0,-8.0,RSA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210721,Iliyan Radulov,558,73,0.0,-8.0,BUL,21,atp_rankings_2026_11_30.csv
+2026-11-30,133820,Ignacio Monzon,559,73,-1.0,-12.0,ARG,28,atp_rankings_2026_11_30.csv
+2026-11-30,213977,Cosme Rolland De Ravel,560,72,0.0,-5.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210416,Bryce Nakashima,561,72,0.0,-5.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,202320,Beibit Zhukayev,562,72,0.0,-5.0,KAZ,26,atp_rankings_2026_11_30.csv
+2026-11-30,144751,Rigele Te,563,72,0.0,-4.0,CHN,29,atp_rankings_2026_11_30.csv
+2026-11-30,144656,Corentin Denolly,564,72,0.0,-4.0,FRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,200713,Federico Iannaccone,565,72,4.0,7.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,200086,Toufik Sahtali,566,72,-1.0,-13.0,ALG,27,atp_rankings_2026_11_30.csv
+2026-11-30,200574,Alexander Donski,567,71,-2.0,-19.0,BUL,28,atp_rankings_2026_11_30.csv
+2026-11-30,207992,Cannon Kingsley,568,71,0.0,-5.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210730,Reda Bennani,569,71,0.0,-5.0,MAR,19,atp_rankings_2026_11_30.csv
+2026-11-30,212969,Matisse Bobichon,570,71,-13.0,-59.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212244,Gabriel Ghetu,571,71,9.0,28.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,209956,Dev Javia,572,71,5.0,9.0,IND,24,atp_rankings_2026_11_30.csv
+2026-11-30,207793,Alec Deckers,573,71,0.0,-8.0,NED,26,atp_rankings_2026_11_30.csv
+2026-11-30,149128,Goncalo Marques,574,71,1.0,-6.0,POR,20,atp_rankings_2026_11_30.csv
+2026-11-30,208265,Pierre Delage,575,71,0.0,-9.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208421,Lilian Marmousez,576,70,-29.0,-114.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,202342,Ryan Seggerman,577,69,0.0,-8.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,126283,Yunseong Chung,578,69,8.0,32.0,KOR,28,atp_rankings_2026_11_30.csv
+2026-11-30,209067,Hunter Heck,579,69,0.0,-9.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,208182,Saba Purtseladze,580,69,2.0,-1.0,GEO,25,atp_rankings_2026_11_30.csv
+2026-11-30,210505,Marcel Zielinski,581,69,0.0,-10.0,POL,26,atp_rankings_2026_11_30.csv
+2026-11-30,200484,Rudolf Molleker,582,68,-4.0,-24.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,212306,Ignacio Parisca,583,68,0.0,-10.0,VEN,21,atp_rankings_2026_11_30.csv
+2026-11-30,210470,Tai Sach,584,68,-5.0,-32.0,AUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,214004,Michael Antonius,585,67,0.0,-10.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,213996,Anton Arzhankin,586,67,8.0,32.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,210214,Joao Eduardo Schiessl,587,67,0.0,-11.0,BRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212972,Andrea De Marchi,588,67,0.0,-11.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210531,Paul Inchauspe,589,66,0.0,-9.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,207592,Martin Van Der Meerschen,590,66,-1.0,-12.0,BEL,26,atp_rankings_2026_11_30.csv
+2026-11-30,126125,Maxime Janvier,591,66,0.0,-9.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,210294,Jack Anthrop,592,65,0.0,-7.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211651,Alexander Vasilev,593,65,1.0,-2.0,BUL,19,atp_rankings_2026_11_30.csv
+2026-11-30,200595,Lorenzo Bocchi,594,65,0.0,-6.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,208925,John Hallquist Lithen,595,65,0.0,-6.0,SWE,24,atp_rankings_2026_11_30.csv
+2026-11-30,132831,Giovanni Oradini,596,65,0.0,-6.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,200321,San Hui Sin,597,64,4.0,19.0,KOR,29,atp_rankings_2026_11_30.csv
+2026-11-30,209863,Leo Borg,598,64,0.0,-6.0,SWE,23,atp_rankings_2026_11_30.csv
+2026-11-30,106186,Jason Kubler,599,63,4.0,18.0,AUS,33,atp_rankings_2026_11_30.csv
+2026-11-30,211673,Duncan Chan,600,63,0.0,-7.0,CAN,21,atp_rankings_2026_11_30.csv
+2026-11-30,131934,Andrea Vavassori,601,63,0.0,-7.0,ITA,31,atp_rankings_2026_11_30.csv
+2026-11-30,211315,Casey Hoole,602,63,0.0,-7.0,AUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,106034,Yasutaka Uchiyama,603,63,0.0,-7.0,JPN,34,atp_rankings_2026_11_30.csv
+2026-11-30,207502,Stefan Palosi,604,63,-2.0,-18.0,ROU,26,atp_rankings_2026_11_30.csv
+2026-11-30,111442,Jordan Thompson,605,62,0.0,-8.0,AUS,32,atp_rankings_2026_11_30.csv
+2026-11-30,111202,Hyeon Chung,606,62,0.0,-8.0,KOR,30,atp_rankings_2026_11_30.csv
+2026-11-30,209099,Kristijan Juhas,607,62,0.0,-7.0,SRB,25,atp_rankings_2026_11_30.csv
+2026-11-30,213619,Oskari Paldanius,608,62,0.0,-7.0,FIN,,atp_rankings_2026_11_30.csv
+2026-11-30,208168,Nicolas Tepmahc,609,62,0.0,-5.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,106290,Filip Peliwo,610,62,0.0,-5.0,POL,32,atp_rankings_2026_11_30.csv
+2026-11-30,202209,Imanol Lopez Morillo,611,62,0.0,-4.0,ESP,27,atp_rankings_2026_11_30.csv
+2026-11-30,211675,Keegan Rice,612,61,0.0,-4.0,CAN,20,atp_rankings_2026_11_30.csv
+2026-11-30,105430,Radu Albot,613,61,0.0,-4.0,MDA,37,atp_rankings_2026_11_30.csv
+2026-11-30,138485,Conner Huertas Del Pino,614,61,4.0,17.0,PER,30,atp_rankings_2026_11_30.csv
+2026-11-30,212461,Daniele Rapagnetta,615,61,0.0,-4.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210052,Nicolas Zanellato,616,61,13.0,75.0,BRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,209510,Nino Ehrenschneider,617,61,0.0,-4.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,126845,Max Purcell,618,60,0.0,-4.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,208189,Gianmarco Ferrari,619,60,0.0,-4.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,212071,Kasra Rahmani,620,60,7.0,41.0,IRI,20,atp_rankings_2026_11_30.csv
+2026-11-30,210714,Robin Catry,621,60,4.0,21.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,121264,Oscar Jose Gutierrez,622,60,3.0,16.0,BRA,33,atp_rankings_2026_11_30.csv
+2026-11-30,202113,Hikaru Shiraishi,623,60,-2.0,-17.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,214018,Jamie Mackenzie,624,59,1.0,-1.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,209264,Pietro Fellin,625,59,0.0,-5.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208158,Dominik Palan,626,59,-7.0,-42.0,CZE,26,atp_rankings_2026_11_30.csv
+2026-11-30,123983,Nerman Fatic,627,58,0.0,-5.0,BIH,32,atp_rankings_2026_11_30.csv
+2026-11-30,,Dragos Cazacu,628,58,-4.0,-25.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,207998,Takuya Kumasaka,629,58,0.0,-2.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,212886,Radu David Turcanu,630,58,0.0,-2.0,ROU,20,atp_rankings_2026_11_30.csv
+2026-11-30,207601,Manuel Mazza,631,57,0.0,3.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,126206,Alex Rybakov,632,57,0.0,3.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,213046,Pieter De Lange,633,57,-2.0,-14.0,NED,,atp_rankings_2026_11_30.csv
+2026-11-30,106168,Sidharth Rawat,634,57,0.0,2.0,IND,33,atp_rankings_2026_11_30.csv
+2026-11-30,213048,Alan Wazny,635,57,0.0,2.0,POL,,atp_rankings_2026_11_30.csv
+2026-11-30,202345,Arvid Nordquist,636,56,1.0,10.0,SWE,28,atp_rankings_2026_11_30.csv
+2026-11-30,200538,Matyas Fuele,637,56,-1.0,-5.0,HUN,27,atp_rankings_2026_11_30.csv
+2026-11-30,132999,Kai Wehnelt,638,56,-3.0,-17.0,GER,31,atp_rankings_2026_11_30.csv
+2026-11-30,210121,Kokoro Isomura,639,56,7.0,44.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,213062,Nikolai Barsukov,640,56,0.0,4.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,208844,Keshav Chopra,641,55,0.0,8.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,126581,Juan Sebastian Osorio,642,55,-2.0,-9.0,COL,29,atp_rankings_2026_11_30.csv
+2026-11-30,207535,Marlon Vankan,643,55,0.0,7.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,211409,Guillaume Dalmasso,644,55,0.0,7.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,126573,Thomas Fancutt,645,54,0.0,9.0,AUS,31,atp_rankings_2026_11_30.csv
+2026-11-30,210145,John Sperle,646,54,0.0,10.0,GER,24,atp_rankings_2026_11_30.csv
+2026-11-30,202125,Benjamin Pietri,647,54,5.0,37.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,122113,Yurii Dzhavakian,648,54,0.0,9.0,UKR,33,atp_rankings_2026_11_30.csv
+2026-11-30,213059,Carles Cordoba,649,54,0.0,9.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,209984,Milos Karol,650,53,0.0,9.0,SVK,23,atp_rankings_2026_11_30.csv
+2026-11-30,209385,Samuel Vincent Ruggeri,651,53,-2.0,-4.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,208382,Herman Hoeyeraal,652,53,2.0,18.0,NOR,25,atp_rankings_2026_11_30.csv
+2026-11-30,207987,Ryuki Matsuda,653,53,-2.0,-1.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,208152,Gabriele Bosio,654,53,-4.0,-15.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,210250,Erik Arutiunian,655,52,0.0,8.0,BLR,22,atp_rankings_2026_11_30.csv
+2026-11-30,210063,Matyas Cerny,656,52,2.0,20.0,CZE,25,atp_rankings_2026_11_30.csv
+2026-11-30,211530,Tomasz Berkieta,657,52,0.0,8.0,POL,20,atp_rankings_2026_11_30.csv
+2026-11-30,212280,Giulio Perego,658,52,18.0,158.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,208099,Santiago De La Fuente,659,52,4.0,29.0,ARG,24,atp_rankings_2026_11_30.csv
+2026-11-30,210218,Bruno Fernandez,660,52,0.0,6.0,BRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,111788,Naoki Nakagawa,661,51,0.0,8.0,JPN,30,atp_rankings_2026_11_30.csv
+2026-11-30,207788,Thanapet Chanta,662,51,2.0,19.0,THA,27,atp_rankings_2026_11_30.csv
+2026-11-30,213356,Michele Mecarelli,663,51,0.0,8.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,208297,Maxwell Mckennon,664,51,-5.0,-21.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212157,Timofei Derepasko,665,51,-6.0,-25.0,RUS,19,atp_rankings_2026_11_30.csv
+2026-11-30,209070,Arthur Cazaux,666,50,0.0,7.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,209936,Lorenzo Claverie,667,50,3.0,25.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,211394,Patrick Brady,668,50,-1.0,0.0,GBR,22,atp_rankings_2026_11_30.csv
+2026-11-30,211727,Pavle Marinkov,669,50,-8.0,-45.0,AUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,213066,Stefan Horia Haita,670,50,0.0,4.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,210447,Leo Raquillet,671,50,3.0,27.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,212478,William Rejchtman Vinciguerra,672,50,25.0,236.0,SWE,19,atp_rankings_2026_11_30.csv
+2026-11-30,212831,Samuel Heredia,673,50,-8.0,-43.0,COL,20,atp_rankings_2026_11_30.csv
+2026-11-30,105676,David Goffin,674,49,0.0,4.0,BEL,35,atp_rankings_2026_11_30.csv
+2026-11-30,210629,Alejandro Juan Mano,675,49,0.0,4.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,209907,Viacheslav Bielinskyi,676,49,1.0,10.0,UKR,22,atp_rankings_2026_11_30.csv
+2026-11-30,211491,Robert Guna,677,49,11.0,88.0,ROU,21,atp_rankings_2026_11_30.csv
+2026-11-30,209971,Michael Bassem Sobhy,678,49,0.0,2.0,EGY,22,atp_rankings_2026_11_30.csv
+2026-11-30,210667,Edoardo Cherie Ligniere,679,49,15.0,135.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,207404,Miles Jones,680,49,4.0,31.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,200176,Manish Sureshkumar,681,49,3.0,23.0,IND,27,atp_rankings_2026_11_30.csv
+2026-11-30,208605,Mario Gonzalez Fernandez,682,49,1.0,8.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,207994,Chase Ferguson,683,49,-3.0,-16.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,117360,Marc Polmans,684,48,-6.0,-31.0,AUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,210488,Roger Pascual Ferra,685,48,0.0,0.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,210203,Pedro Rodenas,686,48,7.0,51.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,208806,Stefano Dagostino,687,48,0.0,0.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,105180,Daniel Dutra Da Silva,688,48,3.0,24.0,BRA,38,atp_rankings_2026_11_30.csv
+2026-11-30,209251,Stefan Popovic,689,48,-2.0,-12.0,SRB,23,atp_rankings_2026_11_30.csv
+2026-11-30,208206,Walid Ahouda,690,47,0.0,3.0,MAR,23,atp_rankings_2026_11_30.csv
+2026-11-30,105911,Andrea Collarini,691,47,0.0,3.0,ARG,34,atp_rankings_2026_11_30.csv
+2026-11-30,210553,Jacob Bradshaw,692,47,0.0,4.0,AUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,210650,Stefan Adrian Andreescu,693,47,-8.0,-45.0,ROU,24,atp_rankings_2026_11_30.csv
+2026-11-30,212788,Amir Omarkhanov,694,47,-15.0,-92.0,KAZ,19,atp_rankings_2026_11_30.csv
+2026-11-30,202305,Franco Ribero,695,47,-2.0,-13.0,ARG,27,atp_rankings_2026_11_30.csv
+2026-11-30,211503,Nico Hipfl,696,47,0.0,3.0,AUT,20,atp_rankings_2026_11_30.csv
+2026-11-30,213769,Kuan Shou Chen,697,46,2.0,19.0,TPE,,atp_rankings_2026_11_30.csv
+2026-11-30,105948,Federico Coria,698,46,0.0,3.0,ARG,34,atp_rankings_2026_11_30.csv
+2026-11-30,210686,Michael Agwi,699,46,0.0,3.0,IRL,23,atp_rankings_2026_11_30.csv
+2026-11-30,210687,Pawit Sornlaksup,700,46,2.0,21.0,THA,27,atp_rankings_2026_11_30.csv
+2026-11-30,132310,Tiago Cacao,701,46,-7.0,-39.0,POR,28,atp_rankings_2026_11_30.csv
+2026-11-30,202369,Daniel Salazar Martinez,702,46,-8.0,-47.0,COL,25,atp_rankings_2026_11_30.csv
+2026-11-30,207809,Khololwam Montsi,703,45,0.0,3.0,RSA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212749,Andres Santamarta Roig,704,45,-11.0,-63.0,ESP,19,atp_rankings_2026_11_30.csv
+2026-11-30,212104,Pablo Martinez Gomez,705,45,0.0,2.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,213987,Vignesh Gogineni,706,45,0.0,2.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,210537,Josip Simundza,707,45,1.0,10.0,CRO,21,atp_rankings_2026_11_30.csv
+2026-11-30,210198,George Lazarov,708,45,0.0,2.0,BUL,21,atp_rankings_2026_11_30.csv
+2026-11-30,207682,Lorenzo Gagliardo,709,45,8.0,70.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,210242,Ryan Colby,710,45,0.0,4.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,207657,Tristan Mccormick,711,45,-6.0,-39.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,209360,Samir Hamza Reguig,712,45,1.0,11.0,ALG,24,atp_rankings_2026_11_30.csv
+2026-11-30,209928,Kalin Ivanovski,713,44,0.0,2.0,MKD,22,atp_rankings_2026_11_30.csv
+2026-11-30,202420,Aidan Mchugh,714,44,-8.0,-50.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,212944,Ryo Tabata,715,44,5.0,42.0,JPN,18,atp_rankings_2026_11_30.csv
+2026-11-30,211355,Oskar Brostrom Poulsen,716,44,0.0,3.0,DEN,24,atp_rankings_2026_11_30.csv
+2026-11-30,210029,Bruno Kuzuhara,717,44,0.0,3.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210507,Nicolas Villalon,718,44,-1.0,-5.0,CHI,22,atp_rankings_2026_11_30.csv
+2026-11-30,126208,Yusuke Takahashi,719,44,10.0,98.0,JPN,29,atp_rankings_2026_11_30.csv
+2026-11-30,124154,Sasi Kumar Mukund,720,44,3.0,24.0,IND,29,atp_rankings_2026_11_30.csv
+2026-11-30,200070,Kirill Kivattsev,721,44,0.0,1.0,RUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,210039,Orel Kimhi,722,43,0.0,3.0,ISR,23,atp_rankings_2026_11_30.csv
+2026-11-30,200456,Martin Borisiouk,723,43,0.0,3.0,BLR,26,atp_rankings_2026_11_30.csv
+2026-11-30,213965,Andrew Johnson,724,43,0.0,3.0,USA,17,atp_rankings_2026_11_30.csv
+2026-11-30,210477,Artur Kukasian,725,43,15.0,149.0,RUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,134389,Tim Handel,726,43,0.0,3.0,GER,30,atp_rankings_2026_11_30.csv
+2026-11-30,212598,Emilien Demanet,727,43,0.0,4.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,208264,Carles Hernandez,728,43,2.0,17.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,209185,Alessandro Pecci,729,42,0.0,3.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210077,Aidan Kim,730,42,0.0,3.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,207907,Arda Azkara,731,42,0.0,3.0,TUR,23,atp_rankings_2026_11_30.csv
+2026-11-30,105868,Wilson Leite,732,42,-2.0,-14.0,BRA,35,atp_rankings_2026_11_30.csv
+2026-11-30,134120,Kuan Yi Lee,733,42,-4.0,-28.0,TPE,30,atp_rankings_2026_11_30.csv
+2026-11-30,209914,Andreja Petrovic,734,42,-16.0,-105.0,NOR,26,atp_rankings_2026_11_30.csv
+2026-11-30,212171,Nicolas Jadoun,735,42,0.0,0.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212630,Aaron Funk,736,42,1.0,7.0,GER,20,atp_rankings_2026_11_30.csv
+2026-11-30,208586,Joshua Sheehy,737,41,3.0,24.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,212542,Jerry Roddick,738,41,0.0,-2.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213653,Benjamin Willwerth,739,41,4.0,41.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,212748,Anas Mazdrashki,740,41,7.0,78.0,BUL,,atp_rankings_2026_11_30.csv
+2026-11-30,208160,Sam Ryan Ziegann,741,41,0.0,0.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,122294,Gabriele Maria Noce,742,41,0.0,0.0,ITA,31,atp_rankings_2026_11_30.csv
+2026-11-30,210538,Noa Vukadin,743,40,-3.0,-19.0,CRO,22,atp_rankings_2026_11_30.csv
+2026-11-30,209866,Karlis Ozolins,744,40,0.0,2.0,LAT,24,atp_rankings_2026_11_30.csv
+2026-11-30,109739,Maximilian Marterer,745,40,0.0,2.0,GER,31,atp_rankings_2026_11_30.csv
+2026-11-30,111797,Nicolas Jarry,746,40,0.0,2.0,CHI,31,atp_rankings_2026_11_30.csv
+2026-11-30,210705,Matt Hulme,747,40,0.0,2.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,213825,Keaton Hance,748,40,0.0,2.0,USA,18,atp_rankings_2026_11_30.csv
+2026-11-30,133835,Gijs Brouwer,749,40,0.0,2.0,NED,30,atp_rankings_2026_11_30.csv
+2026-11-30,208466,Evan Bynoe,750,40,0.0,3.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,211898,Mae Malige,751,40,0.0,3.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,207383,Taisei Ichikawa,752,40,0.0,3.0,JPN,25,atp_rankings_2026_11_30.csv
+2026-11-30,149267,Andrea Colombo,753,40,4.0,45.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212086,Grigory Shebekin,754,39,-8.0,-59.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,209887,Liam Gavrielides,755,39,2.0,21.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,149843,Conor Gannon,756,39,1.0,11.0,IRL,24,atp_rankings_2026_11_30.csv
+2026-11-30,133794,S D Prajwal Dev,757,39,-11.0,-82.0,IND,30,atp_rankings_2026_11_30.csv
+2026-11-30,132374,Jesse Flores,758,39,-2.0,-20.0,CRC,31,atp_rankings_2026_11_30.csv
+2026-11-30,125847,Jelle Sels,759,39,0.0,0.0,NED,31,atp_rankings_2026_11_30.csv
+2026-11-30,209166,Calvin Mueller,760,39,3.0,35.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,212286,Rodrigo Alujas,761,39,3.0,35.0,MEX,24,atp_rankings_2026_11_30.csv
+2026-11-30,202124,Kosuke Ogura,762,39,0.0,-2.0,JPN,30,atp_rankings_2026_11_30.csv
+2026-11-30,210254,Adrien Gobat,763,38,0.0,-1.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,214558,Pablo Perez Ramos,764,38,8.0,85.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,210083,Jakub Nicod,765,38,0.0,-1.0,CZE,22,atp_rankings_2026_11_30.csv
+2026-11-30,207408,Niklas Guttau,766,38,0.0,0.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,212269,Marc Majdandzic,767,38,-8.0,-64.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,212221,Tianhui Zhang,768,38,0.0,0.0,CHN,20,atp_rankings_2026_11_30.csv
+2026-11-30,125833,Mert Naci Turker,769,38,4.0,50.0,TUR,28,atp_rankings_2026_11_30.csv
+2026-11-30,212888,Rares Teodor Pieleanu,770,38,1.0,11.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,212762,Victor Hugo Remondy Pagotto,771,38,2.0,20.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,212616,Yuta Tomida,772,38,0.0,-3.0,JPN,20,atp_rankings_2026_11_30.csv
+2026-11-30,200166,Stefan Vujic,773,38,2.0,19.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,206923,Shinji Hazawa,774,38,0.0,-3.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,211658,Tomas Martinez,775,38,0.0,-5.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,211609,Max Dahlin,776,37,0.0,-4.0,SWE,20,atp_rankings_2026_11_30.csv
+2026-11-30,212852,Kacper Szymkowiak,777,37,0.0,-4.0,POL,21,atp_rankings_2026_11_30.csv
+2026-11-30,135753,Patrick Maloney,778,37,0.0,-4.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,211514,Justin Engel,779,37,0.0,-4.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,202297,Dan Martin,780,37,0.0,-2.0,CAN,27,atp_rankings_2026_11_30.csv
+2026-11-30,208267,Oscar Weightman,781,37,0.0,-4.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,212235,Noah Zamora,782,37,-4.0,-43.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,214590,Nikita Belozertsev,783,37,5.0,49.0,UZB,18,atp_rankings_2026_11_30.csv
+2026-11-30,209164,Lorenzo Rottoli,784,37,0.0,-1.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212574,Egor Pleshivtsev,785,37,0.0,-1.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,208006,Rafael Tosetto,786,37,0.0,-4.0,BRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,208302,Nikola Slavic,787,37,0.0,-2.0,SWE,26,atp_rankings_2026_11_30.csv
+2026-11-30,111805,Seong Chan Hong,788,36,0.0,-1.0,KOR,29,atp_rankings_2026_11_30.csv
+2026-11-30,208909,Johan Alexander Rodriguez Rodriguez,789,36,-2.0,-26.0,COL,23,atp_rankings_2026_11_30.csv
+2026-11-30,212115,Hoyoung Roh,790,36,0.0,-2.0,KOR,20,atp_rankings_2026_11_30.csv
+2026-11-30,105700,Jose Pereira,791,36,2.0,20.0,BRA,35,atp_rankings_2026_11_30.csv
+2026-11-30,212949,Ziga Sesko,792,36,0.0,-3.0,SLO,18,atp_rankings_2026_11_30.csv
+2026-11-30,212589,Luka Talan Lopatic,793,36,0.0,-3.0,SLO,18,atp_rankings_2026_11_30.csv
+2026-11-30,210604,Loann Massard,794,36,0.0,-1.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,209337,Luca Castagnola,795,36,0.0,2.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,208533,Joao Victor Couto Loureiro,796,36,3.0,30.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211664,Nicolas Oliveira,797,35,0.0,2.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,202398,Michael Vrbensky,798,35,0.0,2.0,CZE,26,atp_rankings_2026_11_30.csv
+2026-11-30,202154,Uisung Park,799,35,0.0,2.0,KOR,26,atp_rankings_2026_11_30.csv
+2026-11-30,210003,Chirag Duhan,800,35,2.0,24.0,IND,22,atp_rankings_2026_11_30.csv
+2026-11-30,209258,Alexandre Reco,801,35,0.0,3.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210623,Jakub Filip,802,35,-1.0,-8.0,CZE,21,atp_rankings_2026_11_30.csv
+2026-11-30,212639,Yuto Oki,803,35,8.0,89.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,202148,Michiel De Krom,804,35,0.0,3.0,NED,28,atp_rankings_2026_11_30.csv
+2026-11-30,208277,Taiyo Yamanaka,805,35,0.0,1.0,JPN,25,atp_rankings_2026_11_30.csv
+2026-11-30,212022,Daniil Sarksian,806,35,3.0,29.0,RUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,213771,Dominick Mosejczuk,807,34,0.0,1.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,211479,Gustavo Ribeiro De Almeida,808,34,0.0,1.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,200270,Alex Knaff,809,34,0.0,1.0,LUX,29,atp_rankings_2026_11_30.csv
+2026-11-30,213932,Theodore Dean,810,34,0.0,2.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,202293,Charles Bertimon,811,34,1.0,12.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,208401,Giannicola Misasi,812,34,0.0,8.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,207736,Arklon Huertas Del Pino,813,33,-2.0,-11.0,PER,32,atp_rankings_2026_11_30.csv
+2026-11-30,212476,Noritaka Koizumi,814,33,2.0,25.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,214589,Yannick Theodor Alexandrescou,815,33,0.0,6.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,208051,Axel Nefve,816,33,11.0,135.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,126177,Strong Kirchheimer,817,33,-7.0,-65.0,USA,31,atp_rankings_2026_11_30.csv
+2026-11-30,211756,Michal Krajci,818,33,0.0,4.0,SVK,21,atp_rankings_2026_11_30.csv
+2026-11-30,200228,Felix Corwin,819,33,2.0,25.0,USA,30,atp_rankings_2026_11_30.csv
+2026-11-30,206782,Demetris Azoides,820,33,3.0,33.0,GRE,26,atp_rankings_2026_11_30.csv
+2026-11-30,212190,Karol Filar,821,33,-15.0,-132.0,POL,28,atp_rankings_2026_11_30.csv
+2026-11-30,132744,Alberto Barroso Campos,822,33,-14.0,-125.0,ESP,30,atp_rankings_2026_11_30.csv
+2026-11-30,109334,Bastian Malla,823,33,-2.0,-20.0,CHI,30,atp_rankings_2026_11_30.csv
+2026-11-30,208818,Finn Murgett,824,33,0.0,1.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,126723,Denys Klok,825,33,1.0,9.0,RUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,127760,Lukas Klein,826,32,0.0,1.0,SVK,28,atp_rankings_2026_11_30.csv
+2026-11-30,207884,Arthur Bouquier,827,32,0.0,1.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,122352,Christoph Negritu,828,32,-7.0,-72.0,GER,32,atp_rankings_2026_11_30.csv
+2026-11-30,210339,Jannik Maute,829,32,7.0,72.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,212248,Fryderyk Lechno Wasiutynski,830,32,0.0,0.0,POL,21,atp_rankings_2026_11_30.csv
+2026-11-30,210645,Ofek Shimanov,831,32,3.0,31.0,ISR,21,atp_rankings_2026_11_30.csv
+2026-11-30,200418,Karl Friberg,832,32,-3.0,-27.0,SWE,27,atp_rankings_2026_11_30.csv
+2026-11-30,202275,Fermin Tenti,833,32,0.0,0.0,ARG,29,atp_rankings_2026_11_30.csv
+2026-11-30,206748,Giulio Zeppieri,834,31,0.0,2.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,202346,Ben Jones,835,31,-1.0,-6.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,212202,Alvin Nicholas Tudorica,836,31,0.0,1.0,CAN,24,atp_rankings_2026_11_30.csv
+2026-11-30,200457,Jannik Opitz,837,31,0.0,1.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,208078,Tomas Farjat,838,31,-8.0,-80.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,210631,Linus Lagerbohm,839,31,0.0,1.0,FIN,18,atp_rankings_2026_11_30.csv
+2026-11-30,213151,Flynn Thomas,840,31,0.0,1.0,SUI,,atp_rankings_2026_11_30.csv
+2026-11-30,213614,Dmitry Bessonov,841,31,0.0,1.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,214231,Johan Oscar Lien,842,31,0.0,1.0,NOR,19,atp_rankings_2026_11_30.csv
+2026-11-30,213848,Nicholas Roberts,843,31,0.0,2.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212030,Kerem Yilmaz,844,31,0.0,2.0,TUR,19,atp_rankings_2026_11_30.csv
+2026-11-30,212631,David Eichenseher,845,31,1.0,12.0,GER,20,atp_rankings_2026_11_30.csv
+2026-11-30,213152,William Manning,846,30,15.0,245.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,207220,Taha Baadi,847,30,0.0,0.0,CAN,25,atp_rankings_2026_11_30.csv
+2026-11-30,208044,Etienne Donnet,848,30,0.0,0.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210436,Hayden Jones,849,30,4.0,44.0,AUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,207343,Hanyi Liu,850,30,0.0,0.0,CHN,25,atp_rankings_2026_11_30.csv
+2026-11-30,210236,Attila Boros,851,30,0.0,0.0,HUN,22,atp_rankings_2026_11_30.csv
+2026-11-30,210599,Ryan Dickerson,852,30,-4.0,-39.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,214126,Matteo Sciahbasi,853,30,0.0,-1.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210458,Bernardo Munk Mesa,854,30,15.0,250.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,213043,Hiromasa Koyama,855,30,0.0,-1.0,JPN,18,atp_rankings_2026_11_30.csv
+2026-11-30,210252,Seydina Andre,856,30,0.0,-1.0,SEN,23,atp_rankings_2026_11_30.csv
+2026-11-30,200289,Mathieu Scaglia,857,30,9.0,118.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,210424,Michel Hopp,858,30,0.0,-2.0,GER,27,atp_rankings_2026_11_30.csv
+2026-11-30,202089,Aleksandr Braynin,859,30,-7.0,-73.0,UKR,27,atp_rankings_2026_11_30.csv
+2026-11-30,214125,Raffaele Ciurnelli,860,29,0.0,-1.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,209917,Benito Sanchez Martinez,861,29,0.0,-1.0,GER,24,atp_rankings_2026_11_30.csv
+2026-11-30,212533,Markus Molder,862,29,1.0,11.0,EST,21,atp_rankings_2026_11_30.csv
+2026-11-30,212075,Rodrigo Fernandes,863,29,0.0,-2.0,POR,20,atp_rankings_2026_11_30.csv
+2026-11-30,208190,Davide Tortora,864,29,0.0,-1.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,212311,Stijn Paardekooper,865,29,0.0,-1.0,NED,23,atp_rankings_2026_11_30.csv
+2026-11-30,144925,Nitin Kumar Sinha,866,29,0.0,0.0,IND,27,atp_rankings_2026_11_30.csv
+2026-11-30,211708,Manuel Plunger,867,29,8.0,102.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,208257,Fabrizio Andaloro,868,29,0.0,-3.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210328,Matt Ponchet,869,29,2.0,17.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,209871,Amr Elsayed Abdou Ahmed Mohamed,870,29,0.0,-3.0,EGY,27,atp_rankings_2026_11_30.csv
+2026-11-30,209233,Pietro Marino,871,29,0.0,-3.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,206916,Joshua Charlton,872,29,0.0,-3.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,149145,Matteo Covato,873,29,-18.0,-173.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,200441,Grigoriy Lomakin,874,29,-1.0,-16.0,KAZ,28,atp_rankings_2026_11_30.csv
+2026-11-30,134457,Nicolas Moreno De Alboran,875,28,0.0,-5.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,210091,Filip Pieczonka,876,28,0.0,-5.0,POL,22,atp_rankings_2026_11_30.csv
+2026-11-30,214124,Matteo Gribaldo,877,28,0.0,-5.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,122495,Shintaro Imai,878,28,0.0,-3.0,JPN,33,atp_rankings_2026_11_30.csv
+2026-11-30,211388,Felipe De Dios,879,28,11.0,178.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,207456,Dong Ju Kim,880,28,-15.0,-150.0,KOR,24,atp_rankings_2026_11_30.csv
+2026-11-30,208147,Alexandre Aubriot,881,28,0.0,-3.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,144748,Kris Van Wyk,882,28,4.0,41.0,RSA,30,atp_rankings_2026_11_30.csv
+2026-11-30,211467,Aditya Vishal Balsekar,883,28,0.0,-4.0,IND,24,atp_rankings_2026_11_30.csv
+2026-11-30,126971,Marcus Walters,884,28,0.0,-4.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,212733,Matthew Forbes,885,27,0.0,-4.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,210117,William Jansen,886,27,7.0,97.0,GBR,21,atp_rankings_2026_11_30.csv
+2026-11-30,208092,Filippo Moroni,887,27,0.0,-4.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,213121,Lars Goran Verwerft,888,27,0.0,0.0,BEL,23,atp_rankings_2026_11_30.csv
+2026-11-30,212603,Benjamin Torrealba,889,27,-7.0,-74.0,CHI,21,atp_rankings_2026_11_30.csv
+2026-11-30,212725,Alaa Trifi,890,27,-1.0,-13.0,TUN,19,atp_rankings_2026_11_30.csv
+2026-11-30,214341,Oscar Brown,891,27,0.0,-1.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,211391,Iannis Miletich,892,27,0.0,-1.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,207776,William Grant,893,26,-1.0,-9.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,213838,Ronit Karki,894,26,-1.0,-9.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,104510,Stefan Seifert,895,26,0.0,0.0,GER,41,atp_rankings_2026_11_30.csv
+2026-11-30,200214,Alan Fernando Rubio Fierros,896,26,0.0,-2.0,MEX,27,atp_rankings_2026_11_30.csv
+2026-11-30,208518,Hazem Naw,897,26,4.0,57.0,SYR,26,atp_rankings_2026_11_30.csv
+2026-11-30,202327,Marko Miladinovic,898,26,-1.0,-9.0,SRB,25,atp_rankings_2026_11_30.csv
+2026-11-30,208229,Qian Sun,899,26,0.0,-3.0,CHN,25,atp_rankings_2026_11_30.csv
+2026-11-30,209095,Francisco Rocha,900,26,3.0,36.0,POR,27,atp_rankings_2026_11_30.csv
+2026-11-30,212070,Ali Yazdani,901,26,3.0,38.0,IRI,23,atp_rankings_2026_11_30.csv
+2026-11-30,106401,Nick Kyrgios,902,25,0.0,-4.0,AUS,31,atp_rankings_2026_11_30.csv
+2026-11-30,207841,Muhammad Shoaib,903,25,0.0,-4.0,PAK,24,atp_rankings_2026_11_30.csv
+2026-11-30,214265,Jordan Lee,904,25,0.0,-4.0,USA,16,atp_rankings_2026_11_30.csv
+2026-11-30,210048,Pierre Yves Bailly,905,25,-2.0,-23.0,BEL,23,atp_rankings_2026_11_30.csv
+2026-11-30,210393,Maxim Zhukov,906,25,0.0,-4.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,213603,Joaquin Guilleme,907,25,4.0,59.0,NIC,,atp_rankings_2026_11_30.csv
+2026-11-30,207490,Carlos Lopez Montagud,908,25,-18.0,-180.0,ESP,26,atp_rankings_2026_11_30.csv
+2026-11-30,208039,Ronald Hohmann,909,25,1.0,6.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,212142,Maxwell Exsted,910,25,0.0,-7.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210672,Leo Vithoontien,911,25,-2.0,-24.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,209997,Marcello Serafini,912,25,0.0,-8.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212830,Samuel Alejandro Linde Palacios,913,25,-3.0,-37.0,COL,19,atp_rankings_2026_11_30.csv
+2026-11-30,213174,Mickael Kaouk,914,25,0.0,-9.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,208130,Geun Jun Kim,915,25,0.0,-8.0,KOR,25,atp_rankings_2026_11_30.csv
+2026-11-30,210577,Alejandro Turriziani Alvarez,916,25,1.0,6.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,211497,Rocco Piatti,917,25,0.0,-8.0,MON,22,atp_rankings_2026_11_30.csv
+2026-11-30,202220,Nicolas Bruna,918,25,-1.0,-21.0,CHI,27,atp_rankings_2026_11_30.csv
+2026-11-30,200346,Mats Rosenkranz,919,24,0.0,-9.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,213806,Kriish Tyagi,920,24,0.0,-9.0,IND,19,atp_rankings_2026_11_30.csv
+2026-11-30,209943,Ilya Snitari,921,24,0.0,-9.0,MDA,24,atp_rankings_2026_11_30.csv
+2026-11-30,200374,Nicolas Alvarez Varona,922,24,0.0,-9.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,212068,Stepan Baum,923,24,1.0,6.0,CZE,23,atp_rankings_2026_11_30.csv
+2026-11-30,213007,Tristan Stringer,924,24,0.0,-10.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,200487,Jordan Hasson,925,24,0.0,-9.0,ISR,27,atp_rankings_2026_11_30.csv
+2026-11-30,212258,Adhithya Ganesan,926,24,0.0,-9.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,209204,Iiro Vasa,927,24,0.0,-9.0,FIN,24,atp_rankings_2026_11_30.csv
+2026-11-30,209115,Oliver Okonkwo,928,24,2.0,25.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,212308,Markus Malaszszak,929,24,2.0,29.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,200661,Yuki Mochizuki,929,24,2.0,26.0,JPN,29,atp_rankings_2026_11_30.csv
+2026-11-30,213927,Gabriele Crivellaro,931,24,0.0,-10.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210295,Cooper Williams,932,23,0.0,-8.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,210230,Wissam Abderrahman,933,23,0.0,-9.0,TUN,23,atp_rankings_2026_11_30.csv
+2026-11-30,208273,Agustin Eduardo Cuellar Lorberg,933,23,8.0,155.0,BOL,23,atp_rankings_2026_11_30.csv
+2026-11-30,200218,Mate Valkusz,935,23,0.0,-8.0,HUN,28,atp_rankings_2026_11_30.csv
+2026-11-30,210323,Luis Felipe Miguel,936,23,0.0,-8.0,BRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210651,Vlad Cristian Breazu,937,23,0.0,-6.0,ROU,22,atp_rankings_2026_11_30.csv
+2026-11-30,127087,Dominik Recek,938,23,0.0,-6.0,CZE,31,atp_rankings_2026_11_30.csv
+2026-11-30,208411,Daniel Antonio Nunez,939,23,-22.0,-230.0,CHI,25,atp_rankings_2026_11_30.csv
+2026-11-30,207660,Nicholas David Ionel,940,23,-1.0,-21.0,ROU,24,atp_rankings_2026_11_30.csv
+2026-11-30,212260,Rocco Valente,941,23,1.0,11.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,126335,Sora Fukuda,942,23,0.0,-9.0,JPN,29,atp_rankings_2026_11_30.csv
+2026-11-30,202258,Rafael Izquierdo Luque,943,23,0.0,-9.0,ESP,26,atp_rankings_2026_11_30.csv
+2026-11-30,209913,Fons Van Sambeek,944,23,-1.0,-24.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,209043,Yuta Kikuchi,945,23,0.0,-10.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,208386,Matt Kuhar,946,23,-18.0,-206.0,USA,30,atp_rankings_2026_11_30.csv
+2026-11-30,206736,Benjamin O'Connell,947,23,0.0,-10.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,202244,Jeremy Gschwendtner,948,23,0.0,-10.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,124099,Mohamed Nazim Makhlouf,949,23,0.0,-9.0,ALG,30,atp_rankings_2026_11_30.csv
+2026-11-30,212300,Sasha Rozin,950,22,0.0,-9.0,CAN,21,atp_rankings_2026_11_30.csv
+2026-11-30,211649,Fernando Cavallo,951,22,0.0,-9.0,ARG,20,atp_rankings_2026_11_30.csv
+2026-11-30,210132,Julio Cesar Porras,952,22,3.0,52.0,ARG,28,atp_rankings_2026_11_30.csv
+2026-11-30,213772,Lorenzo Comino,953,22,0.0,-9.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,144915,Mikalai Haliak,954,22,0.0,-9.0,BLR,28,atp_rankings_2026_11_30.csv
+2026-11-30,209882,Jeffrey Von Der Schulenburg,955,22,0.0,-8.0,SUI,24,atp_rankings_2026_11_30.csv
+2026-11-30,210114,Julien Penzlin,956,22,0.0,-10.0,GER,24,atp_rankings_2026_11_30.csv
+2026-11-30,132017,Mwendwa Mbithi,957,22,0.0,-7.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,126953,Chan Yeong Oh,958,22,0.0,-10.0,KOR,28,atp_rankings_2026_11_30.csv
+2026-11-30,205825,Joao Vitor Goncalves Ceolin,959,22,0.0,-2.0,BRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210099,Dinko Dinev,960,22,-3.0,-54.0,BUL,22,atp_rankings_2026_11_30.csv
+2026-11-30,210483,Yaojie Zeng,961,22,0.0,-2.0,CHN,24,atp_rankings_2026_11_30.csv
+2026-11-30,212934,Antoni Fabre,962,22,1.0,14.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,210394,Nikita Ianin,963,22,0.0,-3.0,RUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,202230,Maxence Bertimon,964,22,0.0,-2.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,211676,Saveliy Ivanov,965,22,1.0,13.0,RUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,211646,Louis Larue,966,22,0.0,-3.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,106227,Ji Sung Nam,967,21,0.0,-3.0,KOR,33,atp_rankings_2026_11_30.csv
+2026-11-30,211767,James Watt,968,21,0.0,-3.0,NZL,26,atp_rankings_2026_11_30.csv
+2026-11-30,207452,Matthew Thomson,969,21,0.0,-1.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,213175,Lucca Liu,970,21,3.0,57.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210163,Elgin Khoeblal,971,21,0.0,-4.0,NED,25,atp_rankings_2026_11_30.csv
+2026-11-30,212981,Jonas Gundacker,972,21,1.0,17.0,AUT,23,atp_rankings_2026_11_30.csv
+2026-11-30,144932,Kristjan Tamm,973,21,0.0,-3.0,EST,28,atp_rankings_2026_11_30.csv
+2026-11-30,209302,Peter Fajta,974,21,0.0,-3.0,HUN,24,atp_rankings_2026_11_30.csv
+2026-11-30,211700,Ruslan Tiukaev,975,21,-1.0,-26.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,105944,Juan Sebastian Gomez,976,21,-44.0,-389.0,COL,34,atp_rankings_2026_11_30.csv
+2026-11-30,212780,Enzo Kohlmann De Freitas,977,21,2.0,32.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,149272,Tudor Batin,978,21,1.0,14.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,209314,Jan Kupcic,979,21,0.0,-7.0,SLO,25,atp_rankings_2026_11_30.csv
+2026-11-30,212552,Nicolas Ifi,980,21,-1.0,-24.0,BEL,28,atp_rankings_2026_11_30.csv
+2026-11-30,212246,Volodymyr Iakubenko,981,21,0.0,-7.0,UKR,21,atp_rankings_2026_11_30.csv
+2026-11-30,206216,Tom Zeuch,982,21,0.0,-5.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,213701,Tobia Costanzo Baragiola Mordini,983,21,0.0,-4.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,209253,Andrea Fiorentini,984,21,0.0,-4.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210409,Pavlos Tsitsipas,985,21,0.0,-4.0,GRE,21,atp_rankings_2026_11_30.csv
+2026-11-30,211484,Jangjun Kim,986,20,0.0,-4.0,KOR,19,atp_rankings_2026_11_30.csv
+2026-11-30,210613,Derek Pham,987,20,5.0,107.0,AUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,202075,Adria Soriano Barrera,988,20,0.0,-4.0,COL,27,atp_rankings_2026_11_30.csv
+2026-11-30,210422,Roan Jones,989,20,0.0,-3.0,GBR,23,atp_rankings_2026_11_30.csv
+2026-11-30,210142,Olaf Pieczkowski,990,20,0.0,-2.0,POL,22,atp_rankings_2026_11_30.csv
+2026-11-30,209852,Zsombor Velcz,991,20,0.0,-4.0,HUN,24,atp_rankings_2026_11_30.csv
+2026-11-30,211325,Aryan Shah,992,20,0.0,-2.0,IND,21,atp_rankings_2026_11_30.csv
+2026-11-30,206888,Zhao Zhao,993,20,0.0,-2.0,CHN,26,atp_rankings_2026_11_30.csv
+2026-11-30,126762,Aleksandre Bakshi,994,20,2.0,40.0,GEO,29,atp_rankings_2026_11_30.csv
+2026-11-30,212460,Yan Cheng Chen,995,20,0.0,-2.0,TPE,24,atp_rankings_2026_11_30.csv
+2026-11-30,210182,Mateo Del Pino,996,20,2.0,44.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,208908,Rafael De Alba,997,20,0.0,-3.0,MEX,,atp_rankings_2026_11_30.csv
+2026-11-30,213761,Jack Secord,998,19,1.0,21.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,213633,Rethin Pranav Senthil Kumar,998,19,0.0,-3.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,214435,Dimitar Kisimov,1000,19,0.0,-3.0,BUL,18,atp_rankings_2026_11_30.csv
+2026-11-30,207605,Jakub Paul,1001,19,0.0,-3.0,SUI,27,atp_rankings_2026_11_30.csv
+2026-11-30,212760,Joaquim Almeida,1002,19,0.0,-6.0,BRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,214318,Michael Savano,1003,19,0.0,-4.0,USA,18,atp_rankings_2026_11_30.csv
+2026-11-30,208372,Natan Rodrigues,1004,19,0.0,-3.0,BRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212885,Cezar Gabriel Papoe,1005,19,0.0,-3.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,212288,Vincent Marysko,1006,19,-1.0,-21.0,GER,20,atp_rankings_2026_11_30.csv
+2026-11-30,213074,Hugo Hashimoto,1007,19,0.0,-3.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,200105,Frazier Rengifo,1007,19,0.0,-4.0,COL,27,atp_rankings_2026_11_30.csv
+2026-11-30,212481,Federico Aguilar Cardozo,1009,19,0.0,-3.0,URU,21,atp_rankings_2026_11_30.csv
+2026-11-30,212530,Mikael Arseneault,1010,19,0.0,-3.0,CAN,19,atp_rankings_2026_11_30.csv
+2026-11-30,209124,Blu Baker,1011,19,3.0,58.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,104932,Kenny De Schepper,1012,19,0.0,-2.0,FRA,39,atp_rankings_2026_11_30.csv
+2026-11-30,211390,Sergi Fita Juan,1013,19,0.0,0.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,208424,Julian Cundom,1014,19,0.0,0.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,212064,Duje Markovina,1015,19,0.0,-3.0,CRO,19,atp_rankings_2026_11_30.csv
+2026-11-30,208186,Preston Brown,1016,19,0.0,-1.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210745,Matthias Ujvary,1017,19,0.0,-1.0,AUT,22,atp_rankings_2026_11_30.csv
+2026-11-30,212259,Benjamin Thomas George,1018,19,0.0,-1.0,CAN,23,atp_rankings_2026_11_30.csv
+2026-11-30,106415,Yoshihito Nishioka,1019,18,0.0,-1.0,JPN,31,atp_rankings_2026_11_30.csv
+2026-11-30,214191,Omar Kandil,1020,18,0.0,0.0,EGY,17,atp_rankings_2026_11_30.csv
+2026-11-30,210011,Aristarkh Safonov,1021,18,0.0,0.0,RUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,213114,Chun Chien Hou,1022,18,0.0,1.0,TPE,20,atp_rankings_2026_11_30.csv
+2026-11-30,212593,Filip Krolo,1023,18,0.0,-1.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,213840,Teodor Davidov,1024,18,14.0,529.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,209280,Devin Badenhorst,1025,18,0.0,-1.0,RSA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213051,Thanaphat Boosarawongse,1026,18,0.0,-1.0,THA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212570,Nikita Filin,1027,18,0.0,-1.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,202307,Alejandro Garcia,1028,18,4.0,88.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,213098,Hugo Car,1029,18,0.0,-1.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213210,Maan Kesharwani,1030,18,0.0,-1.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,126337,Renta Tokuda,1031,18,0.0,-1.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,213120,Lorenzo Berto,1032,18,0.0,-1.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210055,Noah Lopez,1033,18,0.0,-1.0,SUI,24,atp_rankings_2026_11_30.csv
+2026-11-30,209038,Linang Xiao,1034,18,0.0,-1.0,CHN,26,atp_rankings_2026_11_30.csv
+2026-11-30,133224,Francesco Ferrari,1035,18,0.0,3.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,202356,Tsung Hao Huang,1036,18,0.0,1.0,TPE,27,atp_rankings_2026_11_30.csv
+2026-11-30,214013,Fanming Meng,1037,18,0.0,2.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,211334,Aljaz Jeran,1038,18,0.0,3.0,SLO,23,atp_rankings_2026_11_30.csv
+2026-11-30,207331,Vladislav Melnic,1039,18,-4.0,-78.0,ROU,27,atp_rankings_2026_11_30.csv
+2026-11-30,211904,Maximilian Figl,1040,18,0.0,2.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,208864,Leyton Rivera,1041,18,0.0,3.0,NOR,25,atp_rankings_2026_11_30.csv
+2026-11-30,209362,Aristotelis Thanos,1042,17,0.0,4.0,GRE,25,atp_rankings_2026_11_30.csv
+2026-11-30,213617,Mattia Nannelli,1043,17,0.0,2.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,210312,Oliver Ojakaar,1044,17,0.0,3.0,EST,21,atp_rankings_2026_11_30.csv
+2026-11-30,212750,Clement Lemire,1045,17,4.0,82.0,FRA,19,atp_rankings_2026_11_30.csv
+2026-11-30,211524,Abel Forger,1046,17,-15.0,-216.0,NED,21,atp_rankings_2026_11_30.csv
+2026-11-30,144081,Alex Chang,1047,17,0.0,2.0,USA,40,atp_rankings_2026_11_30.csv
+2026-11-30,105814,Maximilian Neuchrist,1048,17,0.0,2.0,AUT,35,atp_rankings_2026_11_30.csv
+2026-11-30,210504,Billy Blaydes,1049,17,0.0,2.0,GBR,22,atp_rankings_2026_11_30.csv
+2026-11-30,210595,Jiri Cizek,1050,17,0.0,3.0,CZE,21,atp_rankings_2026_11_30.csv
+2026-11-30,206921,Scott Jones,1051,17,0.0,1.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,134490,Justin Roberts,1052,17,-2.0,-41.0,BAH,29,atp_rankings_2026_11_30.csv
+2026-11-30,213601,Pranav Karthik,1053,17,0.0,1.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,214229,Mathys Picard,1053,17,-1.0,-17.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,202334,Jesse Delaney,1055,17,4.0,88.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,211317,Chen Dong,1056,17,1.0,24.0,AUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,211774,Ryotaro Taguchi,1057,17,0.0,-1.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,210605,Liam Branger,1058,17,0.0,0.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210684,Niccolo Ciavarella,1059,17,0.0,-4.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212903,Melih Anavatan,1060,17,1.0,22.0,TUR,,atp_rankings_2026_11_30.csv
+2026-11-30,208094,Jorge Plans,1061,17,0.0,1.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,210456,Karim Ibrahim,1062,17,1.0,23.0,EGY,23,atp_rankings_2026_11_30.csv
+2026-11-30,106397,Wishaya Trongcharoenchaikul,1063,17,-1.0,-20.0,THA,31,atp_rankings_2026_11_30.csv
+2026-11-30,126197,Orlando Luz,1064,16,0.0,0.0,BRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,105649,Cedrik Marcel Stebe,1065,16,0.0,0.0,GER,36,atp_rankings_2026_11_30.csv
+2026-11-30,202150,Dan Alexandru Tomescu,1066,16,0.0,0.0,ROU,27,atp_rankings_2026_11_30.csv
+2026-11-30,111761,Benjamin Lock,1067,16,1.0,19.0,ZIM,33,atp_rankings_2026_11_30.csv
+2026-11-30,212880,Ilyas Milad Fahim,1068,16,3.0,58.0,MAR,21,atp_rankings_2026_11_30.csv
+2026-11-30,213655,Maximus Dussault,1069,16,3.0,59.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,207457,Wojciech Marek,1070,16,3.0,62.0,POL,25,atp_rankings_2026_11_30.csv
+2026-11-30,209512,Tom Paris,1071,16,0.0,-4.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212912,Mathys Domenc,1072,16,0.0,-4.0,FRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,212531,Nicolas Arseneault,1073,16,0.0,-3.0,CAN,19,atp_rankings_2026_11_30.csv
+2026-11-30,212149,Nikola Djosic,1074,16,0.0,-2.0,SUI,19,atp_rankings_2026_11_30.csv
+2026-11-30,213143,Sydney Zick,1075,16,0.0,-2.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,111568,Michael Zhu,1076,16,0.0,-2.0,USA,34,atp_rankings_2026_11_30.csv
+2026-11-30,208876,Egor Agafonov,1077,16,0.0,-2.0,RUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,210092,Filiberto Fumagalli,1078,16,0.0,-2.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212210,Filippo Mazzola,1079,16,0.0,-2.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,213889,Arjun Rathi,1080,16,3.0,65.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,207794,Younes Lalami Laaroussi,1081,16,0.0,0.0,MAR,25,atp_rankings_2026_11_30.csv
+2026-11-30,205831,Ammar Alhogbani,1082,16,-1.0,-23.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,213969,Joao Vitor Scramin Do Lago,1083,16,-1.0,-23.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,210047,Lorenzo Lorusso,1084,16,0.0,-1.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,208343,Andrew Paulson,1085,15,0.0,2.0,CZE,25,atp_rankings_2026_11_30.csv
+2026-11-30,212846,Damir Zhalgasbay,1086,15,0.0,3.0,KAZ,,atp_rankings_2026_11_30.csv
+2026-11-30,105359,Jason Jung,1087,15,0.0,3.0,TPE,37,atp_rankings_2026_11_30.csv
+2026-11-30,210112,Veljko Krstic,1088,15,0.0,4.0,SRB,23,atp_rankings_2026_11_30.csv
+2026-11-30,,Jakub Vrba,1089,15,0.0,4.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,210523,Luca Pow,1090,15,0.0,5.0,GBR,21,atp_rankings_2026_11_30.csv
+2026-11-30,105806,Mirza Basic,1091,15,-8.0,-161.0,BIH,35,atp_rankings_2026_11_30.csv
+2026-11-30,207463,Sheng Tang,1092,15,0.0,4.0,CHN,26,atp_rankings_2026_11_30.csv
+2026-11-30,213818,William Mirarchi,1093,15,0.0,4.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212847,Alejandro Hayen,1094,15,0.0,4.0,MEX,28,atp_rankings_2026_11_30.csv
+2026-11-30,211366,Vuk Radjenovic,1095,15,0.0,5.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,213815,Sergey Petrov,1096,15,0.0,6.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,214043,Lachlan James Mcfadzean,1097,15,1.0,23.0,AUS,19,atp_rankings_2026_11_30.csv
+2026-11-30,144937,Nicolas Parizzia,1098,15,-1.0,-19.0,SUI,28,atp_rankings_2026_11_30.csv
+2026-11-30,106132,Toby Martin,1099,15,0.0,6.0,GBR,33,atp_rankings_2026_11_30.csv
+2026-11-30,208613,Ezequiel Monferrer,1100,15,0.0,6.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,211662,Gabriel Schenekenberg,1101,15,2.0,49.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,211645,Christian Djonov,1102,15,-1.0,-18.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,200276,Niklas Schell,1103,15,4.0,107.0,GER,27,atp_rankings_2026_11_30.csv
+2026-11-30,210227,Connor Henry Van Schalkwyk,1104,14,0.0,3.0,NAM,22,atp_rankings_2026_11_30.csv
+2026-11-30,214591,Thilo Behrmann,1105,14,4.0,108.0,AUT,18,atp_rankings_2026_11_30.csv
+2026-11-30,210759,Gianluca Brunkow,1106,14,0.0,2.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213014,Simeon Stankovic,1106,14,0.0,2.0,SRB,,atp_rankings_2026_11_30.csv
+2026-11-30,104729,Ivan Nedelko,1108,14,0.0,3.0,RUS,40,atp_rankings_2026_11_30.csv
+2026-11-30,213204,Zane Stevens,1109,14,4.0,111.0,AUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,212084,Denis Petak,1110,14,0.0,2.0,CZE,20,atp_rankings_2026_11_30.csv
+2026-11-30,213010,Marc Van Der Merwe,1111,14,-1.0,-12.0,RSA,32,atp_rankings_2026_11_30.csv
+2026-11-30,214377,Tito Chavez,1112,14,0.0,1.0,ESP,18,atp_rankings_2026_11_30.csv
+2026-11-30,208855,Christopher Papa,1113,14,0.0,1.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208853,Adrien Burdet,1114,14,1.0,19.0,SUI,24,atp_rankings_2026_11_30.csv
+2026-11-30,208320,Christopher Li,1115,14,0.0,0.0,PER,23,atp_rankings_2026_11_30.csv
+2026-11-30,209203,Evgeny Philippov,1116,14,0.0,1.0,RUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,214541,Heorhii Shylov,1117,14,0.0,1.0,UKR,18,atp_rankings_2026_11_30.csv
+2026-11-30,208237,Aleksa Ciric,1118,14,0.0,1.0,SRB,26,atp_rankings_2026_11_30.csv
+2026-11-30,208132,Noah Schachter,1119,14,-4.0,-84.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210002,Rohan Mehra,1120,14,-1.0,-17.0,IND,24,atp_rankings_2026_11_30.csv
+2026-11-30,210032,Pierre Antoine Tailleu,1121,14,0.0,1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,209171,Thantub Suksumrarn,1122,14,-2.0,-44.0,THA,25,atp_rankings_2026_11_30.csv
+2026-11-30,126185,Evgenii Tiurnev,1123,14,0.0,0.0,RUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,212935,Ferdinand Livet Novkirichka,1124,14,0.0,0.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,212834,Nicolas Garcia Longo,1125,14,1.0,20.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,208164,Yassine Smiej,1126,14,1.0,28.0,MAR,26,atp_rankings_2026_11_30.csv
+2026-11-30,144731,Kody Pearson,1127,13,0.0,-2.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,211551,Asahi Harazaki,1128,13,0.0,1.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,214210,Vincent Reisach,1129,13,2.0,59.0,GER,17,atp_rankings_2026_11_30.csv
+2026-11-30,210565,Elijah Strode,1130,13,2.0,59.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,209905,Shunsuke Nakagawa,1131,13,0.0,-1.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,214436,Simone Massellani,1132,13,0.0,2.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,200419,Jonas Eriksson Ziverts,1133,13,0.0,3.0,SWE,27,atp_rankings_2026_11_30.csv
+2026-11-30,214592,Matias Reyniak,1134,13,1.0,27.0,USA,17,atp_rankings_2026_11_30.csv
+2026-11-30,149134,Matei Florin Breazu,1135,13,0.0,2.0,ROU,18,atp_rankings_2026_11_30.csv
+2026-11-30,208816,Jeremy Schifris,1136,13,0.0,3.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,126135,Jumpei Yamasaki,1137,13,0.0,3.0,JPN,29,atp_rankings_2026_11_30.csv
+2026-11-30,200665,Yuta Kawahashi,1138,13,-8.0,-165.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,138104,Stefan Cooper,1139,13,1.0,29.0,GBR,30,atp_rankings_2026_11_30.csv
+2026-11-30,213200,Juan Ignacio Gallego,1140,13,1.0,32.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,209247,Axel Garcian,1141,13,0.0,0.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213103,Viktor Frydrych,1142,13,0.0,0.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,212134,Maxence Rivet,1143,13,0.0,1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,213629,Vincent Dullinger,1144,13,0.0,4.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,211323,Jacopo Bilardo,1145,13,0.0,6.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,200197,Boris Butulija,1145,13,1.0,31.0,SRB,27,atp_rankings_2026_11_30.csv
+2026-11-30,213580,Leonardo Primucci,1147,13,0.0,6.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,212295,Enzo Camargo Lima,1148,13,0.0,4.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,207676,Adan Freire Da Silva,1149,13,1.0,33.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,210376,Max  Sheldon,1150,12,0.0,5.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,200003,Jeremy Beale,1151,12,0.0,5.0,AUS,32,atp_rankings_2026_11_30.csv
+2026-11-30,210437,Zack Vialla,1151,12,0.0,5.0,AUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,214587,Aradhya Kshitij,1153,12,1.0,34.0,IND,17,atp_rankings_2026_11_30.csv
+2026-11-30,212841,Lucas Marionneau,1154,12,-1.0,-23.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,213130,Mark Ceban,1155,12,0.0,3.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,213637,Daniel Domingos,1156,12,0.0,6.0,AGO,,atp_rankings_2026_11_30.csv
+2026-11-30,210403,Ivan Dreycopp,1157,12,4.0,149.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,210570,Kevin Edengren,1158,12,0.0,1.0,SWE,21,atp_rankings_2026_11_30.csv
+2026-11-30,207557,Maik Steiner,1159,12,-4.0,-88.0,GER,32,atp_rankings_2026_11_30.csv
+2026-11-30,214123,Elijah Sanogo,1160,12,0.0,3.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,213064,Samuele Seghetti,1161,12,0.0,3.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,210110,Alessandro Bellifemine,1162,12,2.0,70.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,211761,Valentin Basel,1163,12,0.0,3.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,212892,Vlado Jankanj,1164,12,0.0,6.0,SRB,,atp_rankings_2026_11_30.csv
+2026-11-30,134276,Jacob Brumm,1165,12,-1.0,-27.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,213766,Enrique Carrascosa Diaz,1166,12,2.0,71.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,212250,James Connel,1166,12,-2.0,-45.0,GBR,23,atp_rankings_2026_11_30.csv
+2026-11-30,212683,Theo Herrmann,1168,12,0.0,3.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,213138,Alexander Wagner,1169,12,0.0,3.0,AUT,20,atp_rankings_2026_11_30.csv
+2026-11-30,212472,Xirui Han,1170,12,0.0,4.0,CHN,20,atp_rankings_2026_11_30.csv
+2026-11-30,212499,Vardan Manukyan,1170,12,1.0,34.0,RUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,209979,Madhwin Kamath,1172,12,0.0,3.0,IND,25,atp_rankings_2026_11_30.csv
+2026-11-30,210532,Giacomo Crisostomo,1173,12,-1.0,-26.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,206749,Niccolo Catini,1174,12,0.0,3.0,ITA,28,atp_rankings_2026_11_30.csv
+2026-11-30,200024,Makoto Ochi,1175,12,-1.0,-26.0,JPN,30,atp_rankings_2026_11_30.csv
+2026-11-30,211490,Daniel Verbeek,1176,12,0.0,2.0,NED,22,atp_rankings_2026_11_30.csv
+2026-11-30,208250,Mihai Razvan Marinescu,1177,12,0.0,2.0,ROU,25,atp_rankings_2026_11_30.csv
+2026-11-30,209921,Ali Habib,1178,12,0.0,2.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,209118,Niklas Waldner,1178,12,0.0,3.0,AUT,25,atp_rankings_2026_11_30.csv
+2026-11-30,209985,Amaury Raynel,1180,12,1.0,28.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,211532,Nicolo Toffanin,1181,12,0.0,2.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,105554,Daniel Evans,1182,11,0.0,2.0,GBR,36,atp_rankings_2026_11_30.csv
+2026-11-30,200050,Finn Bass,1183,11,0.0,3.0,GBR,27,atp_rankings_2026_11_30.csv
+2026-11-30,109318,Pawel Cias,1184,11,0.0,7.0,POL,32,atp_rankings_2026_11_30.csv
+2026-11-30,214433,Tanishk Konduri,1185,11,0.0,5.0,USA,17,atp_rankings_2026_11_30.csv
+2026-11-30,202168,Ye Cong Mo,1186,11,0.0,7.0,CHN,26,atp_rankings_2026_11_30.csv
+2026-11-30,210143,Maximilian Homberg,1187,11,-6.0,-139.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,214254,Roberto Perez Socas,1188,11,0.0,4.0,ESP,18,atp_rankings_2026_11_30.csv
+2026-11-30,208003,Bekkhan Atlangeriev,1189,11,0.0,6.0,RUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,200445,Maxence Beauge,1190,11,0.0,6.0,FRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,208334,Deney Wassermann,1191,11,0.0,6.0,NED,25,atp_rankings_2026_11_30.csv
+2026-11-30,211635,Segundo Goity Zapico,1192,11,0.0,2.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,200187,Luc Fomba,1193,11,0.0,5.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,209041,Bozo Barun,1194,11,1.0,32.0,CRO,25,atp_rankings_2026_11_30.csv
+2026-11-30,212647,Jaesung Choe,1195,11,0.0,6.0,KOR,27,atp_rankings_2026_11_30.csv
+2026-11-30,202077,Ewen Lumsden,1196,11,0.0,3.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,213839,Santiago Giamichelle,1197,11,0.0,3.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,211574,Ethan Cook,1198,11,2.0,69.0,AUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,111197,Jonathan Mridha,1198,11,-1.0,-33.0,SWE,31,atp_rankings_2026_11_30.csv
+2026-11-30,210740,Liam Krall,1200,11,0.0,2.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212160,Ryan Fishback,1201,11,-8.0,-193.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,105273,Mauricio Echazu,1202,11,1.0,30.0,PER,37,atp_rankings_2026_11_30.csv
+2026-11-30,214206,Thiago Agustin Pernas,1203,11,-1.0,-36.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,212932,Noah Karma,1204,11,1.0,30.0,SUI,,atp_rankings_2026_11_30.csv
+2026-11-30,210429,Pietro Romeo Scomparin,1205,11,0.0,0.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,212498,Benoit Torcq,1205,11,0.0,0.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,213717,Sebastiano Cocola,1207,11,0.0,0.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,212860,Dakotah Bobo,1208,11,1.0,31.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,214266,Stefan Ilie Bogdan Petre,1209,11,0.0,0.0,ROU,18,atp_rankings_2026_11_30.csv
+2026-11-30,200234,Joshua Peck,1210,11,0.0,1.0,CAN,27,atp_rankings_2026_11_30.csv
+2026-11-30,,Justin Riley Anson,1211,10,8.0,523.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,,Paul Colin,1211,10,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213672,Erik Schiessl,1213,10,0.0,0.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,209959,Woobin Shin,1214,10,0.0,2.0,KOR,22,atp_rankings_2026_11_30.csv
+2026-11-30,211737,Sean Daryabeigi,1215,10,0.0,2.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,209879,Luc Koenig,1216,10,0.0,2.0,GBR,23,atp_rankings_2026_11_30.csv
+2026-11-30,210169,Borys Zgola,1217,10,1.0,42.0,POL,22,atp_rankings_2026_11_30.csv
+2026-11-30,213935,Daniil Kakhniuk,1218,10,0.0,4.0,BLR,,atp_rankings_2026_11_30.csv
+2026-11-30,212832,Salvador Price,1218,10,0.0,6.0,COL,21,atp_rankings_2026_11_30.csv
+2026-11-30,210170,Noah Schlagenhauf,1220,10,0.0,5.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,149142,Tanguy Genier,1221,10,0.0,5.0,SUI,28,atp_rankings_2026_11_30.csv
+2026-11-30,212889,Daniel Uta,1222,10,0.0,7.0,ROU,20,atp_rankings_2026_11_30.csv
+2026-11-30,213836,Gavin Goode,1223,10,1.0,43.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,206580,Nicola Rispoli,1224,10,0.0,4.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,211550,Yusuke Kusuhara,1225,10,0.0,5.0,JPN,29,atp_rankings_2026_11_30.csv
+2026-11-30,126106,Ryan Peniston,1226,10,4.0,183.0,GBR,31,atp_rankings_2026_11_30.csv
+2026-11-30,212192,Victor Bini,1227,10,0.0,4.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,214483,Harrison Satara,1227,10,4.0,184.0,AUS,19,atp_rankings_2026_11_30.csv
+2026-11-30,212199,Tymur Bieldiugin,1229,10,-1.0,-26.0,UKR,21,atp_rankings_2026_11_30.csv
+2026-11-30,213557,Alessandro Battiston,1230,10,0.0,5.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,132018,Drew Van Orderlain,1231,10,0.0,5.0,USA,32,atp_rankings_2026_11_30.csv
+2026-11-30,208866,Leonid Sheyngezikht,1232,10,0.0,6.0,BUL,26,atp_rankings_2026_11_30.csv
+2026-11-30,209392,Reece Falck,1233,10,2.0,97.0,NZL,24,atp_rankings_2026_11_30.csv
+2026-11-30,213648,Udit Kamboj,1234,10,0.0,6.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,209516,Valentin Lapalu,1235,10,0.0,6.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,208892,Mohamed Ali Abibsi,1236,10,0.0,6.0,ALG,24,atp_rankings_2026_11_30.csv
+2026-11-30,213198,Kacper Knitter,1237,10,0.0,6.0,POL,19,atp_rankings_2026_11_30.csv
+2026-11-30,213201,Valentino Grippo,1238,10,0.0,7.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,211329,James Van Herzeele,1239,10,1.0,43.0,THA,,atp_rankings_2026_11_30.csv
+2026-11-30,200330,Tomas Curras Abasolo,1240,10,-7.0,-179.0,ESP,26,atp_rankings_2026_11_30.csv
+2026-11-30,212770,Timeo Trufelli,1241,10,0.0,5.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,207996,Siddhant Banthia,1242,9,-1.0,-29.0,IND,26,atp_rankings_2026_11_30.csv
+2026-11-30,111569,Gage Brymer,1242,9,0.0,5.0,USA,31,atp_rankings_2026_11_30.csv
+2026-11-30,210526,Niccolo Baroni,1244,9,0.0,8.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212575,Amirkhamza Nasridinov,1244,9,0.0,5.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,209273,Romain Gales,1246,9,7.0,523.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213119,Landon Ardila,1247,9,0.0,3.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,207507,Stefan Latinovic,1248,9,0.0,3.0,SRB,27,atp_rankings_2026_11_30.csv
+2026-11-30,207878,James Story,1249,9,-5.0,-139.0,GBR,25,atp_rankings_2026_11_30.csv
+2026-11-30,214425,Yannik Alvarez,1250,9,3.0,133.0,PUR,18,atp_rankings_2026_11_30.csv
+2026-11-30,207484,Neil Oberleitner,1250,9,0.0,5.0,AUT,27,atp_rankings_2026_11_30.csv
+2026-11-30,104905,Nicolas Barrientos,1252,9,-14.0,-326.0,COL,39,atp_rankings_2026_11_30.csv
+2026-11-30,214142,Kai Thompson,1253,9,0.0,3.0,HKG,,atp_rankings_2026_11_30.csv
+2026-11-30,210554,Marko Maksimovic,1254,9,-1.0,-33.0,SRB,20,atp_rankings_2026_11_30.csv
+2026-11-30,105156,Federico Zeballos,1255,9,0.0,3.0,BOL,38,atp_rankings_2026_11_30.csv
+2026-11-30,214148,Leonardo Storck Franca,1256,9,0.0,1.0,BRA,,atp_rankings_2026_11_30.csv
+2026-11-30,126209,Peter Bertran,1257,9,-10.0,-257.0,DOM,30,atp_rankings_2026_11_30.csv
+2026-11-30,149266,Fadi Bidan,1258,9,0.0,6.0,LBN,20,atp_rankings_2026_11_30.csv
+2026-11-30,208055,Ajeet Rai,1258,9,0.0,3.0,NZL,27,atp_rankings_2026_11_30.csv
+2026-11-30,213274,Eli Stephenson,1260,9,0.0,2.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,207761,Julien De Cuyper,1261,9,0.0,-1.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,212738,Manel Lazaro Juncadella,1262,9,0.0,1.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,209198,Gian Luca Tanner,1263,9,-4.0,-128.0,SUI,25,atp_rankings_2026_11_30.csv
+2026-11-30,212127,Charlie Robertson,1264,9,-3.0,-104.0,GBR,20,atp_rankings_2026_11_30.csv
+2026-11-30,210474,Alexander Frusina,1265,9,0.0,0.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,214611,Giovanni Branchetti,1266,9,1.0,37.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,212900,Andrea Paolini,1267,9,2.0,86.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,214264,Jerrid Gaines,1268,9,1.0,41.0,USA,17,atp_rankings_2026_11_30.csv
+2026-11-30,210728,Youssef Kadiri Hassani,1269,9,0.0,-1.0,MAR,23,atp_rankings_2026_11_30.csv
+2026-11-30,212289,Tom Sickenberger,1270,9,0.0,-1.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,212816,Lucca Helguera Casado,1271,9,0.0,-1.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,210683,Peter Buldorini,1272,9,0.0,1.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213060,Adam Lynch,1272,9,0.0,1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,213677,Dante Pagani,1274,9,-13.0,-331.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,213800,Ty Host,1275,9,2.0,90.0,AUS,19,atp_rankings_2026_11_30.csv
+2026-11-30,211450,Alessio Basile,1276,9,0.0,-1.0,BEL,22,atp_rankings_2026_11_30.csv
+2026-11-30,210159,Tomas Lanik,1277,9,1.0,41.0,SVK,24,atp_rankings_2026_11_30.csv
+2026-11-30,211457,Sven Corbinais,1278,9,0.0,-1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,210185,Alen Mujakic,1279,9,0.0,-1.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,207927,Thando Longwe Smit,1280,9,0.0,-1.0,RSA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210535,Maxim Shin,1281,9,0.0,0.0,UZB,23,atp_rankings_2026_11_30.csv
+2026-11-30,213131,Luke Hooper,1282,9,1.0,52.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,213361,Ivan Gretskiy,1283,9,0.0,0.0,RUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,212797,Hitesh Chauhan,1284,9,3.0,148.0,IND,18,atp_rankings_2026_11_30.csv
+2026-11-30,202065,Petros Tsitsipas,1285,9,0.0,-1.0,GRE,26,atp_rankings_2026_11_30.csv
+2026-11-30,210754,Jan Hrazdil,1286,9,0.0,-1.0,CZE,21,atp_rankings_2026_11_30.csv
+2026-11-30,144672,Duarte Vale,1287,8,0.0,-1.0,POR,27,atp_rankings_2026_11_30.csv
+2026-11-30,200587,Brandon Holt,1288,8,0.0,-1.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,211588,Niksa Arsic,1289,8,0.0,-1.0,SRB,,atp_rankings_2026_11_30.csv
+2026-11-30,210115,Yunseok Jang,1290,8,-1.0,-38.0,KOR,23,atp_rankings_2026_11_30.csv
+2026-11-30,106262,Boris Arias,1291,8,0.0,-2.0,BOL,33,atp_rankings_2026_11_30.csv
+2026-11-30,210746,Paul Barbier Gazeu,1291,8,0.0,-2.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,208931,Toby Alex Kodat,1291,8,0.0,0.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,144841,Christian Sigsgaard,1294,8,0.0,-2.0,DEN,29,atp_rankings_2026_11_30.csv
+2026-11-30,210723,Liam Hignett,1295,8,0.0,-2.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,106348,Evgeny Karlovskiy,1296,8,0.0,-2.0,RUS,32,atp_rankings_2026_11_30.csv
+2026-11-30,210229,Aleksa Pisaric,1297,8,0.0,-2.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,213042,Hugo Coquelin,1298,8,0.0,-2.0,GBR,21,atp_rankings_2026_11_30.csv
+2026-11-30,211630,Jan Simonsson,1299,8,0.0,-2.0,SWE,23,atp_rankings_2026_11_30.csv
+2026-11-30,213980,Arnav Paparkar,1300,8,0.0,1.0,IND,18,atp_rankings_2026_11_30.csv
+2026-11-30,212654,Jake Fellows,1301,8,0.0,-3.0,PUR,24,atp_rankings_2026_11_30.csv
+2026-11-30,109734,Skander Mansouri,1302,8,0.0,-2.0,TUN,31,atp_rankings_2026_11_30.csv
+2026-11-30,211732,Kaua Lorenzo Santos Gava,1303,8,0.0,-1.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,213920,Nathan Cox,1304,8,0.0,-1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,212276,Stian Klaassen,1304,8,0.0,-1.0,NED,23,atp_rankings_2026_11_30.csv
+2026-11-30,202235,Jacopo Berrettini,1306,8,0.0,1.0,ITA,28,atp_rankings_2026_11_30.csv
+2026-11-30,214389,Florent Lagarrigue,1307,8,0.0,1.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,214087,Jan Sadzik,1308,8,0.0,1.0,POL,18,atp_rankings_2026_11_30.csv
+2026-11-30,105671,Gastao Elias,1309,8,0.0,7.0,POR,36,atp_rankings_2026_11_30.csv
+2026-11-30,202081,Diogo Marques,1310,8,0.0,1.0,POR,27,atp_rankings_2026_11_30.csv
+2026-11-30,212854,Felipe Virgili Berini,1311,8,0.0,1.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,209060,Alexander Bernard,1312,8,1.0,41.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,207367,Bora Sengul,1312,8,0.0,1.0,TUR,25,atp_rankings_2026_11_30.csv
+2026-11-30,200036,Abhinav Sanjeev Shanmugam,1314,8,-1.0,-44.0,IND,28,atp_rankings_2026_11_30.csv
+2026-11-30,213783,Oswaldo Alejandro Reyes Tirado,1315,8,0.0,-1.0,MEX,19,atp_rankings_2026_11_30.csv
+2026-11-30,211587,Diogo Morais,1316,8,3.0,177.0,POR,22,atp_rankings_2026_11_30.csv
+2026-11-30,212753,Allan Gatoto,1317,8,0.0,0.0,BDI,,atp_rankings_2026_11_30.csv
+2026-11-30,211670,Marko Mesarovic,1318,8,-1.0,-42.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,213916,Ashton Mcleod,1319,8,0.0,-1.0,AUS,19,atp_rankings_2026_11_30.csv
+2026-11-30,211564,Brian Bozemoj,1320,8,-4.0,-152.0,NED,23,atp_rankings_2026_11_30.csv
+2026-11-30,210398,Gabriele Pennaforti,1321,8,0.0,0.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,211505,Denis Constantin Spiridon,1322,8,0.0,0.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212536,James Beaven,1323,8,0.0,2.0,GBR,21,atp_rankings_2026_11_30.csv
+2026-11-30,208835,Rafael Giotis,1324,8,0.0,2.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,214112,Remy Dugardin,1325,8,0.0,2.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,212919,Ivan Biletic,1326,8,0.0,-3.0,BIH,20,atp_rankings_2026_11_30.csv
+2026-11-30,212767,Aryan Lakshmanan,1327,8,1.0,43.0,IND,21,atp_rankings_2026_11_30.csv
+2026-11-30,212951,Mak Mikovic,1328,8,0.0,1.0,SLO,20,atp_rankings_2026_11_30.csv
+2026-11-30,211407,Andrea Bacaloni,1329,8,0.0,3.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212196,Yua Taka,1330,8,1.0,43.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,133197,Joao Silva,1331,8,0.0,-3.0,POR,19,atp_rankings_2026_11_30.csv
+2026-11-30,208197,Ammar Elamin,1332,8,0.0,0.0,IRL,24,atp_rankings_2026_11_30.csv
+2026-11-30,213026,Amine Jamji,1333,8,0.0,-3.0,MAR,,atp_rankings_2026_11_30.csv
+2026-11-30,213882,Gray Voelzke,1334,8,-1.0,-54.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213585,Roman Kharlamov,1335,8,0.0,0.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,213532,Stefan Storch,1336,8,1.0,41.0,AUS,,atp_rankings_2026_11_30.csv
+2026-11-30,208905,James Mackinlay,1337,7,0.0,-1.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,210293,Lambert Ruland,1338,7,0.0,-1.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,213071,Mitchell Sheldon,1339,7,0.0,-1.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,210475,Preston Stearns,1340,7,0.0,-1.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,144682,Kaito Uesugi,1341,7,0.0,-1.0,JPN,31,atp_rankings_2026_11_30.csv
+2026-11-30,211655,Julian  Alonso,1342,7,-3.0,-123.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,126878,David Poljak,1343,7,2.0,93.0,CZE,30,atp_rankings_2026_11_30.csv
+2026-11-30,214593,Aren Baybars,1344,7,0.0,-1.0,TUR,18,atp_rankings_2026_11_30.csv
+2026-11-30,144848,Sergio Luis Hernandez Ramirez,1345,7,0.0,-1.0,COL,27,atp_rankings_2026_11_30.csv
+2026-11-30,209904,Alejandro Manzanera Pertusa,1346,7,0.0,-1.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,134794,Alexis Gautier,1347,7,0.0,0.0,FRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,206600,Zura Tkemaladze,1348,7,1.0,41.0,GEO,26,atp_rankings_2026_11_30.csv
+2026-11-30,213992,Lev Seidman,1349,7,0.0,-1.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210751,Isaac Nortey,1350,7,0.0,-4.0,GHA,27,atp_rankings_2026_11_30.csv
+2026-11-30,106232,Roberto Cid,1351,7,0.0,-2.0,DOM,33,atp_rankings_2026_11_30.csv
+2026-11-30,208243,Seon Yong Han,1352,7,0.0,1.0,KOR,25,atp_rankings_2026_11_30.csv
+2026-11-30,210102,Neo Niedner,1352,7,0.0,-1.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,211358,Adam Majchrzak,1354,7,1.0,37.0,POL,21,atp_rankings_2026_11_30.csv
+2026-11-30,210153,David Fix,1355,7,0.0,-3.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,212966,Pablo Perez Navarro,1356,7,0.0,-6.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,207183,Ishaque Eqbal,1357,7,0.0,0.0,IND,28,atp_rankings_2026_11_30.csv
+2026-11-30,210722,Viktor Markov,1358,7,0.0,2.0,BUL,21,atp_rankings_2026_11_30.csv
+2026-11-30,210405,Azuma Visaya,1359,7,1.0,44.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212769,Leo Lagarrigue,1360,7,0.0,-4.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212459,Kai I Wang,1361,7,0.0,-3.0,TPE,22,atp_rankings_2026_11_30.csv
+2026-11-30,200310,Alexander Zgirovsky,1361,7,0.0,-3.0,BLR,25,atp_rankings_2026_11_30.csv
+2026-11-30,214192,Ymerali Ibraimi,1363,7,0.0,-3.0,AUS,17,atp_rankings_2026_11_30.csv
+2026-11-30,213173,Nicola Senn,1364,7,0.0,-2.0,SUI,,atp_rankings_2026_11_30.csv
+2026-11-30,144744,Kazuki Nishiwaki,1365,7,0.0,-1.0,JPN,32,atp_rankings_2026_11_30.csv
+2026-11-30,209334,Micah Braswell,1366,7,-2.0,-96.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210174,Matic Dimic,1367,7,0.0,0.0,SLO,25,atp_rankings_2026_11_30.csv
+2026-11-30,202419,Justin Schlageter,1368,7,-1.0,-44.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,212649,Seung Woo Cho,1369,7,0.0,2.0,KOR,28,atp_rankings_2026_11_30.csv
+2026-11-30,202323,Arjun Mehrotra,1369,7,0.0,2.0,AUS,29,atp_rankings_2026_11_30.csv
+2026-11-30,213692,Karim Mabrouk,1371,7,1.0,52.0,EGY,,atp_rankings_2026_11_30.csv
+2026-11-30,212786,Victor Braga,1372,7,0.0,-3.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,210417,Adrian Arcon,1373,7,0.0,2.0,AUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,210204,Drazen Petrovic,1374,7,0.0,0.0,BIH,24,atp_rankings_2026_11_30.csv
+2026-11-30,213535,Mario Arce Fernandez,1375,7,0.0,1.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,210076,Ioannis Kountourakis,1376,7,0.0,2.0,GRE,24,atp_rankings_2026_11_30.csv
+2026-11-30,214304,Emilio Camacho,1377,6,0.0,2.0,ECU,17,atp_rankings_2026_11_30.csv
+2026-11-30,210484,Lennon Roark Jones,1377,6,,,JPN,21,atp_rankings_2026_11_30.csv
+2026-11-30,131951,Daniel Cukierman,1379,6,0.0,1.0,ISR,31,atp_rankings_2026_11_30.csv
+2026-11-30,134087,Johannes Ingildsen,1379,6,0.0,1.0,DEN,29,atp_rankings_2026_11_30.csv
+2026-11-30,212899,Moritz Kudernatsch,1379,6,0.0,1.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,211458,Nathan Anthony Barki,1382,6,0.0,1.0,INA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212232,Yeonsu Jeong,1383,6,-1.0,-41.0,KOR,,atp_rankings_2026_11_30.csv
+2026-11-30,209925,Thijmen Loof,1384,6,0.0,1.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,106075,Jozef Kovalik,1385,6,0.0,2.0,SVK,34,atp_rankings_2026_11_30.csv
+2026-11-30,212098,Iker Urribarrens Ramirez,1386,6,0.0,2.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,213118,Massimo Pizzigoni,1387,6,0.0,4.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,213738,Jack Satterfield,1388,6,0.0,5.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,207233,Nemanja Malesevic,1389,6,0.0,6.0,BIH,25,atp_rankings_2026_11_30.csv
+2026-11-30,210736,Shu Matsuoka,1390,6,0.0,6.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,212916,Marko Milosavljevic,1390,6,0.0,6.0,SRB,,atp_rankings_2026_11_30.csv
+2026-11-30,211322,Lasse Poertner,1390,6,0.0,6.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,214025,Boxiong Zhang,1390,6,0.0,6.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,211660,Ryan Augusto Dos Santos,1394,6,0.0,7.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212066,Artem Alekseychuk,1395,6,0.0,-2.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,210396,Dmitry Dolzhenkov,1395,6,0.0,8.0,RUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,200622,Hernando Jose Escurra Isnardi,1395,6,1.0,72.0,PAR,28,atp_rankings_2026_11_30.csv
+2026-11-30,212285,Albert Pedrico Kravtsov,1395,6,0.0,8.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,212130,Mariano Tammaro,1399,6,0.0,7.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214214,Daniel Jovanovski,1400,6,0.0,-4.0,AUS,18,atp_rankings_2026_11_30.csv
+2026-11-30,213196,Rihards Neimanis,1401,6,0.0,0.0,LAT,18,atp_rankings_2026_11_30.csv
+2026-11-30,208057,Diego Fernandez Flores,1402,6,-1.0,-39.0,CHI,26,atp_rankings_2026_11_30.csv
+2026-11-30,212106,Noah Lopez Cherubino,1403,6,0.0,9.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,214222,Felix Roussel,1403,6,0.0,4.0,CAN,18,atp_rankings_2026_11_30.csv
+2026-11-30,212963,Sebastian Grundtvig Jorgensen,1405,6,0.0,3.0,DEN,25,atp_rankings_2026_11_30.csv
+2026-11-30,209847,Dorian Tremblay,1406,6,0.0,3.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212937,Achilles Belkovics,1407,6,1.0,76.0,HUN,,atp_rankings_2026_11_30.csv
+2026-11-30,211601,Alvaro Peiro Serrano,1408,6,0.0,5.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,212183,Yuquan Jin,1409,6,0.0,5.0,CHN,25,atp_rankings_2026_11_30.csv
+2026-11-30,213802,Mustafa Ege Sik,1409,6,2.0,185.0,TUR,17,atp_rankings_2026_11_30.csv
+2026-11-30,214243,Odysseas Geladaris,1411,6,0.0,4.0,GRE,18,atp_rankings_2026_11_30.csv
+2026-11-30,213930,Zangar Nurlanuly,1412,6,-2.0,-92.0,KAZ,18,atp_rankings_2026_11_30.csv
+2026-11-30,133291,Ryota Tanuma,1413,6,0.0,5.0,JPN,31,atp_rankings_2026_11_30.csv
+2026-11-30,134405,Koray Kirci,1414,6,0.0,7.0,TUR,28,atp_rankings_2026_11_30.csv
+2026-11-30,209391,Corban Crowther,1415,6,-1.0,-49.0,NZL,23,atp_rankings_2026_11_30.csv
+2026-11-30,213883,Yue Xia,1415,6,0.0,4.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,212545,Henry Lieberman,1417,6,0.0,-1.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,213023,Filippo Francesco Garbero,1418,6,0.0,-1.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,213591,Billy Suarez,1419,6,0.0,3.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,213004,Arthur Bellegy,1420,6,0.0,3.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,212896,Melvin Kumar,1421,6,0.0,-1.0,SWE,20,atp_rankings_2026_11_30.csv
+2026-11-30,213829,Mac Visser,1422,6,0.0,3.0,NED,21,atp_rankings_2026_11_30.csv
+2026-11-30,208185,Michael Gloeckler,1423,6,0.0,5.0,AUT,28,atp_rankings_2026_11_30.csv
+2026-11-30,211667,Matteo Fondriest,1424,6,0.0,2.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213758,Pablo Aunion,1425,6,1.0,92.0,ESP,19,atp_rankings_2026_11_30.csv
+2026-11-30,212094,Liam Delicata,1426,6,0.0,1.0,MLT,25,atp_rankings_2026_11_30.csv
+2026-11-30,211600,Carlos Giraldi,1427,6,0.0,2.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,214015,Xavi Palomar,1428,6,0.0,2.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,212606,Leonardo Borrelli,1429,6,-4.0,-186.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,213890,Henry Jefferson,1430,5,0.0,3.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,209517,Igor Kudriashov,1430,5,-1.0,-44.0,RUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,214594,Oliver Majdandzic,1432,5,0.0,2.0,GER,18,atp_rankings_2026_11_30.csv
+2026-11-30,210485,Togan Tokac,1433,5,0.0,2.0,TUR,22,atp_rankings_2026_11_30.csv
+2026-11-30,212165,Rafael Ymer,1434,5,0.0,4.0,SWE,20,atp_rankings_2026_11_30.csv
+2026-11-30,105985,Darian King,1435,5,0.0,7.0,BAR,34,atp_rankings_2026_11_30.csv
+2026-11-30,213092,Jonas Kucera,1436,5,0.0,7.0,CZE,20,atp_rankings_2026_11_30.csv
+2026-11-30,133014,Enzo Wallart,1436,5,0.0,7.0,FRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,210038,Matias Ponce De Leon Gomila,1438,5,0.0,7.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,132054,Nathan Ponwith,1438,5,0.0,16.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,214602,Aleksandar Tolev,1438,5,0.0,7.0,BUL,17,atp_rankings_2026_11_30.csv
+2026-11-30,212061,Haydar Cem Gokpinar,1441,5,0.0,6.0,TUR,,atp_rankings_2026_11_30.csv
+2026-11-30,207412,Sidane Pontjodikromo,1441,5,0.0,6.0,NED,26,atp_rankings_2026_11_30.csv
+2026-11-30,210697,Harold Huens,1443,5,-1.0,-53.0,BEL,24,atp_rankings_2026_11_30.csv
+2026-11-30,200075,Yshai Oliel,1443,5,0.0,7.0,ISR,26,atp_rankings_2026_11_30.csv
+2026-11-30,211612,Frederic Schlossmann,1443,5,0.0,7.0,GER,24,atp_rankings_2026_11_30.csv
+2026-11-30,214607,Kaan Isik Kosaner,1446,5,0.0,7.0,TUR,17,atp_rankings_2026_11_30.csv
+2026-11-30,211622,Loan Lestir,1446,5,0.0,14.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,214242,Dan Brand,1448,5,0.0,6.0,ISR,17,atp_rankings_2026_11_30.csv
+2026-11-30,207547,Bruno Pujol Navarro,1448,5,0.0,6.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,214189,Noah Boutleux,1450,5,0.0,9.0,FRA,19,atp_rankings_2026_11_30.csv
+2026-11-30,214147,Livas Eduardo De Carvalho Damazio,1450,5,0.0,-3.0,BRA,16,atp_rankings_2026_11_30.csv
+2026-11-30,117352,Oliver Anderson,1452,5,0.0,8.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,207439,Dax Donders,1452,5,0.0,8.0,NED,26,atp_rankings_2026_11_30.csv
+2026-11-30,213213,Hyu Kawanishi,1452,5,0.0,8.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,212057,Gabriele Brancatelli,1455,5,0.0,16.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,213654,Noah Johnston,1455,5,0.0,9.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,200681,Adil Kalyanpur,1455,5,0.0,-1.0,IND,26,atp_rankings_2026_11_30.csv
+2026-11-30,214390,Antonin Witz,1455,5,0.0,9.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,212676,Matthieu Chambonniere,1459,5,0.0,7.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213582,Andrea Motta,1460,5,0.0,7.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,211610,Andreas Timini,1461,5,0.0,8.0,CYP,20,atp_rankings_2026_11_30.csv
+2026-11-30,214202,Gus Grumet,1462,5,0.0,13.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,125806,Dominik Kellovsky,1463,5,-5.0,-240.0,CZE,30,atp_rankings_2026_11_30.csv
+2026-11-30,214226,Pedro Albuquerque Dietrich,1464,5,1.0,101.0,BRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,210454,Jesse De Jager,1465,5,0.0,8.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,208052,Matthew Segura,1466,5,0.0,4.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,212270,Ruben Hartig,1467,5,0.0,10.0,GER,24,atp_rankings_2026_11_30.csv
+2026-11-30,207230,Damien Salvestre,1467,5,0.0,4.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,210183,Marcel Kamrowski,1469,5,0.0,11.0,POL,23,atp_rankings_2026_11_30.csv
+2026-11-30,213801,Jake Dembo,1470,5,0.0,13.0,AUS,,atp_rankings_2026_11_30.csv
+2026-11-30,212617,Shu Muto,1470,5,0.0,5.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,209947,Facundo Yunis,1470,5,0.0,13.0,SUI,24,atp_rankings_2026_11_30.csv
+2026-11-30,210727,Taym Al Azmeh,1473,5,0.0,13.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,213600,Dillon Beckles,1473,5,0.0,13.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,208007,Karlo Kajin,1473,5,0.0,13.0,CRO,27,atp_rankings_2026_11_30.csv
+2026-11-30,214332,Henrique Ortenblad Nogueira,1473,5,0.0,4.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211392,Mateo Luis Alvarez Sarmiento,1477,5,0.0,13.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,211480,Aleksander Chayka,1477,5,0.0,19.0,RUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,213624,Kosuke Shibano,1477,5,0.0,13.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,212471,Minghui Zhang,1480,5,0.0,12.0,CHN,21,atp_rankings_2026_11_30.csv
+2026-11-30,210649,Giammarco Gandolfi,1481,5,0.0,13.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,207772,Yuttana Charoenphon,1482,5,0.0,13.0,THA,26,atp_rankings_2026_11_30.csv
+2026-11-30,206645,Samuel De Felipe Garcia,1483,5,0.0,13.0,ESP,27,atp_rankings_2026_11_30.csv
+2026-11-30,213185,Makar Krivoshchekov,1483,5,0.0,13.0,RUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,207725,Niels Peter Van Noord,1485,5,0.0,16.0,CAN,26,atp_rankings_2026_11_30.csv
+2026-11-30,210192,Lucca Pinto,1486,5,0.0,16.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,214598,Cem Christopher Kucukhuseyin,1487,5,1.0,108.0,TUR,19,atp_rankings_2026_11_30.csv
+2026-11-30,213228,Valentin Gonzalez Galino,1488,5,0.0,14.0,ESP,17,atp_rankings_2026_11_30.csv
+2026-11-30,214016,Bautista De La Pena,1489,5,-2.0,-121.0,BRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,212864,Valentin Garay,1489,5,0.0,17.0,ARG,19,atp_rankings_2026_11_30.csv
+2026-11-30,212624,Nikola Jovic,1489,5,0.0,17.0,SRB,19,atp_rankings_2026_11_30.csv
+2026-11-30,148670,Karol Malirz,1489,5,1.0,109.0,POL,24,atp_rankings_2026_11_30.csv
+2026-11-30,213461,Andrea Mchich,1489,5,0.0,17.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,145008,Hugo Pierre,1489,5,0.0,17.0,FRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,208381,Nicolas Esteban Rico Arias,1489,5,0.0,17.0,COL,25,atp_rankings_2026_11_30.csv
+2026-11-30,202314,Parth Aggarwal,1496,5,0.0,17.0,IND,28,atp_rankings_2026_11_30.csv
+2026-11-30,213024,Ivan Iutkin,1497,5,0.0,14.0,RUS,19,atp_rankings_2026_11_30.csv
+2026-11-30,207209,Raghav Jaisinghani,1497,5,0.0,5.0,IND,28,atp_rankings_2026_11_30.csv
+2026-11-30,211330,Vasco Leote Prata,1497,5,0.0,5.0,POR,23,atp_rankings_2026_11_30.csv
+2026-11-30,212119,Nik Mikovic,1497,5,0.0,14.0,SLO,22,atp_rankings_2026_11_30.csv
+2026-11-30,211516,Lorenzo Beraldo,1501,5,0.0,13.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,213393,Breno Braga,1501,5,0.0,13.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,206646,Louis Van Herck,1501,5,0.0,13.0,LUX,27,atp_rankings_2026_11_30.csv
+2026-11-30,209973,Edouard Villoslada,1504,5,0.0,15.0,FRA,26,atp_rankings_2026_11_30.csv
+2026-11-30,202217,Vito Dellelba,1505,5,0.0,14.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,213536,Sergio Planella Hernandez,1505,5,0.0,12.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,149162,Xiaoyin Yang,1505,5,0.0,14.0,CHN,21,atp_rankings_2026_11_30.csv
+2026-11-30,134310,Alexey Aleshchev,1508,5,0.0,16.0,RUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,213923,Gilberto Ravasio,1508,5,0.0,15.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,211758,Matthew Summers,1510,5,-1.0,-79.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,209977,Matas Vasiliauskas,1511,5,0.0,14.0,LTU,24,atp_rankings_2026_11_30.csv
+2026-11-30,214595,Semen Aginskiy,1512,4,0.0,14.0,UKR,21,atp_rankings_2026_11_30.csv
+2026-11-30,,Gabe Avram,1512,4,0.0,14.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,209294,Diego Duran,1512,4,,,ESA,,atp_rankings_2026_11_30.csv
+2026-11-30,122474,Guy Orly Iradukunda,1512,4,0.0,14.0,BDI,30,atp_rankings_2026_11_30.csv
+2026-11-30,207844,Tomas Jirousek,1512,4,0.0,14.0,CZE,26,atp_rankings_2026_11_30.csv
+2026-11-30,213552,Jagger Leach,1512,4,0.0,14.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,213430,Pedro Liborio,1512,4,,,POR,23,atp_rankings_2026_11_30.csv
+2026-11-30,213929,Dante Carlos Teramo,1512,4,0.0,14.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,212648,Theodore Winegar,1512,4,0.0,14.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,208871,Takeru Yuzuki,1512,4,0.0,14.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,,Francisco Gay,1522,4,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,214236,Naoto Tomizawa,1522,4,0.0,12.0,JPN,19,atp_rankings_2026_11_30.csv
+2026-11-30,210653,Eric David Verdes,1522,4,0.0,12.0,ROU,22,atp_rankings_2026_11_30.csv
+2026-11-30,212668,Tyler Bowers,1525,4,0.0,12.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,130247,Anton Chekhov,1525,4,3.0,405.0,RUS,34,atp_rankings_2026_11_30.csv
+2026-11-30,200692,Herbert Jody Maginley,1525,4,0.0,12.0,ANT,31,atp_rankings_2026_11_30.csv
+2026-11-30,214600,Alexander Ikenna Okonkwo,1525,4,0.0,12.0,GBR,21,atp_rankings_2026_11_30.csv
+2026-11-30,214665,Claus Piening,1525,4,0.0,12.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,209910,Szymon Kielan,1530,4,0.0,12.0,POL,24,atp_rankings_2026_11_30.csv
+2026-11-30,126609,Patrik Niklas Salminen,1530,4,-3.0,-190.0,FIN,29,atp_rankings_2026_11_30.csv
+2026-11-30,213876,Donghyun Hwang,1532,4,0.0,11.0,KOR,,atp_rankings_2026_11_30.csv
+2026-11-30,210352,Santiago  Lora,1532,4,-1.0,-94.0,BOL,19,atp_rankings_2026_11_30.csv
+2026-11-30,214596,Guglielmo Verdese,1532,4,0.0,2.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,211495,Andrin Casanova,1535,4,-1.0,-85.0,SUI,22,atp_rankings_2026_11_30.csv
+2026-11-30,214609,Roman Sancilio,1536,4,2.0,220.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,213626,Angel Veliz,1537,4,0.0,9.0,ECU,18,atp_rankings_2026_11_30.csv
+2026-11-30,212894,Patrik Munkhammar,1538,4,0.0,9.0,SWE,19,atp_rankings_2026_11_30.csv
+2026-11-30,212488,Ludovico Vaccari,1538,4,0.0,9.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,210206,Jip Van Assendelft,1540,4,2.0,241.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,214060,Jan Chlodnicki,1541,4,0.0,8.0,POL,,atp_rankings_2026_11_30.csv
+2026-11-30,210753,Matic Kriznik,1541,4,0.0,8.0,SLO,21,atp_rankings_2026_11_30.csv
+2026-11-30,208040,Logan Zapp,1541,4,0.0,4.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,212863,Benjamin Chelia,1544,4,-1.0,-86.0,ARG,18,atp_rankings_2026_11_30.csv
+2026-11-30,212720,Juan Carlos Fuentes Vasquez,1545,4,3.0,631.0,ESA,21,atp_rankings_2026_11_30.csv
+2026-11-30,126183,Mariano Kestelboim,1546,4,0.0,6.0,ARG,30,atp_rankings_2026_11_30.csv
+2026-11-30,213045,Manvydas Balciunas,1547,4,0.0,6.0,NED,20,atp_rankings_2026_11_30.csv
+2026-11-30,209128,Diego Augusto Barreto Sanchez,1547,4,0.0,6.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,202192,Kuzey Cekirge,1547,4,0.0,6.0,TUR,26,atp_rankings_2026_11_30.csv
+2026-11-30,214014,Pedro Henrique Chabalgoity,1547,4,0.0,6.0,BRA,,atp_rankings_2026_11_30.csv
+2026-11-30,213282,Trisztan Gubi,1547,4,0.0,6.0,HUN,21,atp_rankings_2026_11_30.csv
+2026-11-30,212139,Vit Kalina,1547,4,0.0,6.0,CZE,21,atp_rankings_2026_11_30.csv
+2026-11-30,209870,Gunawan Trismuwantara,1547,4,2.0,306.0,INA,23,atp_rankings_2026_11_30.csv
+2026-11-30,214597,Rafalentino Ali Da Costa,1554,4,0.0,-3.0,INA,16,atp_rankings_2026_11_30.csv
+2026-11-30,214647,Carel Aubriel Ngounoue,1554,4,1.0,102.0,USA,18,atp_rankings_2026_11_30.csv
+2026-11-30,214482,Anuj Watane,1556,4,2.0,290.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,212796,Tristan Berard,1557,4,0.0,3.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,213011,John Bothma,1557,4,0.0,3.0,RSA,18,atp_rankings_2026_11_30.csv
+2026-11-30,214351,Filip Drab,1557,4,0.0,3.0,SVK,19,atp_rankings_2026_11_30.csv
+2026-11-30,212604,Diego Jarry Fillol,1557,4,-4.0,-259.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,208249,Gian Marco Ortenzi,1557,4,0.0,3.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,213777,Savva Rybkin,1557,4,0.0,14.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,210732,Miha Vetrih,1557,4,0.0,3.0,SLO,24,atp_rankings_2026_11_30.csv
+2026-11-30,212859,Matisse Farzam,1564,4,0.0,1.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,149139,Arthur Laborde,1565,4,-1.0,-92.0,SUI,22,atp_rankings_2026_11_30.csv
+2026-11-30,148674,Emon Van Loben Sels,1565,4,0.0,3.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,212971,Tsz Fu Wong,1565,4,0.0,3.0,HKG,21,atp_rankings_2026_11_30.csv
+2026-11-30,214269,Marcel Latak,1568,4,3.0,697.0,USA,17,atp_rankings_2026_11_30.csv
+2026-11-30,207831,Ignacio Antonio Becerra Otarola,1569,4,-1.0,-92.0,CHI,26,atp_rankings_2026_11_30.csv
+2026-11-30,212638,Gregor Hausberger,1569,4,0.0,2.0,AUT,23,atp_rankings_2026_11_30.csv
+2026-11-30,210598,Nicolas Hollender,1569,4,0.0,10.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,212950,Vid Mohar,1569,4,0.0,2.0,SLO,20,atp_rankings_2026_11_30.csv
+2026-11-30,206479,S Mert Ozdemir,1569,4,1.0,110.0,TUR,26,atp_rankings_2026_11_30.csv
+2026-11-30,212636,Maxime St Hilaire,1569,4,0.0,2.0,CAN,23,atp_rankings_2026_11_30.csv
+2026-11-30,149278,Daniel Khazime,1575,4,0.0,1.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,202106,Juan Bautista Otegui,1575,4,0.0,9.0,ARG,27,atp_rankings_2026_11_30.csv
+2026-11-30,212109,Antonio Voljavec,1575,4,0.0,1.0,CRO,20,atp_rankings_2026_11_30.csv
+2026-11-30,105419,Patricio Alvarado,1578,4,1.0,107.0,ECU,37,atp_rankings_2026_11_30.csv
+2026-11-30,208559,Rahul Dhokia,1578,4,0.0,0.0,GBR,26,atp_rankings_2026_11_30.csv
+2026-11-30,212310,Pepijn Bastiaansen,1580,4,0.0,-9.0,NED,21,atp_rankings_2026_11_30.csv
+2026-11-30,207780,Jordan Chiu,1580,4,0.0,-1.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,149115,Adam Jilly,1580,4,0.0,-1.0,HUN,19,atp_rankings_2026_11_30.csv
+2026-11-30,214038,Laurence Teunissen,1580,4,0.0,-1.0,NED,,atp_rankings_2026_11_30.csv
+2026-11-30,136648,Jefferson Wendler Filho,1580,4,0.0,-1.0,BRA,31,atp_rankings_2026_11_30.csv
+2026-11-30,212625,Vito Antonio Darderi,1585,4,1.0,103.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,208027,Alex Jones,1585,4,0.0,-1.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,213044,Reiya Komagata,1585,4,0.0,-1.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,210330,Evangelos Kypriotis,1585,4,0.0,-1.0,GRE,23,atp_rankings_2026_11_30.csv
+2026-11-30,211738,Jonah Braswell,1589,4,-1.0,-108.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214246,Nikolas Stoot,1590,4,0.0,-1.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,207586,Justas Trainauskas,1590,4,0.0,-1.0,LTU,24,atp_rankings_2026_11_30.csv
+2026-11-30,126165,Aoran Wang,1590,4,0.0,-1.0,CHN,29,atp_rankings_2026_11_30.csv
+2026-11-30,212632,Peter Alam,1593,4,0.0,-1.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,144788,Louis Tessa,1593,4,0.0,-1.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,212294,Matei Todoran,1593,4,-1.0,-97.0,ROU,,atp_rankings_2026_11_30.csv
+2026-11-30,148673,Dominique Rolland,1596,4,0.0,-8.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214488,Henry Best,1597,4,1.0,107.0,GBR,19,atp_rankings_2026_11_30.csv
+2026-11-30,206893,Piotr Galus,1597,4,0.0,-2.0,POL,25,atp_rankings_2026_11_30.csv
+2026-11-30,149152,Aaron Gil Garcia,1597,4,0.0,1.0,LUX,23,atp_rankings_2026_11_30.csv
+2026-11-30,213391,Silvio Mencaglia,1597,4,0.0,-2.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212745,Tadeo Meneo,1597,4,-1.0,-101.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,207836,Muzammil Murtaza,1597,4,-4.0,-283.0,PAK,27,atp_rankings_2026_11_30.csv
+2026-11-30,200671,Daisuke Sumizawa,1597,4,1.0,107.0,JPN,27,atp_rankings_2026_11_30.csv
+2026-11-30,213791,Fumin Jiang,1604,4,0.0,-3.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,210514,Edison Ambarzumjan,1605,4,0.0,-3.0,GER,30,atp_rankings_2026_11_30.csv
+2026-11-30,213898,Richard Antoni,1605,4,0.0,-3.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,213759,Maxi Carrascosa Diaz,1605,4,0.0,-7.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,213537,Jose Dominguez Alonso,1605,4,0.0,-3.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,212180,Shaoyun Liu,1605,4,0.0,-3.0,CHN,24,atp_rankings_2026_11_30.csv
+2026-11-30,214209,Lenny Couturier,1610,4,0.0,-4.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,213628,Volodymyr Gurenko,1610,4,0.0,-4.0,CAN,,atp_rankings_2026_11_30.csv
+2026-11-30,214037,Jan Wygona,1610,4,0.0,-4.0,POL,,atp_rankings_2026_11_30.csv
+2026-11-30,213376,Jeffrey Fradkin,1613,4,1.0,111.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,212806,Benjamin Gusic Wan,1613,4,1.0,111.0,GBR,19,atp_rankings_2026_11_30.csv
+2026-11-30,210580,Zaharije Zak Talic,1613,4,1.0,111.0,AUS,28,atp_rankings_2026_11_30.csv
+2026-11-30,212890,Caheer Warik,1613,4,0.0,-3.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,213819,Andrei Kunitsyn,1617,4,0.0,-11.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,207864,Noel Larwig,1618,4,0.0,-5.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,144730,Tomohiro Masabayashi,1618,4,0.0,-7.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,211389,Manuel Mouilleron Salvo,1620,4,-1.0,-98.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,117353,Duck Hee Lee,1621,4,0.0,-9.0,KOR,28,atp_rankings_2026_11_30.csv
+2026-11-30,210386,Rafael Botran Neutze,1622,3,,,GTM,20,atp_rankings_2026_11_30.csv
+2026-11-30,122081,Luis Britto,1622,3,0.0,-8.0,BRA,33,atp_rankings_2026_11_30.csv
+2026-11-30,213911,Connor Church,1622,3,0.0,-8.0,CAN,20,atp_rankings_2026_11_30.csv
+2026-11-30,210296,Benjamin Kittay,1622,3,0.0,-8.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,111515,Thai Son Kwiatkowski,1622,3,0.0,-8.0,USA,31,atp_rankings_2026_11_30.csv
+2026-11-30,213956,Andrej Loncarevic,1622,3,0.0,-8.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,149280,William Mroz,1622,3,0.0,-8.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,205842,Arthur Reymond,1622,3,0.0,-8.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,,Kangyuan Shi,1622,3,0.0,-8.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214565,Bienvenue Bolangi,1631,3,0.0,-7.0,COD,24,atp_rankings_2026_11_30.csv
+2026-11-30,213691,Connor Doig,1631,3,0.0,-17.0,RSA,,atp_rankings_2026_11_30.csv
+2026-11-30,213141,Georgi Georgiev,1631,3,0.0,-7.0,BUL,20,atp_rankings_2026_11_30.csv
+2026-11-30,210188,Petar Jovanovic,1631,3,0.0,-7.0,MNE,23,atp_rankings_2026_11_30.csv
+2026-11-30,214581,Oscar Andres Martinez De Freitas,1631,3,0.0,-7.0,VEN,20,atp_rankings_2026_11_30.csv
+2026-11-30,132307,Miguel Semedo,1631,3,0.0,-7.0,POR,30,atp_rankings_2026_11_30.csv
+2026-11-30,214599,Amar Tahirovic,1631,3,0.0,-7.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212608,Miguel Angel Machado,1638,3,0.0,-7.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,206746,Benjamin Winter Lopez,1638,3,-2.0,-202.0,ESP,28,atp_rankings_2026_11_30.csv
+2026-11-30,208467,Alexander Kotzen,1640,3,0.0,8.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,210098,Victor Lilov,1640,3,-2.0,-199.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213862,Robert Watzka,1640,3,0.0,-8.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,208890,Richard Zusman,1640,3,0.0,-8.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,207180,Shaheed Alam,1644,3,2.0,368.0,SGP,28,atp_rankings_2026_11_30.csv
+2026-11-30,212787,Enzo Crevelaro,1644,3,0.0,-8.0,BRA,,atp_rankings_2026_11_30.csv
+2026-11-30,144896,Hao Sheng Koay,1644,3,0.0,-8.0,MAS,28,atp_rankings_2026_11_30.csv
+2026-11-30,214601,Didrik Liljekvist,1644,3,0.0,-8.0,SWE,24,atp_rankings_2026_11_30.csv
+2026-11-30,211536,Patrik Meszaros,1644,3,0.0,-8.0,HUN,21,atp_rankings_2026_11_30.csv
+2026-11-30,213957,Daniel Phillips,1644,3,0.0,-8.0,BER,21,atp_rankings_2026_11_30.csv
+2026-11-30,211790,Rudy Quan,1644,3,0.0,-8.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,214530,Oliver Sanders,1644,3,0.0,-8.0,CZE,19,atp_rankings_2026_11_30.csv
+2026-11-30,209330,Bautista Vilicich,1644,3,-8.0,-459.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,,Kanta Watanabe,1644,3,0.0,-8.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,109732,Enrique Bogo,1654,3,1.0,115.0,BRA,31,atp_rankings_2026_11_30.csv
+2026-11-30,209206,Antonio Caruso,1654,3,0.0,-7.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,214443,Juan Miguel Bolivar Idarraga,1656,3,,,COL,17,atp_rankings_2026_11_30.csv
+2026-11-30,106064,Lucas Renard,1656,3,0.0,-8.0,SWE,34,atp_rankings_2026_11_30.csv
+2026-11-30,213784,Guillermo Tunas,1656,3,0.0,-24.0,MEX,25,atp_rankings_2026_11_30.csv
+2026-11-30,212510,Emiliano Aguilera Guerrero,1659,3,0.0,-23.0,MEX,23,atp_rankings_2026_11_30.csv
+2026-11-30,211554,Suk Ann,1659,3,0.0,5.0,KOR,,atp_rankings_2026_11_30.csv
+2026-11-30,214331,Valentino Conte,1659,3,0.0,-23.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,105590,Uladzimir Ignatik,1659,3,0.0,-9.0,BLR,36,atp_rankings_2026_11_30.csv
+2026-11-30,213157,Yannic Nittmann,1659,3,0.0,-9.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,207738,Brandon Perez,1659,3,1.0,122.0,VEN,26,atp_rankings_2026_11_30.csv
+2026-11-30,210602,Peetu Pohjola,1659,3,0.0,-9.0,FIN,25,atp_rankings_2026_11_30.csv
+2026-11-30,212293,Karl Kazuma Lee,1666,3,0.0,-10.0,USA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212024,Alejandro Melero Kretzer,1666,3,0.0,-10.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,209873,Eric Jr. Olivarez,1666,3,0.0,-10.0,PHI,28,atp_rankings_2026_11_30.csv
+2026-11-30,212953,Ilija Palavestra,1666,3,0.0,-10.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,214649,Felipe Rivadeneira,1666,3,0.0,-10.0,ECU,20,atp_rankings_2026_11_30.csv
+2026-11-30,144747,Courtney John Lock,1671,3,0.0,-8.0,ZIM,30,atp_rankings_2026_11_30.csv
+2026-11-30,200216,Giovanni Fonio,1672,3,0.0,-8.0,ITA,28,atp_rankings_2026_11_30.csv
+2026-11-30,106245,Rodolfo Jauregui Sainz De Rozas,1672,3,0.0,-8.0,MEX,33,atp_rankings_2026_11_30.csv
+2026-11-30,210473,Fnu Nidunjianzan,1672,3,0.0,-8.0,CHN,22,atp_rankings_2026_11_30.csv
+2026-11-30,209854,Tanapatt Nirundorn,1672,3,0.0,-22.0,THA,22,atp_rankings_2026_11_30.csv
+2026-11-30,208447,Zijiang Yang,1672,3,0.0,-8.0,CHN,26,atp_rankings_2026_11_30.csv
+2026-11-30,214613,Marko Bekeni,1677,3,0.0,-6.0,SVK,18,atp_rankings_2026_11_30.csv
+2026-11-30,208729,Yash Chaurasia,1677,3,1.0,144.0,IND,24,atp_rankings_2026_11_30.csv
+2026-11-30,211364,Mihai Alexandru Coman,1677,3,0.0,-6.0,ROU,21,atp_rankings_2026_11_30.csv
+2026-11-30,212929,Nikola Djukic Valera,1677,3,0.0,-6.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,209117,Marco Furlanetto,1677,3,0.0,-6.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210711,Francisco Tomas Geschwind,1677,3,-1.0,-112.0,ARG,23,atp_rankings_2026_11_30.csv
+2026-11-30,214603,Alex Huszar,1677,3,0.0,-6.0,AUT,18,atp_rankings_2026_11_30.csv
+2026-11-30,207431,Lewie Lane,1677,3,1.0,144.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,213002,Matteo Vavassori,1677,3,0.0,-6.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212148,Novak Novakovic,1686,3,0.0,-7.0,SRB,25,atp_rankings_2026_11_30.csv
+2026-11-30,213955,Santiago Pesino,1686,3,0.0,-7.0,ARG,19,atp_rankings_2026_11_30.csv
+2026-11-30,,James Weber,1686,3,0.0,-22.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213137,Alejandro Arcila,1689,3,0.0,-7.0,COL,19,atp_rankings_2026_11_30.csv
+2026-11-30,213885,Nav Dayal,1689,3,0.0,-1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,214005,Ludvig Fredrik Hede,1689,3,0.0,-7.0,SWE,19,atp_rankings_2026_11_30.csv
+2026-11-30,214213,Rhys Lawlor,1692,3,0.0,-8.0,GBR,17,atp_rankings_2026_11_30.csv
+2026-11-30,214029,Ye Chen,1693,3,0.0,-8.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,210212,Alexander Petrov,1693,3,0.0,-8.0,BUL,24,atp_rankings_2026_11_30.csv
+2026-11-30,,Hugo Cardinaud,1695,3,0.0,-7.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214551,Marwan Ehab,1695,3,0.0,-7.0,EGY,18,atp_rankings_2026_11_30.csv
+2026-11-30,214259,Rodrigo Leal,1695,3,0.0,4.0,POR,,atp_rankings_2026_11_30.csv
+2026-11-30,211701,Jules Leroux,1695,3,1.0,178.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,210331,Alessandro Spadola,1695,3,0.0,-7.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212092,Yu Tanaka,1695,3,0.0,-7.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,207591,David Tixhon,1695,3,0.0,-7.0,BEL,25,atp_rankings_2026_11_30.csv
+2026-11-30,208166,Xiaofei Wang,1695,3,0.0,-7.0,CHN,23,atp_rankings_2026_11_30.csv
+2026-11-30,206895,Alex Kobelt,1703,3,0.0,-7.0,USA,29,atp_rankings_2026_11_30.csv
+2026-11-30,214324,Marat Salbiev,1703,3,0.0,-7.0,RUS,18,atp_rankings_2026_11_30.csv
+2026-11-30,212083,Aleksandre Shvangiradze,1703,3,0.0,-7.0,GEO,20,atp_rankings_2026_11_30.csv
+2026-11-30,213278,Leonardo Angeloni,1706,3,0.0,-7.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,214156,Mahmoud Chetouane,1706,3,0.0,-7.0,TUN,18,atp_rankings_2026_11_30.csv
+2026-11-30,213378,Adam Farag Cao,1706,3,1.0,176.0,CAN,19,atp_rankings_2026_11_30.csv
+2026-11-30,213785,Toshiki Karigyo,1706,3,-2.0,-220.0,JPN,24,atp_rankings_2026_11_30.csv
+2026-11-30,213939,Aleksa Oparnica,1706,3,1.0,176.0,SRB,,atp_rankings_2026_11_30.csv
+2026-11-30,200045,Anthony Susanto,1706,3,0.0,-2.0,INA,29,atp_rankings_2026_11_30.csv
+2026-11-30,208840,Daniel Bagnolini,1712,3,0.0,-8.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212798,Shanker Heisnam,1712,3,0.0,-8.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,213595,Oluwaseun Peter Ogunsakin,1712,3,0.0,-8.0,NGA,,atp_rankings_2026_11_30.csv
+2026-11-30,206739,Essa Qabazard,1712,3,0.0,2.0,KUW,25,atp_rankings_2026_11_30.csv
+2026-11-30,212078,Riku Takahata,1712,3,0.0,-8.0,JPN,25,atp_rankings_2026_11_30.csv
+2026-11-30,212956,Lachlan Vickery,1712,3,0.0,-8.0,AUS,22,atp_rankings_2026_11_30.csv
+2026-11-30,213392,Carles Rojas,1718,3,0.0,-5.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,213058,Weiyi Kong,1719,3,0.0,-5.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,213765,Weiwen Pan,1719,3,0.0,-5.0,CHN,21,atp_rankings_2026_11_30.csv
+2026-11-30,206827,Alan Sau Franco,1719,3,1.0,189.0,MEX,26,atp_rankings_2026_11_30.csv
+2026-11-30,214328,Andre Souza,1719,3,0.0,-15.0,BRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212757,Jack Bruce Smith,1723,3,0.0,-6.0,AUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,210068,Lorenzo Ferri,1723,3,0.0,-6.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212840,Thomas Gerbaud,1723,3,0.0,-6.0,FRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212571,Jim Hendrikx,1723,3,0.0,-6.0,NED,25,atp_rankings_2026_11_30.csv
+2026-11-30,211762,David Naharro,1723,3,0.0,-6.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,125843,Ren Nakamura,1723,3,1.0,194.0,JPN,31,atp_rankings_2026_11_30.csv
+2026-11-30,210284,Pijus Vaitiekunas,1723,3,0.0,-6.0,LTU,23,atp_rankings_2026_11_30.csv
+2026-11-30,210735,Radovan Michalik,1730,3,0.0,-7.0,SVK,23,atp_rankings_2026_11_30.csv
+2026-11-30,207559,Darrshan Suresh,1730,3,2.0,592.0,MAS,25,atp_rankings_2026_11_30.csv
+2026-11-30,211454,Federico Valle,1732,3,0.0,-8.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,214317,Giovanni Ciocca,1733,3,0.0,-5.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,144955,Yuichiro Inui,1734,3,0.0,-4.0,JPN,31,atp_rankings_2026_11_30.csv
+2026-11-30,210455,Noah Perfetti,1735,3,0.0,-6.0,ITA,25,atp_rankings_2026_11_30.csv
+2026-11-30,213588,Esteban Talavera Cortes,1736,3,0.0,-5.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,212465,Charles Chen,1737,3,0.0,-5.0,CHN,18,atp_rankings_2026_11_30.csv
+2026-11-30,212263,Xing Dao Chen,1738,3,0.0,-5.0,CHN,22,atp_rankings_2026_11_30.csv
+2026-11-30,210014,Imran Daniel Abd Hazli,1739,2,0.0,-5.0,MAS,21,atp_rankings_2026_11_30.csv
+2026-11-30,202378,Ignacio Carou,1739,2,0.0,-5.0,URU,27,atp_rankings_2026_11_30.csv
+2026-11-30,106352,Matias Franco Descotte,1739,2,0.0,-5.0,ARG,32,atp_rankings_2026_11_30.csv
+2026-11-30,105938,Antoine Escoffier,1739,2,0.0,-5.0,FRA,34,atp_rankings_2026_11_30.csv
+2026-11-30,212790,Nour Fathalla,1739,2,0.0,-5.0,EGY,,atp_rankings_2026_11_30.csv
+2026-11-30,208603,Cleeve Harper,1739,2,0.0,-5.0,CAN,25,atp_rankings_2026_11_30.csv
+2026-11-30,105960,Evan King,1739,2,0.0,-5.0,USA,34,atp_rankings_2026_11_30.csv
+2026-11-30,200225,Nathaniel Lammons,1739,2,0.0,-5.0,USA,33,atp_rankings_2026_11_30.csv
+2026-11-30,208028,Francisco Llanes,1739,2,0.0,-5.0,URU,24,atp_rankings_2026_11_30.csv
+2026-11-30,211754,Pablo Manzano Lapuerta,1739,2,0.0,-5.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,214329,Diego Eduardo Munoz Navia,1739,2,0.0,-5.0,BOL,20,atp_rankings_2026_11_30.csv
+2026-11-30,210547,Eric Padgham,1739,2,,,AUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,214604,Aniss Rafiq,1739,2,0.0,-5.0,MAR,22,atp_rankings_2026_11_30.csv
+2026-11-30,106368,Ramkumar Ramanathan,1739,2,0.0,-5.0,IND,32,atp_rankings_2026_11_30.csv
+2026-11-30,210461,Sebastian Sec,1739,2,0.0,-5.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211359,Jakub Solarski,1739,2,0.0,-5.0,POL,,atp_rankings_2026_11_30.csv
+2026-11-30,212705,Nathan Trouve,1739,2,0.0,-5.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,211386,Alessio Vasquez Gehrke,1739,2,0.0,-5.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,214606,David Wallechner,1739,2,0.0,-5.0,AUT,22,atp_rankings_2026_11_30.csv
+2026-11-30,110774,Marcelo Zormann Da Silva,1739,2,0.0,-5.0,BRA,30,atp_rankings_2026_11_30.csv
+2026-11-30,202165,Alberto Lim,1759,2,0.0,-3.0,PHI,27,atp_rankings_2026_11_30.csv
+2026-11-30,211638,Jack Loutit,1759,2,0.0,-3.0,NZL,22,atp_rankings_2026_11_30.csv
+2026-11-30,214588,Hanlei Lu,1759,2,0.0,-3.0,CHN,17,atp_rankings_2026_11_30.csv
+2026-11-30,207505,Mario Mansilla Diez,1759,2,0.0,-3.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,,Tomas Re,1759,2,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,212913,Pietro Ricci,1759,2,0.0,-3.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,209065,Youcef Rihane,1759,2,0.0,-3.0,ALG,25,atp_rankings_2026_11_30.csv
+2026-11-30,109946,Pedro Rodrigues,1759,2,0.0,-3.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,213967,Cristian Felipe Sanchez Rojas,1759,2,0.0,-3.0,COL,,atp_rankings_2026_11_30.csv
+2026-11-30,214327,Oliver Andre Solis Encinas,1759,2,0.0,-25.0,BOL,,atp_rankings_2026_11_30.csv
+2026-11-30,214605,Lorenzo Sverzut Corsini,1759,2,0.0,-3.0,BRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,213590,Charlie Swaine,1759,2,0.0,-3.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,214618,Jayson Blando,1771,2,0.0,-2.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,214284,Francisco Crosio,1771,2,1.0,241.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,214131,Edward Etty,1771,2,0.0,-2.0,NED,25,atp_rankings_2026_11_30.csv
+2026-11-30,207748,Hong Lin Fu,1771,2,1.0,159.0,TPE,24,atp_rankings_2026_11_30.csv
+2026-11-30,211472,Oliver Johansson,1771,2,0.0,-2.0,SWE,,atp_rankings_2026_11_30.csv
+2026-11-30,212905,Kabeer Kapasi,1771,2,0.0,-2.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210050,Dusan Milanovic,1771,2,0.0,-2.0,SRB,24,atp_rankings_2026_11_30.csv
+2026-11-30,213979,Kunanan Pantaratorn,1771,2,0.0,-2.0,THA,18,atp_rankings_2026_11_30.csv
+2026-11-30,213964,Bengt Johan Reinhard,1771,2,0.0,-2.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,214290,Leonardo Suarez,1771,2,1.0,241.0,BOL,18,atp_rankings_2026_11_30.csv
+2026-11-30,214232,Lorenzo Balducci,1781,2,0.0,0.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,214301,Matthew Carroll,1781,2,-1.0,-131.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,214337,Eudald Gonzalez,1781,2,0.0,0.0,ESP,18,atp_rankings_2026_11_30.csv
+2026-11-30,149156,Jakub Jedrzejczak,1781,2,0.0,0.0,POL,20,atp_rankings_2026_11_30.csv
+2026-11-30,111580,Ku Keon Kang,1781,2,0.0,0.0,KOR,29,atp_rankings_2026_11_30.csv
+2026-11-30,105335,Sho Katayama,1781,2,0.0,0.0,JPN,37,atp_rankings_2026_11_30.csv
+2026-11-30,212809,Oleg Kolninov,1781,2,0.0,0.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,214608,Eduardo Lage,1781,2,0.0,0.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,,Hao Yu Lin,1781,2,0.0,0.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,,Rohan Sachdev,1781,2,0.0,0.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,127443,Andres Urrea,1781,2,0.0,0.0,COL,32,atp_rankings_2026_11_30.csv
+2026-11-30,206738,Bader Alabdullah,1792,2,0.0,1.0,KUW,24,atp_rankings_2026_11_30.csv
+2026-11-30,213663,Maximilian Borisov,1792,2,0.0,29.0,BUL,,atp_rankings_2026_11_30.csv
+2026-11-30,214089,Ole Bredschneijder,1792,2,0.0,1.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,212663,Gianluca Carlini,1792,2,0.0,1.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,214621,Kayden Colombo,1792,2,1.0,220.0,USA,17,atp_rankings_2026_11_30.csv
+2026-11-30,214292,Ignacio De Armas,1792,2,-1.0,-136.0,VEN,17,atp_rankings_2026_11_30.csv
+2026-11-30,214612,Reda El Aouni,1792,2,0.0,1.0,MAR,16,atp_rankings_2026_11_30.csv
+2026-11-30,214624,Ruochen Gao,1792,2,0.0,1.0,CHN,17,atp_rankings_2026_11_30.csv
+2026-11-30,213263,Christoph Gayk,1792,2,0.0,1.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,214035,Guelord Kayombo,1792,2,0.0,1.0,COD,,atp_rankings_2026_11_30.csv
+2026-11-30,211540,Kolos Kincses,1792,2,0.0,1.0,HUN,,atp_rankings_2026_11_30.csv
+2026-11-30,208558,Rafael Kis Balazs,1792,2,0.0,1.0,HUN,25,atp_rankings_2026_11_30.csv
+2026-11-30,212669,Botond Kisantal,1792,2,0.0,1.0,HUN,21,atp_rankings_2026_11_30.csv
+2026-11-30,212278,Milos Mikovic,1792,2,0.0,1.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,,Snir Morag,1792,2,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,212619,Charlie Pade,1792,2,0.0,1.0,AUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,214225,Guilherme Barbieri Renner,1792,2,0.0,-23.0,BRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,214477,Matteo Sabbatini,1792,2,0.0,1.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,213805,Samarth Sahita,1792,2,0.0,1.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,106264,Karue Sell,1792,2,0.0,1.0,BRA,33,atp_rankings_2026_11_30.csv
+2026-11-30,104908,Mikal Oliver Statham,1792,2,0.0,-23.0,NZL,39,atp_rankings_2026_11_30.csv
+2026-11-30,207248,Naoki Tajima,1792,2,0.0,1.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,209225,Martin Antonio Vergara Del Puerto,1792,2,0.0,1.0,PAR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214280,Fantino Alberca,1815,2,-1.0,-165.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,148677,Stiles Brockett,1815,2,0.0,3.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,214610,Jaron Held,1815,2,0.0,3.0,GER,18,atp_rankings_2026_11_30.csv
+2026-11-30,208315,Javier Molino,1815,2,0.0,31.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,213189,Tanakorn Srirat,1815,2,0.0,3.0,THA,,atp_rankings_2026_11_30.csv
+2026-11-30,104986,Vishnu Vardhan,1815,2,-1.0,-151.0,IND,39,atp_rankings_2026_11_30.csv
+2026-11-30,209267,Vesa Ahti,1821,2,0.0,0.0,FIN,27,atp_rankings_2026_11_30.csv
+2026-11-30,213100,Karim Al Amin,1821,2,0.0,-28.0,GER,23,atp_rankings_2026_11_30.csv
+2026-11-30,214615,Filippo Alfano,1821,2,1.0,280.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,208216,Alberto Bronzetti,1821,2,0.0,0.0,ITA,28,atp_rankings_2026_11_30.csv
+2026-11-30,213602,Filippo Callerio,1821,2,0.0,0.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,213180,Leonardo Cattaneo,1821,2,0.0,0.0,ITA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212914,Corey Craig,1821,2,-1.0,-150.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,206790,Alexis Gurmendi,1821,2,0.0,0.0,ARG,29,atp_rankings_2026_11_30.csv
+2026-11-30,212527,Adam Kaczmarek,1821,2,0.0,0.0,POL,22,atp_rankings_2026_11_30.csv
+2026-11-30,213005,Ali Missoum,1821,2,0.0,0.0,MAR,18,atp_rankings_2026_11_30.csv
+2026-11-30,214355,Eyad Reda Ezzat Mohamed Sherif,1821,2,0.0,0.0,EGY,18,atp_rankings_2026_11_30.csv
+2026-11-30,149157,Luis Jose Nakamine,1821,2,0.0,0.0,PER,20,atp_rankings_2026_11_30.csv
+2026-11-30,213287,Diego Ortiz Gamonsl,1821,2,-1.0,-150.0,CHI,23,atp_rankings_2026_11_30.csv
+2026-11-30,212992,Niels Ratiu,1821,2,0.0,0.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,207541,Michalis Sakellaridis,1821,2,0.0,0.0,GRE,25,atp_rankings_2026_11_30.csv
+2026-11-30,213632,Glib Sekachov,1821,2,0.0,0.0,UKR,,atp_rankings_2026_11_30.csv
+2026-11-30,213160,Adam Gabor Szoke,1821,2,0.0,0.0,HUN,22,atp_rankings_2026_11_30.csv
+2026-11-30,214012,Jaden Dewandaka Tan,1821,2,0.0,0.0,INA,,atp_rankings_2026_11_30.csv
+2026-11-30,214657,Christopher Thies,1821,2,0.0,0.0,GER,18,atp_rankings_2026_11_30.csv
+2026-11-30,212991,Steffan Van Weldam,1821,2,0.0,0.0,NED,,atp_rankings_2026_11_30.csv
+2026-11-30,212857,Cooper Woestendick,1821,2,0.0,0.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,213179,Simone Massucco,1842,2,0.0,4.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,214376,Taiki Takizawa,1842,2,0.0,4.0,AUS,16,atp_rankings_2026_11_30.csv
+2026-11-30,212678,David Bakonyi,1844,2,0.0,9.0,HUN,20,atp_rankings_2026_11_30.csv
+2026-11-30,214659,Dmitrii Burtsev,1844,2,0.0,9.0,RUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,202128,Louis Dussin,1844,2,0.0,9.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,213576,Matt Kleiman,1844,2,0.0,9.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,213566,Cooper Kose,1844,2,0.0,-23.0,AUS,,atp_rankings_2026_11_30.csv
+2026-11-30,211406,Yazid Lahjomri,1844,2,0.0,9.0,MAR,21,atp_rankings_2026_11_30.csv
+2026-11-30,211742,Daniel Lara Salmeron,1844,2,0.0,9.0,ESP,25,atp_rankings_2026_11_30.csv
+2026-11-30,214333,Woong Bi Lee,1844,2,0.0,-23.0,KOR,21,atp_rankings_2026_11_30.csv
+2026-11-30,213865,Josh Manuel,1844,2,0.0,9.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,214614,Matisse Martin,1844,2,0.0,9.0,FRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,213329,Matteo Mesaglio,1844,2,0.0,9.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214499,Javier Munoz Fuster,1844,2,0.0,9.0,ESP,21,atp_rankings_2026_11_30.csv
+2026-11-30,207958,Roman Postolka,1844,2,0.0,9.0,CZE,27,atp_rankings_2026_11_30.csv
+2026-11-30,207587,Martins Rocens,1844,2,0.0,9.0,LAT,26,atp_rankings_2026_11_30.csv
+2026-11-30,214566,Pedro Rodrigues Longobardi,1844,2,1.0,332.0,BRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,213052,Kael Shalin Shah,1844,2,0.0,-23.0,KEN,22,atp_rankings_2026_11_30.csv
+2026-11-30,213976,Matthew Shearer,1844,2,0.0,9.0,NZL,24,atp_rankings_2026_11_30.csv
+2026-11-30,213553,Dmytro Shirokyi,1844,2,0.0,9.0,UKR,20,atp_rankings_2026_11_30.csv
+2026-11-30,214531,Oliwier Sterniczuk,1844,2,0.0,9.0,POL,18,atp_rankings_2026_11_30.csv
+2026-11-30,210704,Kian Vakili,1844,2,0.0,-23.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,149268,Gabriele Vulpitta,1844,2,0.0,9.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,211740,Jeremy Zhang,1844,2,0.0,9.0,AUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,213910,Victor Ryden,1866,2,0.0,6.0,SWE,18,atp_rankings_2026_11_30.csv
+2026-11-30,214262,Luiz Felipe Silva,1866,2,0.0,-20.0,BRA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210662,Marco Alvarez,1868,2,0.0,-15.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,134545,Alexis Canter,1868,2,0.0,5.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,213579,Jan Klimas,1868,2,0.0,5.0,CZE,,atp_rankings_2026_11_30.csv
+2026-11-30,214082,Justin Lenders,1868,2,1.0,368.0,SUI,,atp_rankings_2026_11_30.csv
+2026-11-30,210419,Daniele Minighini,1868,2,0.0,5.0,ITA,22,atp_rankings_2026_11_30.csv
+2026-11-30,212243,Hiroki Sakagawa,1868,2,0.0,14.0,JPN,25,atp_rankings_2026_11_30.csv
+2026-11-30,211411,Tyler Stice,1868,2,0.0,5.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,,Ian Luca Vertberger,1868,2,0.0,14.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,210423,Alessandro Coccioli,1876,2,0.0,5.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,211585,Alex Kuperstein,1876,2,0.0,22.0,USA,27,atp_rankings_2026_11_30.csv
+2026-11-30,214198,Daniel Aleksandar Amarandei,1878,2,0.0,4.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,210733,Arthur Bonnaud,1878,2,0.0,4.0,FRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,209282,Ian Luca Cervantes Tomas,1878,2,0.0,4.0,MEX,23,atp_rankings_2026_11_30.csv
+2026-11-30,200220,Ezekiel Clark,1878,2,0.0,4.0,USA,28,atp_rankings_2026_11_30.csv
+2026-11-30,212876,Pedro Andre De Almeida Santos,1878,2,1.0,387.0,BRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214312,Rafael Augusto Garcia Finetto,1878,2,0.0,4.0,BRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,214364,Alexander Gschiel,1878,2,0.0,4.0,AUT,19,atp_rankings_2026_11_30.csv
+2026-11-30,202439,Sean Hodkin,1878,2,-1.0,-179.0,GBR,28,atp_rankings_2026_11_30.csv
+2026-11-30,122234,Alp Horoz,1878,2,0.0,24.0,TUR,31,atp_rankings_2026_11_30.csv
+2026-11-30,214111,Tomas Jordi Leston,1878,2,0.0,24.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,213075,Alejandro Lopez Escribano,1878,2,0.0,4.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,213415,Glauco Pinheiro Da Cruz Junior,1878,2,0.0,-5.0,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,209877,Stevan Popovic,1878,2,0.0,4.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,214427,Tim Vaisman,1878,2,0.0,-5.0,ISR,19,atp_rankings_2026_11_30.csv
+2026-11-30,210205,Edoardo Zanada,1878,2,0.0,4.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,214183,Marko Retelj,1893,2,0.0,5.0,SLO,19,atp_rankings_2026_11_30.csv
+2026-11-30,207236,Taketo Takamisawa,1893,2,0.0,5.0,JPN,28,atp_rankings_2026_11_30.csv
+2026-11-30,206789,Lingxi Zhao,1893,2,0.0,5.0,CHN,26,atp_rankings_2026_11_30.csv
+2026-11-30,208726,Alberto Odiseo Alvarado Berrospi,1896,2,1.0,407.0,PER,26,atp_rankings_2026_11_30.csv
+2026-11-30,213855,Cezar Stefan Bentzel,1896,2,0.0,6.0,ROU,,atp_rankings_2026_11_30.csv
+2026-11-30,212262,Kylian Collignon,1896,2,1.0,392.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,211634,Tobia Grandinetti,1896,2,-1.0,-197.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,214067,Mikhail Khodorchenko,1896,2,0.0,-14.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,206669,Hugo Maia,1896,2,0.0,-14.0,POR,25,atp_rankings_2026_11_30.csv
+2026-11-30,214117,Jack Mcgary,1896,2,1.0,392.0,USA,21,atp_rankings_2026_11_30.csv
+2026-11-30,213613,Kaue Noatto,1896,2,0.0,6.0,BRA,,atp_rankings_2026_11_30.csv
+2026-11-30,214170,Cagan Efe Tufecki,1896,2,0.0,6.0,TUR,23,atp_rankings_2026_11_30.csv
+2026-11-30,214081,Denis Vishenchuk Vishenko,1896,2,0.0,6.0,RUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,210601,Oskari Eerola,1906,2,0.0,2.0,FIN,24,atp_rankings_2026_11_30.csv
+2026-11-30,209978,Jordi Garcia Mestre,1906,2,0.0,2.0,ESP,24,atp_rankings_2026_11_30.csv
+2026-11-30,212069,Kabir Hans,1906,2,-3.0,-425.0,IND,25,atp_rankings_2026_11_30.csv
+2026-11-30,149104,Patrik Homola,1906,2,0.0,2.0,CZE,22,atp_rankings_2026_11_30.csv
+2026-11-30,214263,Matic Hribar,1906,2,0.0,2.0,SLO,19,atp_rankings_2026_11_30.csv
+2026-11-30,124074,Kazuma Kawachi,1906,2,0.0,2.0,JPN,32,atp_rankings_2026_11_30.csv
+2026-11-30,213958,Ramazan Kaan Oktay,1906,2,0.0,2.0,TUR,,atp_rankings_2026_11_30.csv
+2026-11-30,105060,Aldin Setkic,1906,2,0.0,11.0,BIH,38,atp_rankings_2026_11_30.csv
+2026-11-30,120545,Ko Suzuki,1906,2,0.0,11.0,JPN,35,atp_rankings_2026_11_30.csv
+2026-11-30,214211,Arian Barbic,1915,2,0.0,1.0,GER,18,atp_rankings_2026_11_30.csv
+2026-11-30,149141,Marko Nikolic,1916,2,0.0,1.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,210103,Luca Parenti,1916,2,0.0,7.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212922,Maties Torres Ramis,1916,2,0.0,1.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,212924,Emanuel Ivanisevic,1919,2,0.0,4.0,CRO,19,atp_rankings_2026_11_30.csv
+2026-11-30,210575,Jack Karlsson Wistrand,1919,2,0.0,-2.0,SWE,24,atp_rankings_2026_11_30.csv
+2026-11-30,212871,Piet Luis Pinter,1919,2,0.0,4.0,AUT,21,atp_rankings_2026_11_30.csv
+2026-11-30,208581,Noah Thurner,1922,2,0.0,5.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,213037,Luis Garcia Paez,1923,2,0.0,5.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,213494,Bogdan Seleznev,1924,2,0.0,5.0,RUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,214385,Motoharu Abe,1925,1,0.0,5.0,JPN,17,atp_rankings_2026_11_30.csv
+2026-11-30,214285,Daniel Adeleye,1925,1,0.0,87.0,NGR,20,atp_rankings_2026_11_30.csv
+2026-11-30,120792,M Abid Ali Khan Akbar,1925,1,0.0,5.0,PAK,36,atp_rankings_2026_11_30.csv
+2026-11-30,105618,Juan Samuel Arauzo Martinez,1925,1,0.0,5.0,ESP,36,atp_rankings_2026_11_30.csv
+2026-11-30,214617,Sam Bakker,1925,1,0.0,5.0,NED,27,atp_rankings_2026_11_30.csv
+2026-11-30,,Marco Bavaro,1925,1,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,210471,Blake Bayldon,1925,1,0.0,5.0,AUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,213258,Manuel Belda,1925,1,0.0,5.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,208674,Joaquin Benoit,1925,1,0.0,5.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,209967,Antoine Berger,1925,1,0.0,87.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,214619,Daniel Borisov,1925,1,0.0,5.0,IRL,22,atp_rankings_2026_11_30.csv
+2026-11-30,,Lachlan Brain,1925,1,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,209991,Hanamichi Carvajal,1925,1,0.0,5.0,CHI,24,atp_rankings_2026_11_30.csv
+2026-11-30,214620,Yago Castellanos,1925,1,0.0,5.0,ESP,18,atp_rankings_2026_11_30.csv
+2026-11-30,,Nicolas Ciancaglini,1925,1,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,214622,Vitor Costa Gonçalves,1925,1,0.0,5.0,BRA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214623,Gregoire Delattre,1925,1,0.0,5.0,FRA,19,atp_rankings_2026_11_30.csv
+2026-11-30,,Gerardo Delgado,1925,1,0.0,5.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,,Jacopo Denitto,1925,1,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,213736,Martin Doskocil,1925,1,0.0,5.0,CZE,,atp_rankings_2026_11_30.csv
+2026-11-30,127140,Alessandro Dragoni,1925,1,0.0,5.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,213610,You Du,1925,1,0.0,5.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,214353,Gian Durrer,1925,1,0.0,5.0,SUI,22,atp_rankings_2026_11_30.csv
+2026-11-30,210729,Hamza El Amine,1925,1,0.0,5.0,MAR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214472,Finn Emslie Robson,1925,1,0.0,5.0,NZL,22,atp_rankings_2026_11_30.csv
+2026-11-30,213983,Maximilian Alessandro Erhardt,1925,1,0.0,5.0,GER,20,atp_rankings_2026_11_30.csv
+2026-11-30,110751,Sebastian Fanselow,1925,1,-3.0,-388.0,GER,34,atp_rankings_2026_11_30.csv
+2026-11-30,213383,Drew Fishback,1925,1,0.0,5.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,214502,Kanta Kujisaki,1925,1,0.0,5.0,JPN,20,atp_rankings_2026_11_30.csv
+2026-11-30,214626,Chen Hui Ho,1925,1,0.0,5.0,TPE,19,atp_rankings_2026_11_30.csv
+2026-11-30,213928,Reid Jarvis,1925,1,-1.0,-156.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,106234,Aslan Karatsev,1925,1,0.0,5.0,RUS,33,atp_rankings_2026_11_30.csv
+2026-11-30,,William Johan Kjellberg,1925,1,0.0,5.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,211749,Kenzo Koistila Larsson,1925,1,0.0,5.0,SWE,27,atp_rankings_2026_11_30.csv
+2026-11-30,208262,Alejo Lorenzo Lingua Lavallen,1925,1,0.0,5.0,ARG,25,atp_rankings_2026_11_30.csv
+2026-11-30,,Tymon Litwic,1925,1,0.0,5.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,127913,Dylan Long,1925,1,0.0,5.0,AUS,31,atp_rankings_2026_11_30.csv
+2026-11-30,212265,Chen Yu Lu,1925,1,0.0,5.0,TPE,22,atp_rankings_2026_11_30.csv
+2026-11-30,212076,Zoran Ludoski,1925,1,0.0,5.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,,Demian Agustin Luna,1925,1,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,214629,Dominik Macej,1925,1,0.0,5.0,SVK,17,atp_rankings_2026_11_30.csv
+2026-11-30,105011,Illya Marchenko,1925,1,0.0,5.0,UKR,39,atp_rankings_2026_11_30.csv
+2026-11-30,208276,Obrad Markovski,1925,1,0.0,5.0,MKD,26,atp_rankings_2026_11_30.csv
+2026-11-30,212754,Norbert Marosik,1925,1,0.0,5.0,SVK,22,atp_rankings_2026_11_30.csv
+2026-11-30,212158,Will Mayew,1925,1,0.0,5.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,208370,Keenan Mayo,1925,1,0.0,5.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,214219,Kyle Mckay,1925,1,0.0,5.0,GBR,21,atp_rankings_2026_11_30.csv
+2026-11-30,210060,Aleksandar Mihailovic,1925,1,0.0,5.0,SRB,24,atp_rankings_2026_11_30.csv
+2026-11-30,214631,Maximillian Mroz,1925,1,0.0,5.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,213733,Ronan Tashinga Mtisi,1925,1,0.0,5.0,ZIM,18,atp_rankings_2026_11_30.csv
+2026-11-30,208204,Francois Musitelli,1925,1,0.0,5.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,208933,Dian Nedev,1925,1,0.0,5.0,BUL,25,atp_rankings_2026_11_30.csv
+2026-11-30,,Adrian Oltean Achacollo,1925,1,,,,,atp_rankings_2026_11_30.csv
+2026-11-30,212813,Kentaro Otsuka,1925,1,0.0,5.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,212923,Hugo Ouzilou,1925,1,0.0,87.0,SUI,23,atp_rankings_2026_11_30.csv
+2026-11-30,149097,Felipe Pagnacco,1925,1,0.0,5.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,212047,Danil Panarin,1925,1,0.0,5.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,210133,Valdemar Frederik Pape,1925,1,0.0,5.0,DEN,23,atp_rankings_2026_11_30.csv
+2026-11-30,214633,Paris Pouatcha,1925,1,0.0,5.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212203,Luca Preda,1925,1,-3.0,-381.0,ROU,20,atp_rankings_2026_11_30.csv
+2026-11-30,132584,Stefano Reitano,1925,1,0.0,5.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,214635,Milan Ristov,1925,1,0.0,5.0,MNE,20,atp_rankings_2026_11_30.csv
+2026-11-30,106175,Ricardo Rodriguez,1925,1,0.0,87.0,VEN,33,atp_rankings_2026_11_30.csv
+2026-11-30,213295,Samuel Rovai,1925,1,0.0,5.0,SWE,22,atp_rankings_2026_11_30.csv
+2026-11-30,212056,Emilio Sanchez Bronzetti,1925,1,0.0,5.0,ESP,,atp_rankings_2026_11_30.csv
+2026-11-30,214019,Hidde Schoenmakers,1925,1,0.0,5.0,NED,,atp_rankings_2026_11_30.csv
+2026-11-30,214097,Felix Seres,1925,1,0.0,5.0,SUI,,atp_rankings_2026_11_30.csv
+2026-11-30,213999,Leon Sloboda,1925,1,0.0,5.0,SVK,,atp_rankings_2026_11_30.csv
+2026-11-30,214637,Jannik Sötebier,1925,1,0.0,5.0,GER,17,atp_rankings_2026_11_30.csv
+2026-11-30,214638,Cole Thurgur,1925,1,0.0,5.0,CAN,20,atp_rankings_2026_11_30.csv
+2026-11-30,214639,Alexandr Tiutchenko,1925,1,0.0,5.0,UKR,16,atp_rankings_2026_11_30.csv
+2026-11-30,214640,Andrea Tognolini,1925,1,0.0,5.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,,Akhmadjon Toshmukhamedov,1925,1,0.0,5.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,208397,Barkat Khan,1925,1,0.0,5.0,PAK,28,atp_rankings_2026_11_30.csv
+2026-11-30,214297,Julian Valenzuela,1925,1,0.0,87.0,CHI,19,atp_rankings_2026_11_30.csv
+2026-11-30,214187,Luigi Valletta,1925,1,0.0,5.0,ITA,19,atp_rankings_2026_11_30.csv
+2026-11-30,214641,Nand Vandepoele,1925,1,0.0,5.0,BEL,18,atp_rankings_2026_11_30.csv
+2026-11-30,,Mason Vaughan,1925,1,0.0,5.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214458,Adria Velazquez Farre,1925,1,0.0,5.0,ESP,17,atp_rankings_2026_11_30.csv
+2026-11-30,212099,Benjamin Vitter,1925,1,0.0,5.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,207239,Nikolay Vylegzhanin,1925,1,-8.0,-678.0,RUS,26,atp_rankings_2026_11_30.csv
+2026-11-30,,Shotaro Yamamoto,1925,1,0.0,5.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214303,Lucas Yunez,1925,1,0.0,5.0,ECU,18,atp_rankings_2026_11_30.csv
+2026-11-30,214642,Lucas Zancheta,1925,1,0.0,5.0,BRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212103,Zhan Zheng,1925,1,0.0,5.0,CHN,23,atp_rankings_2026_11_30.csv
+2026-11-30,212824,Sergej Zivkovic,1925,1,0.0,5.0,SRB,20,atp_rankings_2026_11_30.csv
+2026-11-30,210101,Simone Agostini,2011,1,0.0,1.0,ITA,29,atp_rankings_2026_11_30.csv
+2026-11-30,214253,David Aguiar Johansson,2011,1,0.0,1.0,ESP,18,atp_rankings_2026_11_30.csv
+2026-11-30,214643,Alan Aiukhanov,2011,1,0.0,1.0,RUS,18,atp_rankings_2026_11_30.csv
+2026-11-30,149100,Romeo Arcuschin,2011,1,0.0,1.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,,Carlo Arena Fava,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,212291,Siwanat Auytayakul,2011,1,0.0,1.0,THA,22,atp_rankings_2026_11_30.csv
+2026-11-30,210350,Tamerlan Azizov,2011,1,0.0,1.0,AZE,22,atp_rankings_2026_11_30.csv
+2026-11-30,210616,Jean Baptiste Badon,2011,1,0.0,1.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,207595,Mateo Barreiros Reyes,2011,1,0.0,1.0,BRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,210037,Mehdi Benchakroun,2011,1,0.0,1.0,MAR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214138,Bastian Berenz,2011,1,0.0,1.0,AUT,,atp_rankings_2026_11_30.csv
+2026-11-30,105029,Sergey Betov,2011,1,0.0,1.0,BLR,39,atp_rankings_2026_11_30.csv
+2026-11-30,213798,Noah Brownrigg,2011,1,0.0,1.0,AUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,214542,Luka Ceramilac,2011,1,0.0,1.0,SRB,17,atp_rankings_2026_11_30.csv
+2026-11-30,213215,Bill Chan,2011,1,0.0,1.0,SGP,,atp_rankings_2026_11_30.csv
+2026-11-30,213872,Shijie Chen,2011,1,0.0,1.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,144844,Tin Chen,2011,1,0.0,1.0,TPE,28,atp_rankings_2026_11_30.csv
+2026-11-30,208672,Jose Luis Claro,2011,1,0.0,1.0,PER,23,atp_rankings_2026_11_30.csv
+2026-11-30,207344,Pasquale De Giorgio,2011,1,0.0,1.0,ITA,27,atp_rankings_2026_11_30.csv
+2026-11-30,212304,Julian Desousa,2011,1,0.0,1.0,NED,23,atp_rankings_2026_11_30.csv
+2026-11-30,213386,Dennis Andre Dutine,2011,1,0.0,1.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,,Jake Evans,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,212877,Kirill Filaretov,2011,1,0.0,1.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,209895,Sai Karteek Reddy Ganta,2011,1,0.0,1.0,IND,26,atp_rankings_2026_11_30.csv
+2026-11-30,214310,Pietro Gava,2011,1,0.0,1.0,BRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,,Antoine Genereux,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213568,Federico Gaston Gonzalez Benitez,2011,1,0.0,1.0,PRY,,atp_rankings_2026_11_30.csv
+2026-11-30,213667,Valentin Guadagno,2011,1,-1.0,-218.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,213680,Javier Guzman,2011,1,0.0,90.0,CHL,,atp_rankings_2026_11_30.csv
+2026-11-30,200273,Hady Habib,2011,1,0.0,90.0,LIB,28,atp_rankings_2026_11_30.csv
+2026-11-30,214096,llan Hediger,2011,1,0.0,1.0,SUI,20,atp_rankings_2026_11_30.csv
+2026-11-30,213917,Yuya Hirose,2011,1,0.0,1.0,JPN,,atp_rankings_2026_11_30.csv
+2026-11-30,211539,Gabor Hornung,2011,1,0.0,1.0,HUN,21,atp_rankings_2026_11_30.csv
+2026-11-30,214555,Juchan Hwang,2011,1,0.0,1.0,KOR,18,atp_rankings_2026_11_30.csv
+2026-11-30,214627,Masaki Ishikawa,2011,1,0.0,1.0,JPN,23,atp_rankings_2026_11_30.csv
+2026-11-30,,Claude Ishimwe,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213342,David Jeanne Grandinot,2011,1,0.0,1.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,103499,Aqeel Khan,2011,1,0.0,90.0,PAK,46,atp_rankings_2026_11_30.csv
+2026-11-30,213630,Ferdinand Kloesters,2011,1,0.0,1.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,211608,Nicolas Kobelt,2011,1,0.0,1.0,SUI,22,atp_rankings_2026_11_30.csv
+2026-11-30,213774,Dmitry Kopilevich,2011,1,0.0,1.0,SLO,20,atp_rankings_2026_11_30.csv
+2026-11-30,,Augusto Land,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213127,Jeri Lassila,2011,1,0.0,1.0,FIN,,atp_rankings_2026_11_30.csv
+2026-11-30,149130,Joe Leather,2011,1,-1.0,-218.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,214193,Carlos Eduardo Lino,2011,1,0.0,-81.0,BRA,17,atp_rankings_2026_11_30.csv
+2026-11-30,125848,Niels Lootsma,2011,1,0.0,1.0,NED,32,atp_rankings_2026_11_30.csv
+2026-11-30,213861,Bruno Malacarne,2011,1,0.0,1.0,BRA,19,atp_rankings_2026_11_30.csv
+2026-11-30,214630,Antonio Marigliano,2011,1,0.0,1.0,ITA,18,atp_rankings_2026_11_30.csv
+2026-11-30,209868,Kaipo Marshall,2011,1,0.0,1.0,BAR,24,atp_rankings_2026_11_30.csv
+2026-11-30,132804,Jordi Mas De Ugarte,2011,1,-1.0,-218.0,ESP,31,atp_rankings_2026_11_30.csv
+2026-11-30,213069,Gasper Matijasic,2011,1,0.0,1.0,SLO,,atp_rankings_2026_11_30.csv
+2026-11-30,,Brendan Mcdonald,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214340,Aashravya Mehra,2011,1,,,IND,18,atp_rankings_2026_11_30.csv
+2026-11-30,116985,Petr Michnev,2011,1,0.0,1.0,CZE,37,atp_rankings_2026_11_30.csv
+2026-11-30,149108,Loic Namigandet Tenguere,2011,1,0.0,1.0,FRA,27,atp_rankings_2026_11_30.csv
+2026-11-30,214373,Pierre Ngijol Carre,2011,1,0.0,1.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,212909,Dingzheng Nima,2011,1,0.0,1.0,CHN,22,atp_rankings_2026_11_30.csv
+2026-11-30,214052,Eliot Nobel,2011,1,0.0,1.0,SWE,22,atp_rankings_2026_11_30.csv
+2026-11-30,212247,Lun Obrul,2011,1,0.0,1.0,SLO,22,atp_rankings_2026_11_30.csv
+2026-11-30,213922,Max Pade,2011,1,0.0,1.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,210315,Pietro Pampanin,2011,1,0.0,90.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212230,Seungmin Park,2011,1,-1.0,-218.0,KOR,21,atp_rankings_2026_11_30.csv
+2026-11-30,214648,Matei Marius Partal,2011,1,0.0,1.0,ROU,18,atp_rankings_2026_11_30.csv
+2026-11-30,214632,Facundo Perlov,2011,1,0.0,1.0,ARG,22,atp_rankings_2026_11_30.csv
+2026-11-30,214320,David Petrofsky,2011,1,0.0,1.0,CZE,19,atp_rankings_2026_11_30.csv
+2026-11-30,122649,Photos Photiades,2011,1,0.0,1.0,CYP,23,atp_rankings_2026_11_30.csv
+2026-11-30,211772,Tiago Pires,2011,1,0.0,1.0,FRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,214634,Andrei Radu,2011,1,0.0,1.0,ROU,16,atp_rankings_2026_11_30.csv
+2026-11-30,212902,Danial Rakhmatullayev,2011,1,0.0,1.0,KAZ,,atp_rankings_2026_11_30.csv
+2026-11-30,214426,Felix Raser,2011,1,0.0,1.0,AUT,17,atp_rankings_2026_11_30.csv
+2026-11-30,,Philippe Renard,2011,1,0.0,-81.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,202361,Simon Reveniau,2011,1,0.0,1.0,FRA,28,atp_rankings_2026_11_30.csv
+2026-11-30,106049,Ivan Sabanov,2011,1,0.0,1.0,SRB,34,atp_rankings_2026_11_30.csv
+2026-11-30,213651,Agustin Salazar Salazar,2011,1,0.0,-81.0,MEX,22,atp_rankings_2026_11_30.csv
+2026-11-30,214650,Chikaya Sato,2011,1,0.0,1.0,JPN,26,atp_rankings_2026_11_30.csv
+2026-11-30,210349,Amaan Siddiqui,2011,1,0.0,1.0,IND,24,atp_rankings_2026_11_30.csv
+2026-11-30,,Tariq Simons,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,209515,Baran Soyler,2011,1,,,TUR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214503,Sulaiman Syed,2011,1,0.0,1.0,USA,16,atp_rankings_2026_11_30.csv
+2026-11-30,214514,Abubakar Talha,2011,1,0.0,1.0,PAK,16,atp_rankings_2026_11_30.csv
+2026-11-30,210301,Benjamin Ignacio Torres Fernandez,2011,1,-2.0,-375.0,CHI,23,atp_rankings_2026_11_30.csv
+2026-11-30,212234,Joan Torres Espinosa,2011,1,0.0,1.0,ESP,22,atp_rankings_2026_11_30.csv
+2026-11-30,214508,Mikhail Tsapenko,2011,1,0.0,1.0,RUS,18,atp_rankings_2026_11_30.csv
+2026-11-30,208589,Nikita Volonski,2011,1,0.0,1.0,AUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,,Colson Wells,2011,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213188,Luc Wieland,2011,1,0.0,1.0,SUI,,atp_rankings_2026_11_30.csv
+2026-11-30,211563,Aaron James Williams,2011,1,0.0,1.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,214358,Finn Willman,2011,1,0.0,1.0,NZL,19,atp_rankings_2026_11_30.csv
+2026-11-30,210021,Yerassyl Yerdilda,2011,1,0.0,1.0,KAZ,21,atp_rankings_2026_11_30.csv
+2026-11-30,209416,Juan Carlos Aguilar,2100,1,0.0,76.0,CAN,28,atp_rankings_2026_11_30.csv
+2026-11-30,214616,Chetanna Amadike,2100,1,0.0,1.0,CAN,21,atp_rankings_2026_11_30.csv
+2026-11-30,106339,Felipe Assuncao Garla,2100,1,0.0,1.0,BRA,32,atp_rankings_2026_11_30.csv
+2026-11-30,214449,Benjamin Azar,2100,1,0.0,1.0,CAN,17,atp_rankings_2026_11_30.csv
+2026-11-30,213950,Nicolas Baena,2100,1,0.0,1.0,PER,18,atp_rankings_2026_11_30.csv
+2026-11-30,212768,Victor Barreira Bonzom,2100,1,0.0,1.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,211640,Victor Barrere,2100,1,0.0,1.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,149143,Adrien Berrut,2100,1,0.0,1.0,SUI,21,atp_rankings_2026_11_30.csv
+2026-11-30,131910,Lucas Bouquet,2100,1,0.0,1.0,FRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,149161,David Cristian Carteputreda,2100,1,0.0,1.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,214094,Penn Charusorn,2100,1,0.0,1.0,THA,18,atp_rankings_2026_11_30.csv
+2026-11-30,214644,Min Hyuk Cho,2100,1,0.0,1.0,KOR,17,atp_rankings_2026_11_30.csv
+2026-11-30,209064,Suk Hyun Choo,2100,1,-8.0,-848.0,KOR,25,atp_rankings_2026_11_30.csv
+2026-11-30,,Davide Ciaschetti,2100,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,212473,Miles Clark,2100,1,0.0,1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,212129,Mariano Dedura Palomero,2100,1,0.0,1.0,GER,21,atp_rankings_2026_11_30.csv
+2026-11-30,209933,Clement Deleersnyder,2100,1,0.0,1.0,FRA,25,atp_rankings_2026_11_30.csv
+2026-11-30,214645,Ivan Dorokhov,2100,1,0.0,1.0,RUS,18,atp_rankings_2026_11_30.csv
+2026-11-30,214221,Phil Dungs,2100,1,0.0,1.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,211685,Birtan Duran,2100,1,0.0,1.0,TUR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214544,Tugra Duran,2100,1,0.0,1.0,TUR,20,atp_rankings_2026_11_30.csv
+2026-11-30,213870,Dzmitry Dziubailau,2100,1,0.0,1.0,BLR,19,atp_rankings_2026_11_30.csv
+2026-11-30,210432,Felix  Einig,2100,1,0.0,1.0,GER,26,atp_rankings_2026_11_30.csv
+2026-11-30,210035,Karim El Feky,2100,1,0.0,1.0,EGY,25,atp_rankings_2026_11_30.csv
+2026-11-30,214646,Robin Eldin,2100,1,0.0,1.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,206556,Lautaro Agustin Falabella,2100,1,-4.0,-662.0,ARG,28,atp_rankings_2026_11_30.csv
+2026-11-30,214375,Luis Andres Flores Avila,2100,1,0.0,1.0,MEX,18,atp_rankings_2026_11_30.csv
+2026-11-30,207881,Raul Garcia,2100,1,0.0,1.0,BOL,24,atp_rankings_2026_11_30.csv
+2026-11-30,214625,Jou-George Gnjidic,2100,1,0.0,1.0,CRO,17,atp_rankings_2026_11_30.csv
+2026-11-30,,Lucas Goncalves Franca,2100,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,212741,Niklas Grunewald,2100,1,0.0,1.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,214467,Zac Hamill,2100,1,0.0,1.0,AUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,206709,Moritz Hoffmann,2100,1,0.0,1.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,214655,Alessandro Hunziker,2100,1,0.0,1.0,SUI,17,atp_rankings_2026_11_30.csv
+2026-11-30,214078,Leonardo Iemmi,2100,1,0.0,1.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,214137,Marko Knezevic,2100,1,0.0,1.0,NED,19,atp_rankings_2026_11_30.csv
+2026-11-30,214276,Min Ho Ko,2100,1,-1.0,-307.0,KOR,19,atp_rankings_2026_11_30.csv
+2026-11-30,212521,Thomas Kostka,2100,1,0.0,1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,,Jakub Kusy,2100,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214455,Liangxuan Lu,2100,1,0.0,1.0,CHN,16,atp_rankings_2026_11_30.csv
+2026-11-30,210670,Sasa Markovic,2100,1,0.0,1.0,SRB,21,atp_rankings_2026_11_30.csv
+2026-11-30,214251,Noah Martens,2100,1,0.0,1.0,BEL,24,atp_rankings_2026_11_30.csv
+2026-11-30,202108,Tyler Mercier,2100,1,0.0,1.0,USA,35,atp_rankings_2026_11_30.csv
+2026-11-30,214093,Lieven Mietusch,2100,1,0.0,1.0,GER,19,atp_rankings_2026_11_30.csv
+2026-11-30,214367,Marco Migliorati,2100,1,0.0,1.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212037,Amir Milushev,2100,1,0.0,1.0,UZB,21,atp_rankings_2026_11_30.csv
+2026-11-30,210572,Michael Minasyan,2100,1,0.0,1.0,SWE,23,atp_rankings_2026_11_30.csv
+2026-11-30,213158,Vicente Monge,2100,1,0.0,1.0,PER,20,atp_rankings_2026_11_30.csv
+2026-11-30,204737,Alejandro Moreno,2100,1,0.0,1.0,MEX,36,atp_rankings_2026_11_30.csv
+2026-11-30,210476,Enmanuel Munoz,2100,1,0.0,1.0,DOM,21,atp_rankings_2026_11_30.csv
+2026-11-30,149283,Freddy Murray,2100,1,0.0,1.0,IRL,23,atp_rankings_2026_11_30.csv
+2026-11-30,,Kazuki Nakajima,2100,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,212805,Saba George Nanobashvili,2100,1,0.0,1.0,SWE,22,atp_rankings_2026_11_30.csv
+2026-11-30,213944,Diogo Coelho,2100,1,0.0,1.0,POR,20,atp_rankings_2026_11_30.csv
+2026-11-30,209932,Michal Novansky,2100,1,0.0,1.0,SVK,24,atp_rankings_2026_11_30.csv
+2026-11-30,212716,Kyle Overmyer,2100,1,,,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,211575,Thomas Patton,2100,1,0.0,1.0,AUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,,Daniil Piatrouski,2100,1,0.0,1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,123843,Davide Pontoglio,2100,1,0.0,1.0,ITA,34,atp_rankings_2026_11_30.csv
+2026-11-30,212170,David Prasievi,2100,1,0.0,1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,214261,Lautaro Rocha,2100,1,-1.0,-307.0,ARG,19,atp_rankings_2026_11_30.csv
+2026-11-30,207590,Felix Romeo,2100,1,0.0,1.0,BEL,25,atp_rankings_2026_11_30.csv
+2026-11-30,214140,Debasis Sahoo,2100,1,0.0,1.0,IND,20,atp_rankings_2026_11_30.csv
+2026-11-30,214271,Mauricio Schtulmann Gasca,2100,1,0.0,1.0,MEX,18,atp_rankings_2026_11_30.csv
+2026-11-30,211543,Lorenzo Sciahbasi,2100,1,0.0,-88.0,ITA,21,atp_rankings_2026_11_30.csv
+2026-11-30,214636,Zichen Shao,2100,1,0.0,1.0,CHN,18,atp_rankings_2026_11_30.csv
+2026-11-30,214656,Egor Shcherbakov,2100,1,0.0,1.0,RUS,18,atp_rankings_2026_11_30.csv
+2026-11-30,214372,Rajat Shirur,2100,1,0.0,1.0,USA,19,atp_rankings_2026_11_30.csv
+2026-11-30,138467,Marvin Bernardo Becker Spiering,2100,1,0.0,1.0,BRA,29,atp_rankings_2026_11_30.csv
+2026-11-30,210634,Chris Spyrou,2100,1,0.0,76.0,GRE,20,atp_rankings_2026_11_30.csv
+2026-11-30,214651,Tri Srisen,2100,1,0.0,-88.0,THA,16,atp_rankings_2026_11_30.csv
+2026-11-30,209255,Vladan Tadic,2100,1,0.0,1.0,BIH,25,atp_rankings_2026_11_30.csv
+2026-11-30,212862,Tomas Tischner,2100,1,0.0,1.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,208329,Maximilian Todorov,2100,1,-1.0,-279.0,GER,27,atp_rankings_2026_11_30.csv
+2026-11-30,211474,Pablo Trochu,2100,1,0.0,1.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,214653,Nicolas Ulrich,2100,1,0.0,1.0,SUI,20,atp_rankings_2026_11_30.csv
+2026-11-30,126505,Antoine Walch,2100,1,0.0,1.0,FRA,33,atp_rankings_2026_11_30.csv
+2026-11-30,212752,Filippo Alberti,2177,1,0.0,-1.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,212605,Adam Bajurko,2177,1,0.0,-1.0,POL,22,atp_rankings_2026_11_30.csv
+2026-11-30,214534,Yannis Batsabaken,2177,1,0.0,-76.0,FRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,214001,Damien Clerc,2177,1,0.0,-1.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,214654,Vitor Cunha,2177,1,0.0,-1.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212518,Leo Deflandre,2177,1,0.0,-1.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,211353,Thomas Nicholas Gadecki,2177,1,0.0,-1.0,AUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,210486,Nicholas Godsick,2177,1,0.0,-1.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214660,Alexander Guajardo,2177,1,0.0,-1.0,USA,20,atp_rankings_2026_11_30.csv
+2026-11-30,212237,Gabrielius Guzauskas,2177,1,0.0,-1.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211506,Idriss Haddouch,2177,1,0.0,-1.0,BEL,,atp_rankings_2026_11_30.csv
+2026-11-30,214520,Stijn Hofman,2177,1,0.0,-1.0,NED,23,atp_rankings_2026_11_30.csv
+2026-11-30,213165,Jia Hu,2177,1,0.0,-1.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,202155,Yeongseok Jeong,2177,1,0.0,-1.0,KOR,26,atp_rankings_2026_11_30.csv
+2026-11-30,214441,Szymon Karpinski,2177,1,0.0,-1.0,POL,18,atp_rankings_2026_11_30.csv
+2026-11-30,210490,Matthias Uwe Kask,2177,1,0.0,-1.0,CAN,21,atp_rankings_2026_11_30.csv
+2026-11-30,111772,Krittin Koaykul,2177,1,0.0,-76.0,THA,31,atp_rankings_2026_11_30.csv
+2026-11-30,149122,Bruno Kokot,2177,1,0.0,-1.0,POL,20,atp_rankings_2026_11_30.csv
+2026-11-30,213945,Rishvanth Krishna,2177,1,0.0,-1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,214628,Richard Lacis,2177,1,0.0,-1.0,BLR,17,atp_rankings_2026_11_30.csv
+2026-11-30,213339,Agustin Libre,2177,1,0.0,59.0,ARG,19,atp_rankings_2026_11_30.csv
+2026-11-30,209328,Martin Maldonado,2177,1,0.0,-1.0,ECU,,atp_rankings_2026_11_30.csv
+2026-11-30,209999,Leonardo Malgaroli,2177,1,0.0,-1.0,ITA,24,atp_rankings_2026_11_30.csv
+2026-11-30,214314,Cooper Mccarthy,2177,1,0.0,-1.0,RSA,17,atp_rankings_2026_11_30.csv
+2026-11-30,121366,Abdulhamid Mubarak,2177,1,0.0,-1.0,KUW,32,atp_rankings_2026_11_30.csv
+2026-11-30,212811,Matteo Mura,2177,1,0.0,-1.0,ITA,,atp_rankings_2026_11_30.csv
+2026-11-30,211545,Seiya Nakanishi,2177,1,0.0,-1.0,JPN,30,atp_rankings_2026_11_30.csv
+2026-11-30,212138,Nazar Oliynykov,2177,1,0.0,-1.0,CRO,,atp_rankings_2026_11_30.csv
+2026-11-30,209346,Stijn Pel,2177,1,0.0,-1.0,NED,24,atp_rankings_2026_11_30.csv
+2026-11-30,,Leon Peranovic,2177,1,0.0,-1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214404,Oscar Pinto Sansano,2177,1,0.0,-1.0,ESP,23,atp_rankings_2026_11_30.csv
+2026-11-30,122617,Suraj R Prabodh,2177,1,0.0,-76.0,IND,31,atp_rankings_2026_11_30.csv
+2026-11-30,214662,Stan Put,2177,1,0.0,-1.0,NED,16,atp_rankings_2026_11_30.csv
+2026-11-30,214547,Ntungamili Raguin,2177,1,0.0,-1.0,BOT,17,atp_rankings_2026_11_30.csv
+2026-11-30,212820,Martin Sabas,2177,1,0.0,-1.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213886,Roshan Santhosh,2177,1,0.0,-1.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,214479,Gabriel Sardo,2177,1,0.0,-1.0,ITA,23,atp_rankings_2026_11_30.csv
+2026-11-30,213716,Yoshka Sborowsky,2177,1,0.0,-1.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,202418,Stijn Slump,2177,1,0.0,-1.0,NED,27,atp_rankings_2026_11_30.csv
+2026-11-30,213905,Daniil Stepanov,2177,1,0.0,-1.0,RUS,20,atp_rankings_2026_11_30.csv
+2026-11-30,210190,Timofey Stepanov,2177,1,0.0,-1.0,SUI,23,atp_rankings_2026_11_30.csv
+2026-11-30,210571,Isac Stroemberg,2177,1,0.0,-1.0,SWE,23,atp_rankings_2026_11_30.csv
+2026-11-30,211703,Sarthak Suden,2177,1,0.0,-1.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,210155,Jasza Szajrych,2177,1,0.0,-1.0,POL,24,atp_rankings_2026_11_30.csv
+2026-11-30,214652,Bercel Sandor Takacs,2177,1,0.0,-1.0,HUN,18,atp_rankings_2026_11_30.csv
+2026-11-30,212124,Ander Tarrio Ponte,2177,1,0.0,-1.0,ESP,20,atp_rankings_2026_11_30.csv
+2026-11-30,213020,Aadarsh Tripathi,2177,1,0.0,-1.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,214658,Zian Vanderstappen,2177,1,0.0,-1.0,BEL,22,atp_rankings_2026_11_30.csv
+2026-11-30,212869,Franco Ariel Vazquez,2177,1,0.0,59.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,,Jakub Vrtilka,2177,1,0.0,-1.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,213397,Alexander Watanabe Eriksson,2177,1,0.0,-1.0,SWE,23,atp_rankings_2026_11_30.csv
+2026-11-30,210342,Ben Weintraub,2177,1,,,ISR,23,atp_rankings_2026_11_30.csv
+2026-11-30,213276,Michael Wright,2177,1,0.0,-1.0,USA,23,atp_rankings_2026_11_30.csv
+2026-11-30,211698,Gonzalo Zeitune,2177,1,0.0,-1.0,ARG,21,atp_rankings_2026_11_30.csv
+2026-11-30,214010,Shixun Zhu,2177,1,0.0,-1.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,211766,Zachary Adam Gedge,2232,1,0.0,4.0,AUS,,atp_rankings_2026_11_30.csv
+2026-11-30,213856,Calin Apostol,2232,1,0.0,4.0,ROU,19,atp_rankings_2026_11_30.csv
+2026-11-30,214392,Erkut Aydin,2232,1,0.0,-56.0,TUR,20,atp_rankings_2026_11_30.csv
+2026-11-30,212504,Nika Bidzinashvili,2232,1,0.0,4.0,GEO,,atp_rankings_2026_11_30.csv
+2026-11-30,211471,Henrik Bladelius,2232,1,0.0,4.0,SWE,22,atp_rankings_2026_11_30.csv
+2026-11-30,214063,Simon Caldwell,2232,1,0.0,4.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,214460,Jaume Casas Blasi,2232,1,0.0,4.0,ESP,18,atp_rankings_2026_11_30.csv
+2026-11-30,213743,Ryan Cozad,2232,1,0.0,4.0,USA,,atp_rankings_2026_11_30.csv
+2026-11-30,144408,Joao Cunha,2232,1,0.0,-56.0,POR,40,atp_rankings_2026_11_30.csv
+2026-11-30,214308,Tomas Dummer Macedo,2232,1,0.0,-56.0,BRA,18,atp_rankings_2026_11_30.csv
+2026-11-30,149285,Mustapha El Natour,2232,1,0.0,4.0,LBN,22,atp_rankings_2026_11_30.csv
+2026-11-30,213721,Pierre Antoine Faut,2232,1,0.0,4.0,FRA,,atp_rankings_2026_11_30.csv
+2026-11-30,214227,Agustin Fernandez Badia,2232,1,,,BRA,21,atp_rankings_2026_11_30.csv
+2026-11-30,207167,Barney Fitzpatrick,2232,1,0.0,4.0,GBR,24,atp_rankings_2026_11_30.csv
+2026-11-30,211387,Jonas Pelle Hartenstein,2232,1,0.0,4.0,GER,25,atp_rankings_2026_11_30.csv
+2026-11-30,214180,Sebastian Heinrich,2232,1,0.0,4.0,GER,17,atp_rankings_2026_11_30.csv
+2026-11-30,214011,Kaigaoge Kang,2232,1,0.0,4.0,CHN,,atp_rankings_2026_11_30.csv
+2026-11-30,212701,Ruslan Kastsiukevich,2232,1,0.0,33.0,BLR,19,atp_rankings_2026_11_30.csv
+2026-11-30,214584,Eric Martins,2232,1,0.0,-56.0,BRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,214576,Andre Megrabian,2232,1,0.0,4.0,BEL,21,atp_rankings_2026_11_30.csv
+2026-11-30,211677,Matthew Rankin,2232,1,0.0,4.0,GBR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214247,Vihaan Reddy,2232,1,0.0,4.0,IND,16,atp_rankings_2026_11_30.csv
+2026-11-30,212137,Jelani Sarr,2232,1,0.0,4.0,USA,22,atp_rankings_2026_11_30.csv
+2026-11-30,213135,Ruslan Serazhetdinov,2232,1,-1.0,-359.0,RUS,21,atp_rankings_2026_11_30.csv
+2026-11-30,212726,Sungbeen Sim,2232,1,0.0,33.0,KOR,29,atp_rankings_2026_11_30.csv
+2026-11-30,214387,Svarmanyu Singh,2232,1,0.0,-56.0,IND,20,atp_rankings_2026_11_30.csv
+2026-11-30,212828,Fedor Sosedkin,2232,1,0.0,4.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,214088,Uladzislau Tarasevich,2232,1,0.0,4.0,BEL,22,atp_rankings_2026_11_30.csv
+2026-11-30,214068,Daniel Tazabekov,2232,1,0.0,4.0,KAZ,18,atp_rankings_2026_11_30.csv
+2026-11-30,214399,Paul Theate,2232,1,0.0,4.0,FRA,24,atp_rankings_2026_11_30.csv
+2026-11-30,214484,Wihan Van Der Merwe,2232,1,0.0,-56.0,AUS,24,atp_rankings_2026_11_30.csv
+2026-11-30,,Xin Zhou,2232,1,0.0,4.0,,,atp_rankings_2026_11_30.csv
+2026-11-30,214129,Joaquin Bianchi,2264,1,0.0,-28.0,ARG,26,atp_rankings_2026_11_30.csv
+2026-11-30,211517,Gregorio Biondolillo,2264,1,0.0,1.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,213984,Goncalo Da Rosa Castro,2264,1,0.0,-28.0,POR,17,atp_rankings_2026_11_30.csv
+2026-11-30,214457,Brian Dal Zilio,2264,1,0.0,1.0,BUL,19,atp_rankings_2026_11_30.csv
+2026-11-30,209238,Sebastian Dominguez,2264,1,0.0,24.0,GUA,24,atp_rankings_2026_11_30.csv
+2026-11-30,212792,Thomas Drayton,2264,1,0.0,1.0,GBR,,atp_rankings_2026_11_30.csv
+2026-11-30,214395,Gawad El Feky,2264,1,0.0,1.0,EGY,20,atp_rankings_2026_11_30.csv
+2026-11-30,213662,Makar Elesin,2264,1,0.0,1.0,RUS,,atp_rankings_2026_11_30.csv
+2026-11-30,214661,Tim Hammes,2264,1,0.0,1.0,GER,22,atp_rankings_2026_11_30.csv
+2026-11-30,127999,Petr Iamachkine,2264,1,0.0,1.0,PER,30,atp_rankings_2026_11_30.csv
+2026-11-30,212150,Oskar Jansson,2264,1,0.0,1.0,SWE,22,atp_rankings_2026_11_30.csv
+2026-11-30,210420,Gheorghe Claudiu Schinteie,2264,1,0.0,1.0,ROU,24,atp_rankings_2026_11_30.csv
+2026-11-30,208867,Tomas Luis,2264,1,0.0,24.0,POR,24,atp_rankings_2026_11_30.csv
+2026-11-30,214663,Mateja Stanisavljevic,2264,1,0.0,1.0,SUI,19,atp_rankings_2026_11_30.csv
+2026-11-30,210453,Cedric Stanke,2264,1,0.0,24.0,GER,28,atp_rankings_2026_11_30.csv
+2026-11-30,212875,Zhengyu Sun,2264,1,0.0,1.0,CHN,20,atp_rankings_2026_11_30.csv
+2026-11-30,213902,Benedikt Szerencsits,2264,1,0.0,1.0,AUT,,atp_rankings_2026_11_30.csv
+2026-11-30,214077,Vaal Urankar,2264,1,0.0,1.0,SLO,21,atp_rankings_2026_11_30.csv
+2026-11-30,200205,Valentin Vanta,2264,1,0.0,1.0,ROU,29,atp_rankings_2026_11_30.csv
+2026-11-30,213746,Felipe Vazquez,2264,1,0.0,1.0,URU,18,atp_rankings_2026_11_30.csv
+2026-11-30,211647,Jaden Weekes,2264,1,0.0,1.0,CAN,22,atp_rankings_2026_11_30.csv
+2026-11-30,213218,Elias Julian Werner,2264,1,0.0,24.0,GER,,atp_rankings_2026_11_30.csv
+2026-11-30,214509,Natsuki Yamamoto,2264,1,0.0,-28.0,JPN,21,atp_rankings_2026_11_30.csv
+2026-11-30,209955,Mikail Alimli,2287,1,-3.0,-717.0,FRA,23,atp_rankings_2026_11_30.csv
+2026-11-30,138328,Patricio Betancourt Gonzalez,2287,1,0.0,-22.0,MEX,32,atp_rankings_2026_11_30.csv
+2026-11-30,207980,Alexey Dubinin,2287,1,0.0,1.0,RUS,27,atp_rankings_2026_11_30.csv
+2026-11-30,214305,Mario Andre Galarraga,2287,1,0.0,1.0,ECU,19,atp_rankings_2026_11_30.csv
+2026-11-30,213598,Tarun Karra,2287,1,0.0,-22.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,210615,Egor Khotchenkov,2287,1,0.0,-22.0,RUS,23,atp_rankings_2026_11_30.csv
+2026-11-30,214076,Matyas Kozlovsky,2287,1,0.0,1.0,CZE,19,atp_rankings_2026_11_30.csv
+2026-11-30,214207,Thomas Enrique Menzel Piccioli,2287,1,-1.0,-405.0,CHI,19,atp_rankings_2026_11_30.csv
+2026-11-30,210272,Alberto Morolli,2287,1,0.0,1.0,ITA,26,atp_rankings_2026_11_30.csv
+2026-11-30,213990,Simphiwe Ngwenya,2287,1,0.0,1.0,RSA,,atp_rankings_2026_11_30.csv
+2026-11-30,212670,Andriy Poritskyy,2287,1,0.0,1.0,UKR,21,atp_rankings_2026_11_30.csv
+2026-11-30,130493,Tiago Silva,2287,1,0.0,1.0,POR,22,atp_rankings_2026_11_30.csv
+2026-11-30,214046,Mukkesh Sabaresh Vijay Shankar,2287,1,0.0,1.0,IND,,atp_rankings_2026_11_30.csv
+2026-11-30,213952,Leonel Cesar Castro,2300,1,0.0,3.0,ARG,,atp_rankings_2026_11_30.csv
+2026-11-30,214664,Samuil Chestovaliev,2300,1,0.0,3.0,MKD,18,atp_rankings_2026_11_30.csv
+2026-11-30,208927,Milledge Cossu,2300,1,0.0,3.0,USA,25,atp_rankings_2026_11_30.csv
+2026-11-30,202347,Francisco Faria,2300,1,0.0,3.0,POR,28,atp_rankings_2026_11_30.csv
+2026-11-30,213298,Carl Holder,2300,1,0.0,12.0,FRA,20,atp_rankings_2026_11_30.csv
+2026-11-30,214139,Nicola Ion,2300,1,0.0,3.0,CAN,,atp_rankings_2026_11_30.csv
+2026-11-30,212825,Cian Maguire,2300,1,0.0,3.0,IRL,27,atp_rankings_2026_11_30.csv
+2026-11-30,214260,Salvador Monteiro,2300,1,-1.0,-392.0,POR,18,atp_rankings_2026_11_30.csv
+2026-11-30,209281,Dylan Salton,2300,1,0.0,3.0,RSA,24,atp_rankings_2026_11_30.csv
+2026-11-30,213830,Saki Tange,2300,1,0.0,3.0,JPN,22,atp_rankings_2026_11_30.csv
+2026-11-30,213410,Romain Andres,2310,1,0.0,2.0,FRA,19,atp_rankings_2026_11_30.csv
+2026-11-30,213279,Nick Beamish,2310,1,0.0,2.0,NZL,24,atp_rankings_2026_11_30.csv
+2026-11-30,207478,Zhenxiong Dong,2310,1,0.0,2.0,CHN,28,atp_rankings_2026_11_30.csv
+2026-11-30,213859,Andrei Corneliu Gadoiu,2310,1,0.0,2.0,ROU,18,atp_rankings_2026_11_30.csv
+2026-11-30,212067,Ye Hongyu,2310,1,0.0,2.0,CHN,21,atp_rankings_2026_11_30.csv
+2026-11-30,213931,Jun Hao Luo,2310,1,0.0,2.0,CHN,18,atp_rankings_2026_11_30.csv
+2026-11-30,211684,Emirhan Bulut,2316,1,0.0,-4.0,TUR,20,atp_rankings_2026_11_30.csv
+2026-11-30,209858,Vladimir Osminkin,2316,1,0.0,4.0,RUS,25,atp_rankings_2026_11_30.csv
+2026-11-30,211455,Oren Vasser,2316,1,0.0,4.0,USA,26,atp_rankings_2026_11_30.csv
+2026-11-30,210666,Ha Minh Duc Vu,2316,1,-1.0,-393.0,VIE,23,atp_rankings_2026_11_30.csv
+2026-11-30,124045,Lawrence Bataljin,2320,1,0.0,5.0,AUS,30,atp_rankings_2026_11_30.csv
+2026-11-30,213373,William Nolan,2321,1,0.0,1.0,GBR,23,atp_rankings_2026_11_30.csv
+2026-11-30,209885,Gokberk Saritas,2321,1,0.0,1.0,TUR,23,atp_rankings_2026_11_30.csv
+2026-11-30,212059,Zach Stephens,2321,1,-14.0,-1220.0,GBR,20,atp_rankings_2026_11_30.csv

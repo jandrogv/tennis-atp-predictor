@@ -21,11 +21,11 @@
       "status": "frozen"
     },
     {
-      "key": "almaty-2025-hard",
-      "file": "almaty-2025-hard.csv",
-      "rows": 27,
-      "year": 2025,
-      "end_date": "2025-10-13",
+      "key": "almaty-kazakhstan-2026-hard",
+      "file": "almaty-kazakhstan-2026-hard.csv",
+      "rows": 39,
+      "year": 2026,
+      "end_date": "2026-10-25",
       "status": "frozen"
     },
     {
@@ -61,11 +61,11 @@
       "status": "frozen"
     },
     {
-      "key": "basel-2025-hard",
-      "file": "basel-2025-hard.csv",
-      "rows": 31,
-      "year": 2025,
-      "end_date": "2025-10-20",
+      "key": "basel-switzerland-2026-hard",
+      "file": "basel-switzerland-2026-hard.csv",
+      "rows": 43,
+      "year": 2026,
+      "end_date": "2026-11-01",
       "status": "frozen"
     },
     {
@@ -93,11 +93,11 @@
       "status": "frozen"
     },
     {
-      "key": "brussels-2025-hard",
-      "file": "brussels-2025-hard.csv",
-      "rows": 27,
-      "year": 2025,
-      "end_date": "2025-10-13",
+      "key": "brussels-belgium-2026-hard",
+      "file": "brussels-belgium-2026-hard.csv",
+      "rows": 39,
+      "year": 2026,
+      "end_date": "2026-10-25",
       "status": "frozen"
     },
     {
@@ -138,6 +138,14 @@
       "rows": 31,
       "year": 2026,
       "end_date": "2026-02-15",
+      "status": "frozen"
+    },
+    {
+      "key": "davis-cup-finals-2026-hard",
+      "file": "davis-cup-finals-2026-hard.csv",
+      "rows": 14,
+      "year": 2026,
+      "end_date": "2026-11-29",
       "status": "frozen"
     },
     {
@@ -293,6 +301,14 @@
       "status": "frozen"
     },
     {
+      "key": "lyon-france-2026-hard",
+      "file": "lyon-france-2026-hard.csv",
+      "rows": 39,
+      "year": 2026,
+      "end_date": "2026-10-25",
+      "status": "frozen"
+    },
+    {
       "key": "madrid-spain-2026-clay",
       "file": "madrid-spain-2026-clay.csv",
       "rows": 95,
@@ -314,14 +330,6 @@
       "rows": 27,
       "year": 2026,
       "end_date": "2026-04-05",
-      "status": "frozen"
-    },
-    {
-      "key": "marseille-2025-hard",
-      "file": "marseille-2025-hard.csv",
-      "rows": 27,
-      "year": 2025,
-      "end_date": "2025-02-10",
       "status": "frozen"
     },
     {
@@ -373,19 +381,27 @@
       "status": "frozen"
     },
     {
-      "key": "next-gen-finals-2025-hard",
-      "file": "next-gen-finals-2025-hard.csv",
+      "key": "next-gen-atp-finals-2026-hard",
+      "file": "next-gen-atp-finals-2026-hard.csv",
       "rows": 15,
-      "year": 2025,
-      "end_date": "2025-12-17",
+      "year": 2026,
+      "end_date": "2026-12-13",
       "status": "frozen"
     },
     {
-      "key": "paris-masters-2025-hard",
-      "file": "paris-masters-2025-hard.csv",
-      "rows": 55,
-      "year": 2025,
-      "end_date": "2025-10-27",
+      "key": "nitto-atp-finals-2026-hard",
+      "file": "nitto-atp-finals-2026-hard.csv",
+      "rows": 15,
+      "year": 2026,
+      "end_date": "2026-11-22",
+      "status": "frozen"
+    },
+    {
+      "key": "paris-france-2026-hard",
+      "file": "paris-france-2026-hard.csv",
+      "rows": 76,
+      "year": 2026,
+      "end_date": "2026-11-08",
       "status": "frozen"
     },
     {
@@ -431,7 +447,7 @@
     {
       "key": "shanghai-china-2026-hard",
       "file": "shanghai-china-2026-hard.csv",
-      "rows": 119,
+      "rows": 131,
       "year": 2026,
       "end_date": "2026-10-18",
       "status": "frozen"
@@ -445,11 +461,11 @@
       "status": "frozen"
     },
     {
-      "key": "stockholm-2025-hard",
-      "file": "stockholm-2025-hard.csv",
-      "rows": 27,
-      "year": 2025,
-      "end_date": "2025-10-13",
+      "key": "stockholm-sweden-2026-hard",
+      "file": "stockholm-sweden-2026-hard.csv",
+      "rows": 39,
+      "year": 2026,
+      "end_date": "2026-11-14",
       "status": "frozen"
     },
     {
@@ -466,14 +482,6 @@
       "rows": 43,
       "year": 2026,
       "end_date": "2026-10-06",
-      "status": "frozen"
-    },
-    {
-      "key": "tour-finals-2025-hard",
-      "file": "tour-finals-2025-hard.csv",
-      "rows": 15,
-      "year": 2025,
-      "end_date": "2025-11-09",
       "status": "frozen"
     },
     {
@@ -501,11 +509,11 @@
       "status": "frozen"
     },
     {
-      "key": "vienna-2025-hard",
-      "file": "vienna-2025-hard.csv",
-      "rows": 31,
-      "year": 2025,
-      "end_date": "2025-10-20",
+      "key": "vienna-austria-2026-hard",
+      "file": "vienna-austria-2026-hard.csv",
+      "rows": 43,
+      "year": 2026,
+      "end_date": "2026-11-01",
       "status": "frozen"
     },
     {

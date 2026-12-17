@@ -53,15 +53,16 @@ tournament_id,tournament_slug,tournament_name,year,surface,tournament_date,start
 2026-9210,laver-cup-2026-hard,Laver Cup,2026,Hard,2026-09-25,2026-09-25,2026-09-27,"London, Great Britain",,12,$0,,True,False,7,0
 2026-0747,beijing-china-2026-hard,China Open,2026,Hard,2026-09-30,2026-09-30,2026-10-06,"Beijing, China",,32,"$4,089,385",Novak Djokovic,True,False,43,0
 2026-0329,tokyo-japan-2026-hard,Kinoshita Group Japan Open Tennis Championships,2026,Hard,2026-09-30,2026-09-30,2026-10-06,"Tokyo, Japan",,32,"$2,342,275",Carlos Alcaraz,True,False,43,0
-2026-5014,shanghai-china-2026-hard,Rolex Shanghai Masters,2026,Hard,2026-10-07,2026-10-07,2026-10-18,"Shanghai, China",,96,"$9,415,725",Valentin Vacherot,True,True,119,7
-2025-0496,marseille-2025-hard,Marseille,2025,Hard,2025-02-10,2025-02-10,2025-02-10,,,28,,Ugo Humbert,True,False,27,0
-2025-9410,almaty-2025-hard,Almaty,2025,Hard,2025-10-13,2025-10-13,2025-10-13,,,28,,Daniil Medvedev,True,False,27,0
-2025-7485,brussels-2025-hard,Brussels,2025,Hard,2025-10-13,2025-10-13,2025-10-13,,,28,,Felix Auger Aliassime,True,False,27,0
-2025-0429,stockholm-2025-hard,Stockholm,2025,Hard,2025-10-13,2025-10-13,2025-10-13,,,28,,Casper Ruud,True,False,27,0
-2025-0328,basel-2025-hard,Basel,2025,Hard,2025-10-20,2025-10-20,2025-10-20,,,32,,Joao Fonseca,True,False,31,0
-2025-0337,vienna-2025-hard,Vienna,2025,Hard,2025-10-20,2025-10-20,2025-10-20,,,32,,Jannik Sinner,True,False,31,0
-2025-0352,paris-masters-2025-hard,Paris Masters,2025,Hard,2025-10-27,2025-10-27,2025-10-27,,,56,,Jannik Sinner,True,False,55,0
+2026-5014,shanghai-china-2026-hard,Rolex Shanghai Masters,2026,Hard,2026-10-07,2026-10-07,2026-10-18,"Shanghai, China",,96,"$9,415,725",Alejandro Davidovich Fokina,True,False,131,0
+2026-9410,almaty-kazakhstan-2026-hard,Almaty Open,2026,Hard,2026-10-19,2026-10-19,2026-10-25,"Almaty, Kazakhstan",,28,"$1,075,160",Daniil Medvedev,True,False,39,0
+2026-7485,brussels-belgium-2026-hard,BNP Paribas Fortis European Open,2026,Hard,2026-10-19,2026-10-19,2026-10-25,"Brussels, Belgium",,28,"€723,435",Tallon Griekspoor,True,False,39,0
+2026-0496,lyon-france-2026-hard,Grand Prix Auvergne-Rhone-Alpes,2026,Hard,2026-10-19,2026-10-19,2026-10-25,"Lyon, France",,28,"€757,320",Lorenzo Musetti,True,False,39,0
+2026-0328,basel-switzerland-2026-hard,Swiss Indoors Basel,2026,Hard,2026-10-26,2026-10-26,2026-11-01,"Basel, Switzerland",,32,"€2,584,155",Valentin Vacherot,True,False,43,0
+2026-0337,vienna-austria-2026-hard,Erste Bank Open,2026,Hard,2026-10-26,2026-10-26,2026-11-01,"Vienna, Austria",,32,"€2,797,985",Carlos Alcaraz,True,False,43,0
+2026-0352,paris-france-2026-hard,Rolex Paris Masters,2026,Hard,2026-11-02,2026-11-02,2026-11-08,"Paris, France",,56,"€6,309,095",Carlos Alcaraz,True,False,76,0
+2026-0429,stockholm-sweden-2026-hard,Bybit Stockholm Open,2026,Hard,2026-11-08,2026-11-08,2026-11-14,"Stockholm, Sweden",,28,"€723,435",Taylor Fritz,True,False,39,0
+2026-0605,nitto-atp-finals-2026-hard,Nitto ATP Finals,2026,Hard,2026-11-15,2026-11-15,2026-11-22,"Turin, Italy",,8,"$15,750,000",Carlos Alcaraz,True,False,15,0
+2026-8099,davis-cup-finals-2026-hard,Davis Cup Finals,2026,Hard,2026-11-24,2026-11-24,2026-11-29,"Bologna, Italy",,2,€0,,True,False,14,0
+2026-7696,next-gen-atp-finals-2026-hard,Next Gen ATP Finals,2026,Hard,2026-12-09,2026-12-09,2026-12-13,"Reggio Calabria, Italy",,8,$0,Martin Landaluce,True,False,15,0
 2025-5100,athens-2025-hard,Athens,2025,Hard,2025-11-02,2025-11-02,2025-11-02,,,28,,Novak Djokovic,True,False,27,0
 2025-0341,metz-2025-hard,Metz,2025,Hard,2025-11-02,2025-11-02,2025-11-02,,,28,,Learner Tien,True,False,27,0
-2025-0605,tour-finals-2025-hard,Tour Finals,2025,Hard,2025-11-09,2025-11-09,2025-11-09,,,8,,Jannik Sinner,True,False,15,0
-2025-7696,next-gen-finals-2025-hard,Next Gen Finals,2025,Hard,2025-12-17,2025-12-17,2025-12-17,,,8,,Learner Tien,True,False,15,0

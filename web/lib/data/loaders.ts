@@ -52,15 +52,32 @@ export async function getMatchCards(): Promise<MatchCard[]> {
   return currentPredictions(cards, tournaments, new Date().toISOString().slice(0, 10));
 }
 
-
+type DataManifest = { schemaVersion: number; season: number; matchCount: number };
 const validatedStatistics = new WeakMap<MatchStatisticsCurrentFile, number>();
 
+async function getDataManifest(): Promise<DataManifest | undefined> {
+  try {
+    const manifest = await readJson<DataManifest>("data-manifest.json");
+    if (manifest.schemaVersion !== 1 || !Number.isInteger(manifest.season) || !Number.isInteger(manifest.matchCount)) {
+      throw new Error("Invalid data manifest");
+    }
+    return manifest;
+  } catch (error) {
+    // Older exports embed the season and count in the statistics file itself.
+    if (isMissingFileError(error)) return undefined;
+    throw error;
+  }
+}
+
 export async function getCurrentMatchStatistics(): Promise<MatchStatisticsCurrentFile> {
-  const file = await readJson<MatchStatisticsCurrentFile>("match-statistics-current.json");
-  const year = new Date().getFullYear();
-  if (validatedStatistics.get(file) !== year) {
-    validateMatchStatisticsFile(file, year);
-    validatedStatistics.set(file, year);
+  const [file, manifest] = await Promise.all([
+    readJson<MatchStatisticsCurrentFile>("match-statistics-current.json"), getDataManifest()
+  ]);
+  if (manifest && manifest.matchCount !== file.matchCount) throw new Error("Statistics count differs from manifest");
+  const season = manifest?.season ?? file.year;
+  if (!validatedStatistics.has(file) || validatedStatistics.get(file) !== season) {
+    validateMatchStatisticsFile(file, season);
+    validatedStatistics.set(file, season);
   }
   return file;
 }
@@ -69,10 +86,14 @@ export async function getCurrentMatchStatisticsById(matchId: string): Promise<Ma
   const file = await getCurrentMatchStatistics();
   return Object.hasOwn(file.matches, matchId) ? file.matches[matchId] : undefined;
 }
+
 export async function getMatchDetails(): Promise<MatchDetail[]> {
   const [cards, details] = await Promise.all([getMatchCards(), readCsv<MatchDetail>("web_match_details.csv")]);
-  const ids = new Set(cards.map((card) => card.match_id));
-  return details.filter((row) => ids.has(row.match_id));
+  const byId = new Map(cards.map((card) => [card.match_id, card]));
+  return details.filter((row) => {
+    const card = byId.get(row.match_id);
+    return card && (!row.tournament_id || row.tournament_id === card.tournament_id);
+  });
 }
 
 export async function getSanityCheckerPredictions(): Promise<SanityCheckerPrediction[]> {
@@ -168,7 +189,7 @@ export async function getActiveComparePlayers(): Promise<ComparePlayer[]> {
       clay_elo: ranking?.clay_elo ?? "",
       grass_elo: ranking?.grass_elo ?? "",
       carpet_elo: ranking?.carpet_elo ?? "",
-      matches_played: ranking?.matches_played ?? profile.historical_matches
+      matches_played: profile.historical_matches || ranking?.matches_played || ""
     };
   }).sort(compareComparePlayers);
 }
@@ -248,8 +269,13 @@ export async function getTournaments(): Promise<Tournament[]> {
   return readCsv<Tournament>("tournaments.csv");
 }
 
+export function getTournamentCatalog(): Promise<TournamentDetail[]> {
+  return readCsv<TournamentDetail>("web_tournament_details.csv");
+}
+
 export async function getTournamentDetails(): Promise<TournamentDetail[]> {
-  const tournaments = await readCsv<TournamentDetail>("web_tournament_details.csv");
+  await connection();
+  const tournaments = await getTournamentCatalog();
   const today = new Date().toISOString().slice(0, 10);
   return tournaments.map((event) => Number(event.predictions_count) > 0 && !canShowPredictions(event, today)
     ? { ...event, has_predictions: "False", predictions_count: "0" }

@@ -35,6 +35,21 @@ test("schema and current year are validated before caching", async () => {
   await assert.rejects(loader.load(), /year 2025/);
 });
 
+test("the exported season survives New Year while an inconsistent record is rejected", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-31T23:59:59Z") });
+  const file = statisticsFile();
+  const read = () => createMatchStatisticsLoader(async () => response(file)).getById("match-1");
+  assert.equal((await read())?.year, 2026);
+  t.mock.timers.tick(1000);
+  assert.equal((await read())?.year, 2026);
+  file.matches["match-1"].year = 2027;
+  await assert.rejects(read(), /Invalid match statistics record/);
+  file.year = 2027;
+  assert.equal((await read())?.year, 2027);
+  file.matches["match-1"].tournament.id = "2026-0001";
+  await assert.rejects(read(), /edition/);
+});
+
 function statisticsFile(): MatchStatisticsCurrentFile {
   const match = {
     matchId: "match-1",

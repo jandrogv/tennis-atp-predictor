@@ -587,6 +587,12 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Davis_Cup_Action_-_Emirates_Arena_(geograph_5909524).jpg"
       }
     },
+    "8099": {
+      "image": "/images/tournaments/courts/fallback-hard.webp",
+      "isFallback": true,
+      "sourceReference": "project-surface-fallback:hard",
+      "pendingReason": "La foto de las finales de Copa Davis en Bolonia sigue pendiente de verificar para su redistribución."
+    },
     "8994": {
       "image": "/images/tournaments/courts/fallback-grass.webp",
       "isFallback": true,

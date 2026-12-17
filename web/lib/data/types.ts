@@ -1,5 +1,6 @@
 export type MatchCard = {
   match_id: string;
+  tournament_id?: string;
   tournament_name: string;
   match_date: string;
   year: string;
@@ -33,6 +34,8 @@ export type MatchCard = {
 
 export type MatchDetail = {
   match_id: string;
+  tournament_id?: string;
+  year?: string;
   player_1_id: string;
   player_2_id: string;
   player_1_name: string;

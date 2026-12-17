@@ -16,6 +16,20 @@ test("predictions expire after the edition ends, even when match_date is the ope
   assert.deepEqual(visible("2026-07-15", [tournament({ tournament_name: "Another Open" })]), []);
 });
 
+test("prediction IDs survive renames, reject conflicts and expire by UTC end date", () => {
+  const event = tournament({ tournament_id: "2027-0339", year: "2027", start_date: "2026-12-30", end_date: "2027-01-05" });
+  const card = { tournament_id: "2027-0339", tournament_name: "Old name", year: "2027" } as MatchCard;
+  assert.deepEqual(currentPredictions([card], [event], "2026-12-31"), [card]);
+  assert.deepEqual(currentPredictions([card], [event], "2027-01-05"), [card]);
+  assert.deepEqual(currentPredictions([card], [event], "2027-01-06"), []);
+  const conflict = { ...card, tournament_name: event.tournament_name, tournament_id: "2027-0999" };
+  assert.deepEqual(currentPredictions([conflict], [event], "2027-01-02"), []);
+  const legacy = { ...conflict, tournament_id: "" };
+  assert.deepEqual(currentPredictions([legacy], [event, { ...event, tournament_id: "2027-0999" }], "2027-01-02"), []);
+  assert.deepEqual(currentPredictions([legacy], [event], "2027-01-02"), [legacy]);
+  assert.deepEqual(currentPredictions([card], [{ ...event, end_date: "2027-02-31" }], "2027-01-02"), []);
+});
+
 test("tournament status is derived only from inclusive start and end dates", () => {
   const current = tournament({ start_date: "2026-07-13", end_date: "2026-07-19" });
 

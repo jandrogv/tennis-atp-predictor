@@ -2,7 +2,7 @@ import { readJson } from "@/lib/data/csv";
 import {
   getCurrentMatchStatistics,
   getPlayersDirectory,
-  getTournamentDetails,
+  getTournamentCatalog as getTournamentDetails,
   getTournamentMatches,
   type DataPartitionIndex
 } from "@/lib/data/loaders";

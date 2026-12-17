@@ -10,7 +10,7 @@ La diaria y la mensual abren Chrome mediante `create_scraping_driver`, en
 `src/tennis_pipeline/scraping_functions.py`. La ventana comienza fuera del área
 visible y se minimiza antes de visitar ninguna página. Conserva un tamaño de
 1280 × 900 para mantener la presentación de escritorio; no utiliza modo headless.
-Las pausas, los reintentos y los cierres entre páginas mantienen su comportamiento.
+Se mantienen las pausas de acceso y una sesión por página. Los fallos de navegación o análisis también cierran la sesión. Los límites de reintentos figuran más abajo.
 
 El cambio se aplica a las recargas iniciadas después de actualizar el código. No
 interrumpe una recarga que ya esté en ejecución. Si necesitas ver una ventana del
@@ -26,59 +26,39 @@ prueba ni se modificaron los datos de `data/raw`.
 La minimización utiliza la [operación estándar de Selenium](https://www.selenium.dev/documentation/webdriver/browser/windows/#minimize-window).
 Las regresiones están en `tests/test_scraping_browser_lifecycle.py`; el navegador
 simulado de `tests/test_incremental_scraping.py` incorpora la misma operación.
-La batería completa termina con 142 pruebas correctas.
+La comprobación histórica de septiembre incluyó 142 pruebas correctas.
 
-## Dos estados distintos
+## Resultados, estadísticas y cobertura
 
-`terminado` indica si ha pasado la fecha final del calendario. No demuestra que se
-hayan descargado los partidos. `completado`, en el catálogo generado
-`data/raw/tournaments.csv`, controla la descarga:
+El calendario marca `terminado` cuando ha pasado la fecha final. El estado `completado` de `data/raw/tournaments.csv` controla las consultas de resultados. La regla de cierre de la final se mantiene desde el 26/09/2026.
 
-| Valor | Significado | Próxima recarga |
+| Valor | Evidencia en el anual | Acción |
 | --- | --- | --- |
-| `0` | En juego, sin datos o sin final resuelta y consolidada | Consultar resultados; descargar solo estadísticas pendientes |
-| `1` | Descarga y consolidación completas | Reutilizar los datos locales |
-| `2` | Resultados completos, con estadísticas que ATP no ofrece | Reutilizar resultados y dejar esas estadísticas vacías |
+| 0 | En juego o sin final resuelta | Consultar resultados en la ventana permitida |
+| 1 | Final con alguna medición o W/O, o competición de equipos comprobada | Conservar resultados y revisar solo la final parcial cuando corresponda |
+| 2 | Final resuelta con ausencia de estadísticas confirmada en la fase decisiva | Reutilizar resultados y mantener nulos los conteos ausentes |
 
-Criterio aclarado por el usuario el 26/09/2026: una final guardada en el CSV
-anual cierra el cuadro eliminatorio. No se reabre por partidos anteriores sin
-detalles, walkovers o por no tener la fase previa. Si no hay partidos o solo se
-llego hasta cuartos/semifinales, se vuelve a consultar el torneo. La final debe
-tener estadisticas, ser un walkover o tener confirmacion de que ATP no ofrece
-sus detalles (estado 2); un error de conexion no demuestra esto. Un Excel
-parcial no invalida una final ya consolidada. El checkpoint se cierra despues
-de que la final este en el fichero anual.
-Las eliminatorias por equipos sin cuadro SF/SF/F requieren una consulta de resultados
-confirmada y que sus partidos estén resueltos; no se inventa una final individual.
+Las pruebas por equipos requieren que los resultados consultados después del final estén cubiertos por el anual. Se conserva un cierre previo con historial. Un libro incompleto no invalida una final consolidada. Los campos `results_saved`, `main_results` y `draw_coverage` indican si hay huecos frente al tamaño esperado. Tener el número previsto no certifica por sí solo todos los cruces.
 
-Cada partido del Excel incorpora `stats_status`: `pending`, `available` o
-`unavailable`. El último caso requiere tres respuestas de la página ATP sin bloque
-de estadísticas y un resultado confirmado en la lista de partidos. Incluye el caso
-en que falta `match-content`, causante del antiguo error de `NoneType.find_all`.
-Cloudflare, los fallos de conexión y las páginas no reconocidas siguen pendientes.
-El estado 2 no permite dar por completo un torneo al que le falte la propia final.
-Los resultados sin estadísticas llegan al CSV anual y a la web; los valores
-estadísticos quedan nulos, no se sustituyen por cero.
+El libro conserva `stats_status` con los valores `pending`, `available`, `unavailable` y `walkover`. `stats_coverage` distingue cero, parte o los 16 conteos requeridos por el contrato de servicio. Un partido con marcador confirmado puede conservarse sin estadísticas. La elegibilidad del modelo tiene además comprobaciones de coherencia y de contexto. Una retirada tras haber empezado conserva los parciales y el indicador RET, incluso si una vista compacta posterior repite los mismos parciales sin la abreviatura. Un W/O requiere una señal explícita. Una baja sin resultado no da una victoria. Si se contradicen los identificadores de jugador, el estado del encuentro o las fechas verificadas, se revisa el registro antes de continuar.
 
-## Qué se consulta
+## Acceso, persistencia y recuperación
 
-- El calendario ATP se consulta una vez para descubrir ediciones y fechas.
-- Las fichas de metadatos se reutilizan por ID ATP y temporada; solo se abren para
-  ediciones nuevas. Los cambios de nombre no obligan a duplicar la edición.
-- Se consultan resultados de ediciones pendientes que han empezado o entran en
-  clasificación en los próximos tres días. Los próximos cuadros se limitan a
-  siete días, conservando el filtro de torneos no terminados.
-- Se combinan partidos por ID/enlace oficial; aunque dos archivos tengan igual
-  número de filas, se añaden los partidos que falten. Se conservan las estadísticas
-  descargadas. Los Excel de ediciones nuevas incluyen el año en su nombre.
-- Los estados se comprueban con archivos locales, sin abrir sus páginas ATP.
-  Se conservan las pausas y el cierre de Chrome por página de estadísticas.
+- Al leer las estadísticas se comprueban los perfiles de ambos jugadores. Los códigos de ATP permiten reconocer grafías distintas cuando los dos perfiles están presentes en ambas páginas. Si faltan códigos se comprueban los nombres. Una contradicción en el ganador detiene la asociación.
+- Un enlace estadístico sin marcador no demuestra que se haya jugado el partido. El registro privado de W/O verificados exige la edición, el código del partido, ambos jugadores en orden y la fuente. Ante un resultado incompatible se detiene la captura.
+- Si ATP añade `RET` a los mismos parciales, la preparación conserva la URL publicada cuando coinciden la edición, la ronda, la superficie, los jugadores, el ganador y la posición oficial. Un cambio de parciales o una identificación ambigua sigue bloqueando la sustitución.
 
-Los archivos antiguos se migran automáticamente al leer el catálogo: se comprueba
-lo que existe en Excel y en el CSV anual. El pipeline autorizado actualiza `data/raw/`; las ediciones manuales requieren
-permiso explicito. No se borran temporadas historicas utilizadas por el modelo. Una página temporalmente vacía
-puede recuperarse más adelante: para forzar esa recuperación hay que volver a
-marcar el partido `pending`; el estado del torneo se recalcula en la siguiente carga.
+- El calendario se lee una vez. Se conserva el nombre recibido, el de ficha, los alias y el Excel anterior por código y temporada. Las ediciones nuevas sin resultados pueden estar programadas. Se conservan las ausentes de la consulta. Una ficha nueva, modificada, incompleta o pendiente puede volver a consultarse, como máximo una vez en 24 horas tras la última comprobación. Se mantienen los campos útiles ya conocidos.
+- Las ventanas siguen siendo de tres días para resultados y siete para cuadros pendientes. Se excluyen resultados, retiradas, bajas, directos, W/O y pases libres antes de abrir un H2H. Un cruce incierto en la lista de resultados no pasa a la agenda únicamente por carecer de enlace de estadísticas. Las abreviaturas del cuadro se contrastan con el nombre del enlace de perfil. Se excluyen cabezas de serie del nombre, plazas por asignar y resultados ya guardados aunque falten en la página actual.
+- En una competición por equipos ya cerrada (estado 1 o 2 y fecha final pasada) sin superficie común, el evento `surface_by_match` confirma que cada partido guardado tiene pista conocida y hay al menos dos superficies distintas. No hace falta consultar la ficha solo por ese campo. Si se consulta por otro cambio, una única sede no sustituye las pistas por partido. Los torneos abiertos y las ediciones con evidencia insuficiente mantienen la validación habitual.
+- La lectura del CSV anual en captura conserva la precisión de los números guardados para evitar que un cambio en el último decimal provoque otra escritura con las mismas entradas.
+- Los rankings se guardan por semana explícita. Cuando la actual carece de fecha se usan las URL históricas fechadas. Se valida el fichero y se elige el último día disponible hasta la apertura de cada edición. Se registra `ranking_date`. Un valor de puntos mal formado de un jugador conocido en una semana guardada queda nulo y genera el aviso `invalid_points`. Para una semana nueva se valida la tabla oficial completa antes de guardar. Se ignoran separadores vacíos y filas de presentación con celdas combinadas sin indicios de jugador. Si falla un registro, el diagnóstico indica semana, fila y causa. La fila se cuenta en el cuerpo HTML, incluidas las filas auxiliares. No equivale al puesto del jugador.
+- Se preservan las pausas de 3 y 10 segundos del calendario, 3 de la ficha y del listado de semanas, 10 del ranking, 4 del cuadro y del H2H, y 8 antes de cada intento de estadísticas y otros 8 tras navegar. Las esperas por selectores son adicionales. Un bloqueo detiene la captura. El análisis admite las dos estructuras de estadísticas sobre el mismo documento.
+- En los eventos de página, `browser_open` y `navigation` miden apertura y navegación. `pause_seconds` suma las pausas obligatorias dentro de la página. `selector_seconds` mide la espera del selector y `wait_status` registra si se encontró, se agotó el plazo o hubo un error. En cada intento de estadísticas, `pre_request_pause_seconds` mide la pausa anterior a la visita. El tiempo `elapsed` del intento incluye esa pausa y la página. No sumar los intervalos a ese total. El evento del libro mide `write_seconds` por edición.
+- Las fichas sin mediciones admiten hasta tres intentos por ventana. Solo tres respuestas explícitamente vacías y un resultado confirmado establecen ausencia. Una final parcial con enlace se revisa como máximo una vez cada 24 horas y tres veces en total, contando la captura inicial. Una respuesta menos informativa conserva la medición anterior. Las discrepancias de identidad o conteos requieren revisión.
+- Cada intento terminado se escribe en `data/processed/refresh/capture/statistics/`. Se valida el Excel temporal con el ranking antes de reemplazarlo y se archiva el diario aplicado. Una interrupción permite continuar desde las líneas completas y se preserva el fragmento truncado. Una entrada que no encaje con el partido bloquea la mezcla. Catálogo, anuales y agenda se validan en temporales. Cada sustitución es individual. El conjunto de las fuentes no constituye una transacción.
+- El estado de la agenda bajo `data/processed/refresh/capture/` solo se confirma tras guardar y calcular la huella de `atp_matches_test.csv`. Si la captura falla, queda interrumpida o cambia la huella, la preparación se detiene incluso con `--skip-scrape`. Una agenda vacía confirmada permite entregar los resultados sin predicciones ni entrenamiento. Las copias anteriores sin diario siguen siendo legibles.
+- Ante una interrupción conserva el diario y la última versión de los archivos. Revisa el registro, la identidad de la edición y la causa del fallo antes de la siguiente ejecución manual autorizada. No fuerces el cierre editando los estados. Las pruebas deben usar carpetas aisladas, material guardado y dobles de navegador.
 
 ## Lista de torneos de la web
 

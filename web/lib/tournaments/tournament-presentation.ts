@@ -105,10 +105,14 @@ export function canShowPredictions(event: TournamentDetail, today: string): bool
 
 // match_date can be the first day of the event, even for later rounds.
 export function currentPredictions(cards: MatchCard[], tournaments: TournamentDetail[], today: string): MatchCard[] {
-  const available = tournaments.filter((event) => canShowPredictions(event, today));
-  return cards.filter((card) => available.some((event) =>
-    event.year === card.year && event.tournament_name === card.tournament_name
-  ));
+  return cards.filter((card) => {
+    const id = card.tournament_id?.trim();
+    const candidates = tournaments.filter((event) => event.year === card.year && (id
+      ? event.tournament_id === id
+      : event.tournament_name === card.tournament_name &&
+        (!card.surface || !event.surface || card.surface === event.surface)));
+    return candidates.length === 1 && canShowPredictions(candidates[0], today);
+  });
 }
 
 export function groupTournamentsByStartMonth(tournaments: TournamentDetail[]): TournamentMonthGroup[] {
@@ -171,7 +175,7 @@ function dateOnlyValue(value: string): number | null {
   const normalized = value.trim().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(normalized)) return null;
   const timestamp = Date.parse(`${normalized}T00:00:00Z`);
-  return Number.isFinite(timestamp) ? timestamp : null;
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === normalized ? timestamp : null;
 }
 
 function normalizeSurface(surface: string): "Hard" | "Clay" | "Grass" | "Carpet" {

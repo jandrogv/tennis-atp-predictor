@@ -51,7 +51,7 @@ la mensual cuando el modelo necesita actualizarse, pero el usuario decide el mod
 ## Qué ocurre en cada recarga
 
 - Diaria: descarga ATP → features → predicción → consolidación → estadísticas →
-  exportación de datos web → verificación → compilación de la web local.
+  preparación y verificación en copia → compilación de la web local → entrega recuperable.
 - Mensual: el mismo flujo, añadiendo entrenamiento y evaluación antes de predecir.
 - La mensual sustituye a la diaria ese día: no se descarga ni calcula todo dos veces.
 - Para recomendar la mensual se usa un mes natural desde `created_at` del manifiesto de entrenamiento. Por
@@ -64,6 +64,24 @@ la mensual cuando el modelo necesita actualizarse, pero el usuario decide el mod
   entrenamiento o de las fases posteriores, se restauran los archivos del modelo
   anterior. Un apagado forzoso puede dejar salidas parciales; la siguiente mensual
   vuelve a generarlas y nunca interpreta esa ejecución como un éxito.
+
+### Entrega local recuperable
+
+Cada ejecución usa un directorio propio bajo `data/processed/refresh/releases/`. La consolidación y las estadísticas se preparan allí. La temporada procede del anual con datos y del manifiesto. El día real UTC sigue determinando la vigencia de las predicciones. La preparación requiere `ATP_WEB_SOURCE_DIR` y `ATP_WEB_TARGET_DIR` explícitos. Este último debe ser nuevo y estar separado de los datos anteriores. El orquestador fija también `ATP_WEB_PREVIOUS_DIR` para preservar enlaces y reutilizar particiones contrastadas.
+
+Al terminar la captura, `inputs.json` registra en la carpeta privada de la ejecución la hora del inventario, la confirmación de agenda cuando esté disponible y las huellas SHA-256 de los anuales, catálogos, libros, rankings, correcciones, entrada histórica y código de cálculo y entrega. Si esas fuentes cambian antes de terminar la compilación, se bloquea el intercambio. `verified.json` vincula el identificador de ejecución, los contratos del modelo, los dos inventarios de entradas y cobertura y las huellas de salida. La hora del inventario no demuestra cuándo se jugó un partido. No publicar los informes privados.
+
+No se necesita reinstalar Next. La copia de compilación referencia las dependencias locales. El verificador comprueba las tablas, las estadísticas y sus relaciones antes de compilar. Solo tras validar la salida completa y las huellas se mueven `final/`, `pipeline_manifest.json`, `web/public/data/` y `web/.next/`. Hace falta espacio para los dos conjuntos, permisos de escritura y el mismo volumen. Mantener el servidor local de esa carpeta cerrado durante el intercambio.
+
+Cada cambio de nombre es atómico. El conjunto usa un diario y puede haber un intervalo de indisponibilidad entre movimientos. Si falla la preparación o el build queda el conjunto anterior. Ante una interrupción durante el intercambio, el actualizador restaura la versión anterior bajo bloqueo antes del siguiente intento. Para limitar la operación a esa recuperación se puede ejecutar desde la raíz activada `python -m tennis_pipeline.auto_refresh --recover-web`. Si otro escritor ha modificado una copia se conserva el diario y se requiere revisar las huellas. No forzar renombrados ni borrar las copias. El indicador de entrega terminada es `committed.json`. La versión previa está en `previous/` y la recuperación se registra en `recovered.json`.
+
+Este mecanismo abarca los cuatro destinos indicados. El progreso de captura, las variables, los modelos, la evaluación y las predicciones privadas tienen su propio ciclo. No equivale a una copia general del proyecto ni publica datos en Internet.
+
+### Datos actualizados sin partidos próximos
+
+Cuando ATP confirma una agenda vacía, la diaria conserva el modelo y actualiza resultados, rankings y web. El registro indica `success_with_warnings` y el proceso devuelve el código 3. La fecha de la entrega se guarda en `last_data_success`. La fecha de la última ejecución con predicciones puede ser anterior. Consulta `prediction_block_reason` antes de interpretar el aviso. Una agenda vacía por sí sola no requiere entrenar.
+
+Si una captura ya terminó y falla una fase posterior, se puede reanudar esa diaria con `--mode daily --skip-scrape` tras comprobar el registro y la vigencia de las entradas. El actualizador comprueba la huella de la agenda. Una captura fallida o sin confirmar requiere resolver el problema de origen.
 
 ### Estadísticas corregidas y modelo anterior (05/10/2026)
 
