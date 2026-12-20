@@ -60,6 +60,15 @@ El libro conserva `stats_status` con los valores `pending`, `available`, `unavai
 - El estado de la agenda bajo `data/processed/refresh/capture/` solo se confirma tras guardar y calcular la huella de `atp_matches_test.csv`. Si la captura falla, queda interrumpida o cambia la huella, la preparación se detiene incluso con `--skip-scrape`. Una agenda vacía confirmada permite entregar los resultados sin predicciones ni entrenamiento. Las copias anteriores sin diario siguen siendo legibles.
 - Ante una interrupción conserva el diario y la última versión de los archivos. Revisa el registro, la identidad de la edición y la causa del fallo antes de la siguiente ejecución manual autorizada. No fuerces el cierre editando los estados. Las pruebas deben usar carpetas aisladas, material guardado y dobles de navegador.
 
+### Recuperación desde la aplicación
+
+Al pulsar **Diaria**, el actualizador comprueba los archivos locales de preparación y compilación. Antes de abrir ATP, el capturador valida el catálogo de jugadores. Antes de consultar estadísticas comprueba los destinos de las ediciones, los libros de finales que debe revisar y la correspondencia de los diarios abiertos.
+
+- Ante un fallo transitorio al navegar fuera de las estadísticas, espera 15 segundos y repite la navegación una vez. Mantiene las pausas normales. Un desafío de acceso o una desconexión identificada detienen la captura.
+- Una ficha ilegible con marcador confirmado y sin mediciones puede quedar pendiente mientras se descargan otras. Si otra consulta de esa edición aporta mediciones válidas, se vuelve a intentar al final de la edición dentro del límite habitual. Dos fichas ilegibles pendientes, un conflicto de identidad o conteos, o agotar los tres intentos sin respuesta detienen el proceso.
+- Si queda una incidencia abierta, consulta `statistics_review.json`, los eventos `statistics_review` del registro y los diarios bajo `capture/statistics/`. Se conservan las demás descargas y el libro anterior de la edición afectada. La entrega queda bloqueada. Al volver a ejecutar la diaria se contrastan los intentos guardados con los resultados actuales. Un límite agotado o un bloqueo reciente requieren respetar la ventana de 24 horas.
+- Si falla el procesamiento local tras confirmar la agenda, se puede pulsar **Diaria** otra vez. El actualizador consulta `capture/resume.json` y verifica la entrega anterior. Reutiliza una captura de hasta 15 minutos si coinciden el día local y UTC con los de la captura, la agenda, el inventario de fuentes y código y las huellas de los destinos activos. Cada intento prepara y verifica una entrega nueva. El plazo siempre se cuenta desde la agenda original. Tras una entrega correcta se vuelve a consultar ATP.
+
 ## Lista de torneos de la web
 
 Se publica una edición por evento: la actual cuando tiene resultados y, hasta

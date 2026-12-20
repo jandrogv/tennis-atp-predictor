@@ -18,7 +18,7 @@ import type {
   PlayerSurfaceSummary
 } from "@/lib/data/types";
 import { formatDate, formatNumber, formatNullable, formatPercent, formatRanking } from "@/lib/formatters";
-import { getPlayerProfilePath, getPredictionDetailPath, normalizePlayerId } from "@/lib/routes";
+import { getPlayerProfilePath, getPredictionDetailPath, isProfilePlayer, normalizePlayerId } from "@/lib/routes";
 
 export function PlayerProfileView({
   profile,
@@ -267,7 +267,7 @@ export function PlayerProfileView({
         {relatedMatches.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
             {relatedMatches.map((match) => (
-              <UpcomingPredictionCard key={match.match_id} match={match} playerId={profile.player_id} />
+              <UpcomingPredictionCard key={match.match_id} match={match} profile={profile} />
             ))}
           </div>
         ) : (
@@ -380,13 +380,12 @@ function hasAnyCurrentSurfaceElo(ranking?: PlayerRanking): boolean {
   return surfaceKeys.some(({ eloKey, rankKey }) => formatNullable(ranking?.[eloKey]) !== "n/a" || formatNullable(ranking?.[rankKey]) !== "n/a");
 }
 
-function UpcomingPredictionCard({ match, playerId }: { match: MatchCard; playerId: string }) {
-  const normalizedPlayerId = normalizePlayerId(playerId);
-  const isPlayerOne = normalizePlayerId(match.player_1_id) === normalizedPlayerId;
+function UpcomingPredictionCard({ match, profile }: { match: MatchCard; profile: PlayerProfile }) {
+  const isPlayerOne = isProfilePlayer(profile, match.player_1_id);
   const opponentId = isPlayerOne ? match.player_2_id : match.player_1_id;
   const opponentName = isPlayerOne ? match.player_2_name : match.player_1_name;
   const probability = isPlayerOne ? match.player_1_win_probability : match.player_2_win_probability;
-  const predictedWinner = normalizePlayerId(match.predicted_winner_id) === normalizedPlayerId ? "This player" : match.predicted_winner_name;
+  const predictedWinner = isProfilePlayer(profile, match.predicted_winner_id) ? "This player" : match.predicted_winner_name;
 
   return (
     <Card className="atp-card-interactive">

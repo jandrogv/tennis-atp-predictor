@@ -149,6 +149,7 @@ export type AtpRankingWithElo = AtpRanking & {
 
 export type PlayerProfile = {
   player_id: string;
+  profile_aliases?: string;
   player_name: string;
   name_first: string;
   name_last: string;
