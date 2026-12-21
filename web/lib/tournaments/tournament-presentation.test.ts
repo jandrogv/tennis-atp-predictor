@@ -7,6 +7,7 @@ import {
   getFeaturedTournaments,
   getTournamentDrawMatches,
   getTournamentImage,
+  tournamentImageState,
   groupTournamentsByStartMonth
 } from "./tournament-presentation.ts";
 
@@ -170,6 +171,34 @@ test("image manifest entries win and missing entries use the surface fallback", 
     isFallback: true,
     sourceReference: "surface-fallback:clay"
   });
+});
+
+test("a documented fallback uses the edition surface even after a surface change", () => {
+  const manifest = {
+    schemaVersion: 1 as const,
+    fallbacks: { Hard: "/hard.webp", Clay: "/clay.webp", Grass: "/grass.webp", Carpet: "/carpet.webp" },
+    tournaments: {
+      "0100": {
+        image: "/hard.webp", isFallback: true, sourceReference: "project-surface-fallback:hard",
+        pendingReason: "No confirmed photo for this venue."
+      }
+    }
+  };
+  const entry = getTournamentImage(tournament({ tournament_id: "2027-0100", surface: "Grass" }), manifest);
+  assert.equal(entry.image, manifest.fallbacks.Grass);
+  assert.equal(entry.fallbackImage, entry.image);
+  assert.equal(entry.pendingReason, manifest.tournaments["0100"].pendingReason);
+  assert.equal(entry.credit, undefined);
+  assert.equal(entry.sourceReference, "surface-fallback:grass");
+});
+
+test("a failed photo loses its credit and alt, a different photo can still load", () => {
+  const credit = { author: "Example", license: "CC0", sourceUrl: "https://example.org/" };
+  const photo = { src: "/one.webp", fallbackSrc: "/hard.webp", alt: "The court", credit };
+  const failed = tournamentImageState(photo, photo.src);
+  assert.deepEqual(failed, { src: photo.fallbackSrc, alt: "Illustration of a tennis court", credit: undefined });
+  assert.equal(tournamentImageState({ ...photo, src: "/two.webp" }, photo.src).credit, credit);
+  assert.equal(tournamentImageState(photo, null).alt, photo.alt);
 });
 
 test("venue images follow the ATP event ID across years and sponsor aliases, not the city", () => {

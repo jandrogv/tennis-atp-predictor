@@ -30,6 +30,12 @@ export default function PrivacyPage() {
       <LegalSection title="What data is processed">
         <p>ATP Insight has no user accounts, registration forms, payments, advertising profiles or newsletter forms.</p>
         <p>
+          Public player files include names, player identifiers, countries, sporting records and, when available,
+          dates of birth, height and playing hand. The project uses these records for player profiles, comparisons,
+          rankings and experimental match estimates. To report an inaccurate record, use the contact above and
+          include the player or match link.
+        </p>
+        <p>
           When you access the site, Vercel may process technical request information such as IP address, user agent,
           requested URL, timestamps, network and security information, and diagnostic logs needed to deliver and protect the service.
           ATP Insight does not claim that access is completely anonymous.
@@ -56,7 +62,8 @@ export default function PrivacyPage() {
 
       <LegalSection title="Google Search Console">
         <p>
-          A metadata verification token is used to confirm control of the site in Google Search Console and monitor indexing and search presence. The site does not load Google Analytics or Google Tag Manager. Search Console is a webmaster and indexing service, not an on-page analytics script.
+          Site metadata includes a verification token for Google Search Console. It supports ownership verification
+          and indexing checks without loading Google Analytics or Google Tag Manager on the page.
         </p>
       </LegalSection>
 

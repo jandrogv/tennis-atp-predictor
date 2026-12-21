@@ -18,6 +18,7 @@ test("tournament image manifest uses existing local assets and complete fallback
     ...Object.values(manifest.tournaments).map((entry) => entry.image)
   ];
   for (const imagePath of imagePaths) {
+    assert.match(imagePath, /^\/images\/tournaments\/(courts|venues)\/[a-z0-9-]+\.webp$/);
     assert.equal(existsSync(resolve(`public${imagePath}`)), true, `missing image asset: ${imagePath}`);
   }
 });
@@ -38,12 +39,16 @@ test("every known event and its future editions resolve the same documented imag
   for (const [eventId, entry] of Object.entries(manifest.tournaments)) {
     assert.match(eventId, /^\d+$/, `edition key must not include a year: ${eventId}`);
     if (entry.isFallback) {
+      assert.equal(entry.credit, undefined);
+      assert.equal(entry.alt, undefined);
       assert.ok(Object.values(manifest.fallbacks).includes(entry.image));
       assert.ok(entry.pendingReason && entry.pendingReason.length > 40, `undocumented fallback: ${eventId}`);
     } else {
       assert.ok(!Object.values(manifest.fallbacks).includes(entry.image), `generic image disguised as specific: ${eventId}`);
       assert.ok(entry.alt && entry.credit?.author && entry.credit.license);
-      assert.equal(new URL(entry.credit.sourceUrl).hostname, "commons.wikimedia.org");
+      const source = new URL(entry.credit.sourceUrl);
+      assert.equal(source.origin, "https://commons.wikimedia.org");
+      assert.ok(source.pathname.startsWith("/wiki/File:"));
     }
   }
 });
@@ -54,7 +59,10 @@ test("different events do not collide, except the documented Davis Cup stage pho
     if (entry.isFallback) continue;
     owners.set(entry.image, [...(owners.get(entry.image) ?? []), eventId]);
   }
-  for (const ids of owners.values()) {
+  for (const [image, ids] of owners) {
+    if (image.startsWith("/images/tournaments/venues/")) {
+      assert.ok(ids.some(id => image === `/images/tournaments/venues/${id}.webp`));
+    }
     if (ids.length > 1) assert.deepEqual(ids.sort(), ["8096", "8097"]);
   }
   assert.notEqual(manifest.tournaments["0311"].image, manifest.tournaments["0540"].image);

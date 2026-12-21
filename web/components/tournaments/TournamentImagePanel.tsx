@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { TournamentImageEntry } from "@/lib/tournaments/tournament-presentation";
+import { tournamentImageState, type TournamentImageEntry } from "@/lib/tournaments/tournament-presentation";
 
 export function TournamentImagePanel({
   src,
   alt,
   fallbackSrc,
-  credit,
+  credit: photoCredit,
   priority = false,
   sizes,
   className = ""
@@ -22,19 +22,21 @@ export function TournamentImagePanel({
   className?: string;
 }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const failed = failedSrc === src;
+  const { src: displaySrc, alt: displayAlt, credit } = tournamentImageState(
+    { src, alt, fallbackSrc, credit: photoCredit }, failedSrc
+  );
   return (
     <div className={`relative isolate overflow-hidden bg-[#050816] ${className}`}>
       <Image
-        src={failed ? fallbackSrc : src}
-        alt={failed ? "Illustration of a tennis court" : alt}
+        src={displaySrc}
+        alt={displayAlt}
         fill
         preload={priority}
-        onError={() => { if (!failed) setFailedSrc(src); }}
+        onError={() => { if (displaySrc !== fallbackSrc) setFailedSrc(src); }}
         sizes={sizes}
         className="object-cover transition-transform duration-500 ease-out motion-reduce:transition-none group-hover:scale-[1.015]"
       />
-      {credit && !failed ? (
+      {credit ? (
         <a
           href={credit.sourceUrl}
           target="_blank"

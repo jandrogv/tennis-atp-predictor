@@ -26,12 +26,12 @@ export function PrivacyNotice() {
   const [wasDismissed, setWasDismissed] = useState(false);
 
   useEffect(() => {
-    const dismissed = readPrivacyNoticePreference(window.localStorage);
+    const dismissed = readPrivacyNoticePreference();
     setWasDismissed(dismissed);
     setIsOpen(!dismissed);
 
     function openSettings() {
-      setWasDismissed(readPrivacyNoticePreference(window.localStorage));
+      setWasDismissed(readPrivacyNoticePreference());
       setIsOpen(true);
     }
 
@@ -40,13 +40,13 @@ export function PrivacyNotice() {
   }, []);
 
   function acknowledgeNotice() {
-    dismissPrivacyNotice(window.localStorage);
+    dismissPrivacyNotice();
     setWasDismissed(true);
     setIsOpen(false);
   }
 
   function resetNotice() {
-    resetPrivacyNotice(window.localStorage);
+    resetPrivacyNotice();
     setWasDismissed(false);
   }
 
@@ -65,8 +65,8 @@ export function PrivacyNotice() {
             Privacy &amp; cookies
           </p>
           <p id="privacy-notice-description" className="mt-1.5 text-sm leading-6 text-slate-600">
-            ATP Insight does not use advertising or analytics cookies. Strictly necessary local storage is used only
-            to remember this privacy preference. Vercel may process technical request data to deliver and secure the
+            ATP Insight does not use advertising or analytics cookies. Local storage remembers only
+            that you dismissed this notice. Vercel may process technical request data to deliver and secure the
             site.
           </p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">

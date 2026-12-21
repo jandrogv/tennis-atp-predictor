@@ -34,8 +34,10 @@ export default function LegalNoticePage() {
       </LegalSection>
 
       <LegalSection title="Intellectual property and third-party material">
-        <p>The ATP Insight name, original interface, project code, documentation and original assets remain subject to their applicable ownership and repository licence terms.</p>
-        <p>Public sports data, player and tournament names, third-party libraries, fonts and referenced services remain the property of their respective owners and are used subject to applicable licences, terms and lawful limitations. No affiliation with or endorsement by the ATP is claimed.</p>
+        <p>Rights in the original interface, code, documentation and branding remain with their respective owners.</p>
+        <p>Third-party material has its own terms. Tournament photos link to their source and credit records.
+          The flag icons come from <a className="font-medium text-lime-800 underline underline-offset-4" href="https://flagpedia.net/download/icons">Flagpedia</a>.
+          The project uses player and tournament names to describe the sporting records. ATP Insight has no official affiliation with the ATP.</p>
       </LegalSection>
 
       <LegalSection title="External links">

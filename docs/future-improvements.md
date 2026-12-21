@@ -20,6 +20,8 @@ This roadmap describes technically meaningful next steps. It is ordered by analy
 
 ## Modeling
 
+The [pre-match research plan](signal-calibration-protocol.md) specifies how to test the following ideas without using the final evaluation period for selection.
+
 - Establish an untouched post-selection lockbox and rolling-origin backtests.
 - Compare time-decay strategies and recency-weighted training.
 - Evaluate ensembles only when they improve both discrimination and calibration.
@@ -44,6 +46,8 @@ This roadmap describes technically meaningful next steps. It is ordered by analy
 - Add lightweight sharing views for player and match comparisons.
 
 ## Engineering
+
+The [release review plan](delivery-checks.md) maps checkout tests, private data checks, recovery and proposed review thresholds to their owners.
 
 - Introduce continuous frontend tests, dependency review and secret scanning.
 - Automate data-contract checks before publication.

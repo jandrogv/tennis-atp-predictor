@@ -146,13 +146,23 @@ export function getTournamentImage(
   const exact = manifest.tournaments[eventId];
   const surface = normalizeSurface(tournament.surface);
   const fallbackImage = manifest.fallbacks[surface];
-  if (exact) return { ...exact, fallbackImage };
+  if (exact && !exact.isFallback) return { ...exact, fallbackImage };
   return {
+    ...(exact?.pendingReason ? { pendingReason: exact.pendingReason } : {}),
     image: fallbackImage,
     fallbackImage,
     isFallback: true,
     sourceReference: `surface-fallback:${surface.toLowerCase()}`
   };
+}
+
+export function tournamentImageState(
+  { src, alt, fallbackSrc, credit }: { src: string; alt: string; fallbackSrc: string; credit?: TournamentImageEntry["credit"] },
+  failedSrc: string | null
+) {
+  return failedSrc === src
+    ? { src: fallbackSrc, alt: "Illustration of a tennis court", credit: undefined }
+    : { src, alt, credit };
 }
 
 export function compareTournaments(a: TournamentDetail, b: TournamentDetail): number {

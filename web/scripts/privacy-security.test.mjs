@@ -24,6 +24,33 @@ test("privacy is essential-only and persists only the versioned notice preferenc
   assert.equal(storage.size, 0);
 });
 
+test("privacy notice tolerates blocked access to storage and failed storage operations", async (t) => {
+  const privacy = await import("../lib/privacy.ts");
+  const deny = () => { throw new DOMException("Storage denied", "SecurityError"); };
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
+  Object.defineProperty(globalThis, "window", {
+    configurable: true, value: Object.defineProperty({}, "localStorage", { get: deny })
+  });
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, "window", previous);
+    else delete globalThis.window;
+  });
+  for (const storage of [undefined, { getItem: deny, setItem: deny, removeItem: deny }]) {
+    assert.equal(privacy.readPrivacyNoticePreference(storage), false);
+    assert.doesNotThrow(() => privacy.dismissPrivacyNotice(storage));
+    assert.doesNotThrow(() => privacy.resetPrivacyNotice(storage));
+  }
+  Object.defineProperty(globalThis, "window", {
+    configurable: true, value: { localStorage: createMemoryStorage() }
+  });
+  privacy.dismissPrivacyNotice();
+  assert.equal(privacy.readPrivacyNoticePreference(), true);
+  privacy.resetPrivacyNotice();
+  assert.equal(privacy.readPrivacyNoticePreference(), false);
+  const notice = await readFile("components/privacy/PrivacyNotice.tsx", "utf8");
+  assert.doesNotMatch(notice, /\blocalStorage\b/);
+});
+
 test("privacy notice and footer expose accessible controls and legal routes", async () => {
   const notice = await readFile("components/privacy/PrivacyNotice.tsx", "utf8");
   const shell = await readFile("components/layout/AppShell.tsx", "utf8");

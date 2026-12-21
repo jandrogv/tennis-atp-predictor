@@ -14,7 +14,7 @@ export default function CookiePage() {
     <LegalPage
       eyebrow="Privacy"
       title="Cookie Policy"
-      intro="ATP Insight currently uses no advertising or analytics cookies. This page records the browser storage and delivery technologies found in the July 2026 technical audit."
+      intro="ATP Insight uses one browser preference for the privacy notice. The application does not set advertising or analytics cookies. This inventory reflects the application code reviewed on December 20, 2026."
     >
       <LegalSection title="Current storage inventory">
         <div className="atp-table-shell mt-4" tabIndex={0} role="region" aria-label="Current storage inventory">
@@ -34,7 +34,7 @@ export default function CookiePage() {
                 <td data-label="Provider" className="px-4 py-4">ATP Insight</td>
                 <td data-label="Purpose" className="px-4 py-4">Remember that the informational privacy notice was dismissed.</td>
                 <td data-label="Duration" className="px-4 py-4">Until reset or browser storage is cleared.</td>
-                <td data-label="Status" className="px-4 py-4">Strictly necessary</td>
+                <td data-label="Status" className="px-4 py-4">Local preference</td>
               </tr>
             </tbody>
           </table>
@@ -49,7 +49,7 @@ export default function CookiePage() {
           <li>IndexedDB: not used.</li>
           <li>Application-managed Cache Storage: not used.</li>
           <li>Service workers or PWA storage: not used.</li>
-          <li>Google Analytics, Google Tag Manager, Vercel Web Analytics and Vercel Speed Insights: not enabled.</li>
+          <li>The application code includes no Google Analytics, Google Tag Manager, Vercel Web Analytics or Vercel Speed Insights integrations.</li>
         </ul>
       </LegalSection>
 
@@ -61,13 +61,14 @@ export default function CookiePage() {
 
       <LegalSection title="Why no consent banner is shown">
         <p>
-          The current notice is informational rather than a consent panel because the application has no optional storage or tracking technology. The single local preference is strictly necessary to remember whether that notice was dismissed. It does not identify users across websites or enable profiling.
+          The notice explains the single local preference. Closing it saves the value <code>dismissed</code> when
+          storage is available. The application does not use this value for cross-site identification or profiling.
         </p>
       </LegalSection>
 
       <LegalSection title="Managing the preference">
         <p>
-          Use <strong>Privacy settings</strong> in the footer to inspect or reset the notice. You can also clear site data through browser settings. Resetting the preference makes the informational notice appear again; it does not affect access to the site.
+          Use <strong>Privacy settings</strong> in the footer to inspect or reset the notice. You can also clear site data through browser settings. If storage is blocked, the site remains available and the notice may reappear on your next visit.
         </p>
         <p>For broader context, read the <Link className="font-medium text-lime-800 underline underline-offset-4" href="/privacy">Privacy Policy</Link>.</p>
       </LegalSection>

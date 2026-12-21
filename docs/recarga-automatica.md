@@ -28,12 +28,59 @@ o **Iniciar recarga mensual**. Se abre una segunda pantalla con la fase, las
 etapas, el tiempo y un resumen visual. El registro técnico está disponible con
 un botón, sin terminal. Abrir la app no inicia la descarga. Consulta [la guía de la app](recarga-app-escritorio.md).
 
-La recarga solo comienza al pulsar Iniciar dentro de la app. Se ha retirado la
-tarea anterior de Windows: no se ejecuta al iniciar sesion ni a una hora fija.
+En la app la recarga comienza al pulsar Iniciar. La antigua tarea de Windows
+está retirada. No se ejecuta al iniciar sesión ni a una hora fija.
 Reinstalar con `scripts/install_refresh.ps1` mantiene este comportamiento manual.
 
-Un bloqueo evita dos recargas simultaneas. El acceso permite actualizar varias
-veces en el mismo dia. Los scripts antiguos no participan en ese bloqueo.
+La aplicación y los lanzadores de consola comparten el bloqueo de la recarga.
+Se puede actualizar varias veces en un mismo día.
+
+## Comandos locales de Windows
+
+Estos comandos requieren la instalación local completa, con la carpeta privada
+`scripts/`, el entorno `.venv` y las dependencias de la web. Desde la raíz en
+PowerShell se puede consultar el modo sin descargar, entrenar ni escribir datos.
+
+```powershell
+.\scripts\refresh_web_data_and_build.ps1 -DryRun
+.\scripts\full_run_and_build_web.ps1 -DryRun
+.\scripts\build_web_only.ps1 -DryRun
+```
+
+El diagnóstico muestra la decisión o las rutas previstas. Omite las comprobaciones
+de ejecución. Quitar `-DryRun` inicia la operación correspondiente.
+
+| Lanzador | Equivalencia en `launch_refresh.ps1` | Efecto de la ejecución real |
+|---|---|---|
+| `refresh_web_data_and_build.ps1` | `-Mode daily` | Diaria con el modelo existente. Actualiza entradas y prepara la entrega local. |
+| `full_run_and_build_web.ps1` | `-Mode monthly` | Mensual con entrenamiento, evaluación y posible sustitución del modelo si las predicciones están habilitadas. |
+| `build_web_only.ps1` | `-Mode build` | Verifica una copia de `web/public/data/` y compila en `data/processed/web-builds/build-…/web/.next/`. |
+
+El tercer comando equivale a `python -m tennis_pipeline.auto_refresh --build-only`
+con el entorno activado y `PYTHONPATH=src`. Conserva cada copia en disco, también
+si falla. Deja intactos los datos, la compilación activa y el estado de la última
+recarga. Si hay una entrega interrumpida, se detiene para revisar el diario.
+
+Los lanzadores resuelven la raíz desde su ubicación y devuelven el código de
+Python. El código 2 puede indicar un bloqueo ocupado o argumentos incorrectos.
+Con el código 3 consulta `prediction_block_reason` en el estado de la recarga.
+Las opciones retiradas de año fijo y publicación automática se rechazan.
+La mensual admite únicamente los ajustes operativos `notebook_legacy`,
+`standard` y `cpu`. Ningún lanzador ejecuta Git ni despliega.
+
+En diaria o mensual, `-SkipScrape` reutiliza las entradas locales y mantiene
+las escrituras posteriores, incluido el posible entrenamiento mensual. El
+lanzador común sin modo requiere `-DryRun` o la opción histórica `-Automatic`.
+Esta última puede elegir una mensual según la antigüedad del modelo.
+
+### Captura independiente
+
+La sintaxis de la etapa es `python -m tennis_pipeline.pipeline scrape --raw-dir "<directorio preparado>"`.
+Añade `--year <año>` para elegir otro calendario. Sin año se usa el de captura.
+Es una operación real con acceso a ATP y escritura en el directorio indicado.
+La etapa independiente queda fuera del bloqueo de la aplicación. La CLI rechaza
+un destino ausente, otro directorio de salida o `--current-year` antes de abrir
+el navegador. Para las pruebas usa un navegador simulado y entradas aisladas.
 
 ## Comparación de opciones
 
@@ -300,10 +347,10 @@ mensual consume más CPU y tarda más; se conserva `standard`, `notebook_legacy`
 
 ## Resultado del análisis del flujo anterior
 
-Los scripts anteriores distinguen `refresh-web` y `full-run`, pero no controlan
-periodicidad ni ejecuciones simultáneas. Además, llaman a `npm run prepare-data` y
-`verify-data`, ausentes en el `package.json` actual. El lanzador nuevo utiliza las
-mismas fases Python y ejecuta directamente los exportadores Node que sí existen.
+Los antiguos lanzadores duplicaban las etapas y llamaban a tareas npm ausentes.
+Ahora delegan en `tennis_pipeline.auto_refresh`. Durante la recarga, el orquestador
+ejecuta `prepare-web-data.mjs` y `verify-web-data.mjs` con Node y reserva
+`npm run build` para la compilación de la copia.
 
 La seleccion incremental distingue `terminado` de `completado`: recupera huecos
 antiguos, reutiliza las ediciones descargadas y conserva resultados cuyas
@@ -375,9 +422,10 @@ los notebooks y los scripts originales permanecen intactos.
 La entrada histórica `data/Test/processed_final/final_dataset.csv` sigue leyéndose
 por compatibilidad. En la primera ejecución se reutilizan el modelo y la evaluación
 existentes como punto de partida. No se hacen commits, push ni despliegues. La web
-publicada en Internet no cambia hasta publicar los nuevos datos. Los exportadores
-actuales escriben por archivos, no de forma transaccional: tras un fallo no publiques
-las salidas parciales; espera a una recarga con estado `success`.
+publicada en Internet no cambia hasta publicar los nuevos datos. La entrega local
+se sustituye tras validar y compilar en una carpeta separada. Revisa el diario
+de entrega y el estado antes de utilizar las salidas. Las descargas y los
+intermedios se guardan por separado y pueden haber avanzado aunque falle la entrega.
 
 ## Mantenimiento
 
@@ -421,10 +469,10 @@ La retirada de la tarea no interrumpe una carga ya iniciada.
 - `src/tennis_pipeline/scraping.py`: recuperación de torneos y errores de salida.
 - `src/tennis_pipeline/refresh_app.py`: selector diario/mensual y registro en vivo.
 - `scripts/launch_refresh_app.pyw`: entrada de escritorio sin terminal.
-- `scripts/launch_refresh.ps1`: entrada de consola conservada para diagnóstico.
+- `scripts/launch_refresh.ps1` centraliza los modos de consola y el diagnóstico.
 - `scripts/install_refresh.ps1`: instalación y retirada de tarea/acceso directo.
-- `web/scripts/prepare-web-data.mjs`: permite indicar el origen de datos mediante
-  `ATP_WEB_SOURCE_DIR`, manteniendo el valor anterior para otros usuarios.
+- `web/scripts/prepare-web-data.mjs` requiere `ATP_WEB_SOURCE_DIR` y
+  `ATP_WEB_TARGET_DIR` explícitos.
 - `tests/test_auto_refresh.py`, `tests/test_auto_refresh_execution.py` y
   `tests/test_scraping_catchup.py`: pruebas de decisiones, ejecución y recuperación.
 - `docs/recarga-automatica.md`: comparación, uso y límites de la automatización.

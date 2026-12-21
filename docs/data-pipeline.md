@@ -29,6 +29,14 @@ Normalization addresses the recurring problems in multi-source sports data:
 
 Identity resolution uses player identifiers whenever available and treats names as descriptive attributes rather than primary keys.
 
+### Offline compatibility check
+
+The local Python test suite creates five small CSV files and one workbook in a temporary directory. They represent a tournament calendar, a pending fixture, two fictional players, three completed matches, independently calculated feature values and a fourth result with serving counts. A dated ranking table is supplied in memory. The test checks the source files again after conversion to detect unintended writes.
+
+The four results include repeat encounters on hard courts and clay. The expected overall head-to-head differences, in winner-first order before each match, are 0, −1, 0 and −1. On the current surface they are 0, 0, −1 and 0. The test reverses the randomized player orientation before comparing the features. Repeated previews of a pending fixture must leave both histories unchanged.
+
+The compatibility reader accepts a legacy `phase` or a captured `round`. An unambiguous winner must match one of the two participants. Missing ranking snapshots stay unknown. Conflicting player identities require catalogue evidence. A reference day before a player's birth cannot supply a valid age. This check is independent of model training and the final evaluation period.
+
 ## Temporal treatment
 
 Sequential features depend on order. Matches are sorted by season, tournament timing and stable within-source order. Historical state is carried forward, while the later evaluation season is kept separate from training history.

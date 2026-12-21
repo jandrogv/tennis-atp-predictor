@@ -75,10 +75,15 @@
       "pendingReason": "La búsqueda de Weissenhof devuelve edificios del barrio y otras pistas; no se ha verificado una foto reutilizable del recinto del BOSS OPEN."
     },
     "0322": {
-      "image": "/images/tournaments/courts/fallback-clay.webp",
-      "isFallback": true,
-      "sourceReference": "project-surface-fallback:clay",
-      "pendingReason": "Las fotos localizadas son del Centre des Evaux o un logotipo, no de la pista del Geneva Open en Parc des Eaux-Vives."
+      "image": "/images/tournaments/venues/0322.webp",
+      "isFallback": false,
+      "sourceReference": "commons:File:Wawrinka Geneva Open 2017.png",
+      "alt": "Clay court and stands at the 2017 Geneva Open in Parc des Eaux-Vives",
+      "credit": {
+        "author": "LHC88",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawrinka_Geneva_Open_2017.png"
+      }
     },
     "0328": {
       "image": "/images/tournaments/venues/0328.webp",
@@ -149,12 +154,12 @@
     "0352": {
       "image": "/images/tournaments/venues/0352.webp",
       "isFallback": false,
-      "sourceReference": "commons:File:Entrée 4 Paris Défense Arena - Nanterre (FR92) - 2022-07-24 - 1.jpg",
-      "alt": "Entrance to Paris La Defense Arena in Nanterre",
+      "sourceReference": "commons:File:Enseignes Naming Plenitude Arena.jpg",
+      "alt": "Exterior of Plenitude Arena in Nanterre, home of the Paris Masters",
       "credit": {
-        "author": "Chabe01",
+        "author": "Solts",
         "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_4_Paris_D%C3%A9fense_Arena_-_Nanterre_(FR92)_-_2022-07-24_-_1.jpg"
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enseignes_Naming_Plenitude_Arena.jpg"
       }
     },
     "0360": {
@@ -175,10 +180,15 @@
       }
     },
     "0403": {
-      "image": "/images/tournaments/courts/fallback-hard.webp",
-      "isFallback": true,
-      "sourceReference": "project-surface-fallback:hard",
-      "pendingReason": "Las imágenes verificadas muestran jugadores, la antigua sede de Crandon Park o el Hard Rock Stadium preparado para fútbol; falta una vista adecuada de la sede actual de tenis."
+      "image": "/images/tournaments/venues/0403.webp",
+      "isFallback": false,
+      "sourceReference": "commons:File:Hard Rock Stadium.jpg",
+      "alt": "Hard Rock Stadium in Miami Gardens at night, photographed in 2017",
+      "credit": {
+        "author": "A.J. Lipp",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium.jpg"
+      }
     },
     "0404": {
       "image": "/images/tournaments/venues/0404.webp",
@@ -313,20 +323,25 @@
       }
     },
     "0440": {
-      "image": "/images/tournaments/courts/fallback-grass.webp",
-      "isFallback": true,
-      "sourceReference": "project-surface-fallback:grass",
-      "pendingReason": "Las fotografías reutilizables localizadas de Autotron muestran jugadores en acción, no una vista adecuada del recinto o de la pista."
+      "image": "/images/tournaments/venues/0440.webp",
+      "isFallback": false,
+      "sourceReference": "commons:File:Demo partij 2026 met Montgomery, Schalken, Van Rijthoven en Middelkoop. .jpg",
+      "alt": "Exhibition match on the grass court at the 2026 Libema Open in Rosmalen",
+      "credit": {
+        "author": "Ellywa",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Demo_partij_2026_met_Montgomery,_Schalken,_Van_Rijthoven_en_Middelkoop._.jpg"
+      }
     },
     "0451": {
       "image": "/images/tournaments/venues/0451.webp",
       "isFallback": false,
-      "sourceReference": "commons:File:Khalifa Tennis and Squash Complex in Lekhwair.jpg",
-      "alt": "Entrance to Khalifa Tennis and Squash Complex in Doha",
+      "sourceReference": "commons:File:Qatar open 2017 SF, Murray vs Berdych1181.jpg",
+      "alt": "Centre court and stands during the 2017 Qatar Open semifinal in Doha",
       "credit": {
-        "author": "kaartcam @ Mapillary.com",
+        "author": "Preacher lad",
         "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khalifa_Tennis_and_Squash_Complex_in_Lekhwair.jpg"
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qatar_open_2017_SF,_Murray_vs_Berdych1181.jpg"
       }
     },
     "0495": {
@@ -369,10 +384,15 @@
       }
     },
     "0506": {
-      "image": "/images/tournaments/courts/fallback-clay.webp",
-      "isFallback": true,
-      "sourceReference": "project-surface-fallback:clay",
-      "pendingReason": "Las fuentes verificadas muestran el club histórico en blanco y negro o los Juegos de la Juventud de 2018; falta una vista actual adecuada del Argentina Open."
+      "image": "/images/tournaments/venues/0506.webp",
+      "isFallback": false,
+      "sourceReference": "commons:File:Argentina Open 2025.jpg",
+      "alt": "Aerial view of the Buenos Aires Lawn Tennis Club during the 2025 Argentina Open",
+      "credit": {
+        "author": "OMAR.ERRE",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Argentina_Open_2025.jpg"
+      }
     },
     "0520": {
       "image": "/images/tournaments/venues/0520.webp",
@@ -430,15 +450,10 @@
       }
     },
     "0717": {
-      "image": "/images/tournaments/venues/0717.webp",
-      "isFallback": false,
-      "sourceReference": "commons:File:River Oaks Country Club.jpg",
-      "alt": "River Oaks Country Club, home of the Houston clay court championship",
-      "credit": {
-        "author": "Itsmejames",
-        "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:River_Oaks_Country_Club.jpg"
-      }
+      "image": "/images/tournaments/courts/fallback-clay.webp",
+      "isFallback": true,
+      "sourceReference": "project-surface-fallback:clay",
+      "pendingReason": "La foto del River Oaks Country Club muestra la casa club. Falta una vista comprobada del estadio de tenis de Houston."
     },
     "0741": {
       "image": "/images/tournaments/venues/0741.webp",
@@ -563,7 +578,7 @@
       "image": "/images/tournaments/courts/fallback-hard.webp",
       "isFallback": true,
       "sourceReference": "project-surface-fallback:hard",
-      "pendingReason": "No se ha verificado una fotografía adecuada de la pista de los Next Gen Finals en Jeddah; no se utilizarán imágenes de la antigua sede de Milan ni del estadio de fútbol de King Abdullah Sports City."
+      "pendingReason": "La sede de 2026 es el PalaCalafiore de Reggio Calabria. Las fotos localizadas muestran baloncesto, no la pista de los Next Gen Finals."
     },
     "8096": {
       "image": "/images/tournaments/venues/8097.webp",
@@ -591,7 +606,7 @@
       "image": "/images/tournaments/courts/fallback-hard.webp",
       "isFallback": true,
       "sourceReference": "project-surface-fallback:hard",
-      "pendingReason": "La foto de las finales de Copa Davis en Bolonia sigue pendiente de verificar para su redistribución."
+      "pendingReason": "Las vistas localizadas de BolognaFiere muestran otras ferias, sin identificar la pista de la fase final de la Copa Davis."
     },
     "8994": {
       "image": "/images/tournaments/courts/fallback-grass.webp",
