@@ -48,7 +48,7 @@ El libro conserva `stats_status` con los valores `pending`, `available`, `unavai
 - Un enlace estadístico sin marcador no demuestra que se haya jugado el partido. El registro privado de W/O verificados exige la edición, el código del partido, ambos jugadores en orden y la fuente. Ante un resultado incompatible se detiene la captura.
 - Si ATP añade `RET` a los mismos parciales, la preparación conserva la URL publicada cuando coinciden la edición, la ronda, la superficie, los jugadores, el ganador y la posición oficial. Un cambio de parciales o una identificación ambigua sigue bloqueando la sustitución.
 
-- El calendario se lee una vez. Se conserva el nombre recibido, el de ficha, los alias y el Excel anterior por código y temporada. Las ediciones nuevas sin resultados pueden estar programadas. Se conservan las ausentes de la consulta. Una ficha nueva, modificada, incompleta o pendiente puede volver a consultarse, como máximo una vez en 24 horas tras la última comprobación. Se mantienen los campos útiles ya conocidos.
+- El calendario se lee una vez. En diciembre, si se consulta el año en curso, también se admiten ediciones de la temporada siguiente presentes en esa página que empiecen dentro del horizonte de siete días de la agenda. Sigue siendo obligatorio encontrar la temporada solicitada. Se conserva el nombre recibido, el de ficha, los alias y el Excel anterior por código y temporada. Se conservan las ediciones ausentes de la consulta. Una ficha nueva, modificada, incompleta o pendiente puede volver a consultarse, como máximo una vez en 24 horas tras la última comprobación. Se mantienen los campos útiles ya conocidos.
 - Las ventanas siguen siendo de tres días para resultados y siete para cuadros pendientes. Se excluyen resultados, retiradas, bajas, directos, W/O y pases libres antes de abrir un H2H. Un cruce incierto en la lista de resultados no pasa a la agenda únicamente por carecer de enlace de estadísticas. Las abreviaturas del cuadro se contrastan con el nombre del enlace de perfil. Se excluyen cabezas de serie del nombre, plazas por asignar y resultados ya guardados aunque falten en la página actual.
 - En una competición por equipos ya cerrada (estado 1 o 2 y fecha final pasada) sin superficie común, el evento `surface_by_match` confirma que cada partido guardado tiene pista conocida y hay al menos dos superficies distintas. No hace falta consultar la ficha solo por ese campo. Si se consulta por otro cambio, una única sede no sustituye las pistas por partido. Los torneos abiertos y las ediciones con evidencia insuficiente mantienen la validación habitual.
 - La lectura del CSV anual en captura conserva la precisión de los números guardados para evitar que un cambio en el último decimal provoque otra escritura con las mismas entradas.
@@ -57,7 +57,8 @@ El libro conserva `stats_status` con los valores `pending`, `available`, `unavai
 - En los eventos de página, `browser_open` y `navigation` miden apertura y navegación. `pause_seconds` suma las pausas obligatorias dentro de la página. `selector_seconds` mide la espera del selector y `wait_status` registra si se encontró, se agotó el plazo o hubo un error. En cada intento de estadísticas, `pre_request_pause_seconds` mide la pausa anterior a la visita. El tiempo `elapsed` del intento incluye esa pausa y la página. No sumar los intervalos a ese total. El evento del libro mide `write_seconds` por edición.
 - Las fichas sin mediciones admiten hasta tres intentos por ventana. Solo tres respuestas explícitamente vacías y un resultado confirmado establecen ausencia. Una final parcial con enlace se revisa como máximo una vez cada 24 horas y tres veces en total, contando la captura inicial. Una respuesta menos informativa conserva la medición anterior. Las discrepancias de identidad o conteos requieren revisión.
 - Cada intento terminado se escribe en `data/processed/refresh/capture/statistics/`. Se valida el Excel temporal con el ranking antes de reemplazarlo y se archiva el diario aplicado. Una interrupción permite continuar desde las líneas completas y se preserva el fragmento truncado. Una entrada que no encaje con el partido bloquea la mezcla. Catálogo, anuales y agenda se validan en temporales. Cada sustitución es individual. El conjunto de las fuentes no constituye una transacción.
-- El estado de la agenda bajo `data/processed/refresh/capture/` solo se confirma tras guardar y calcular la huella de `atp_matches_test.csv`. Si la captura falla, queda interrumpida o cambia la huella, la preparación se detiene incluso con `--skip-scrape`. Una agenda vacía confirmada permite entregar los resultados sin predicciones ni entrenamiento. Las copias anteriores sin diario siguen siendo legibles.
+- La agenda bajo `data/processed/refresh/capture/` se confirma tras guardar y calcular la huella de `atp_matches_test.csv`. Una descarga nueva exige confirmación durante el propio intento. Se comprueban la fase, el estado, la huella, la cabecera, el recuento y los dos participantes de cada cruce. Una incoherencia bloquea la preparación incluso con `--skip-scrape`. Una agenda vacía confirmada permite entregar los resultados sin predicciones ni entrenamiento. Las copias anteriores sin diario siguen siendo legibles.
+- Antes de compilar se cotejan las posiciones de la agenda con las variables, la inferencia, las tarjetas y los detalles. Se comprueban los rivales y su orden, la edición, la fecha de referencia, la ronda, la superficie, el ganador previsto, las probabilidades y las señales publicadas. El manifiesto de inferencia vincula las variables y las predicciones mediante sus huellas. Se vuelve a comprobar la procedencia tras compilar. Consulta el [diagnóstico de la entrega](recarga-automatica.md#comprobar-la-vuelta-de-las-predicciones).
 - Ante una interrupción conserva el diario y la última versión de los archivos. Revisa el registro, la identidad de la edición y la causa del fallo antes de la siguiente ejecución manual autorizada. No fuerces el cierre editando los estados. Las pruebas deben usar carpetas aisladas, material guardado y dobles de navegador.
 
 ### Recuperación desde la aplicación
@@ -71,11 +72,12 @@ Al pulsar **Diaria**, el actualizador comprueba los archivos locales de preparac
 
 ## Lista de torneos de la web
 
-Se publica una edición por evento: la actual cuando tiene resultados y, hasta
-entonces, la del año anterior. La correspondencia usa el ID ATP, por lo que un
-cambio de patrocinador o nombre no deja dos copias. Si el evento es nuevo y no tiene
-edición anterior, puede figurar como próximo. Los eventos del año anterior que
-todavía no han vuelto a celebrarse permanecen visibles.
+Se conserva el último cuadro jugado hasta que la nueva edición tenga resultados.
+Si hay pronósticos, también aparece la edición a la que pertenecen. Para incluir
+una edición de la temporada siguiente deben coincidir su ID en el catálogo oficial
+y en los pronósticos. La partición de estadísticas sigue al último anual con
+resultados. Una edición nueva sin predecesora puede figurar como próxima.
+La correspondencia por código ATP evita duplicados por cambios de patrocinador.
 
 La temporada prevalece sobre la fecha de inicio: una United Cup de enero puede
 comenzar en diciembre del año anterior. Las eliminatorias individuales históricas

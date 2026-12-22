@@ -124,6 +124,33 @@ Cada cambio de nombre es atómico. El conjunto usa un diario y puede haber un in
 
 Este mecanismo abarca los cuatro destinos indicados. El progreso de captura, las variables, los modelos, la evaluación y las predicciones privadas tienen su propio ciclo. No equivale a una copia general del proyecto ni publica datos en Internet.
 
+### Comprobar la vuelta de las predicciones
+
+Desde la raíz, el siguiente diagnóstico local lee el último intento. No inicia una recarga, abre el navegador, carga el modelo ni recupera archivos.
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -B -m tennis_pipeline.refresh_audit
+~~~
+
+El estado y el evento de fin identifican la entrega mediante `delivery_id`. El valor `capture_mode` distingue una consulta nueva (`fresh`), la recuperación de una captura reciente (`resumed`) y la omisión de descarga (`skipped`). El diagnóstico contrasta el registro, el diario de agenda, los tiempos, los manifiestos privados y las huellas de los cuatro destinos. Conserva los archivos privados hasta terminar la comprobación.
+
+| Código del diagnóstico | Interpretación |
+|---|---|
+| 0 · `confirmed` | Diaria con descarga nueva, agenda no vacía, inferencia acreditada y todas las tarjetas vigentes según el día UTC. La cobertura confirma cero W/O aptos. |
+| 3 · `pending` | Falta evidencia de una jornada real con predicciones. Consulta `pending_reasons`. Puede haber datos válidos en una entrega anterior, reanudada, simulada o con predicciones ya caducadas. |
+| 1 · `invalid` | Intento fallido o pruebas incompletas o incompatibles. Conserva el registro y revisa la causa antes de otra ejecución. |
+
+Estos códigos describen la comprobación posterior. La recarga conserva su propio código de salida. `scheduled` cuenta los cruces confirmados y `visible_utc` aplica el fin de cada edición a las tarjetas de la entrega. La vigencia local no acredita la hora de juego, la precisión del modelo ni el estado de un despliegue remoto.
+
+Si hubo descarga nueva, `statistics_repeated` cuenta intentos con ordinal mayor que uno, incluidos los que continúan un diario anterior. `statistics_retries_in_run` solo cuenta consultas adicionales al mismo partido dentro de la descarga. Las pausas, la navegación y la espera de selector están incluidas en la duración total. `incomplete_timings` indica mediciones incompletas y `null` señala la ausencia de mediciones para un intervalo.
+
+El bloque `continuity` compara las tarjetas actuales con las de la entrega inmediatamente anterior. Para usar la copia anterior, su huella debe coincidir con la registrada antes del intercambio. Si el estado es `compared`, contrasta `previous_cards` y `current_cards` con `compared`, que cuenta solo los cruces identificados de forma única en ambas entregas. `ambiguous` cuenta los grupos comunes con más de una ficha en alguna de ellas. Con cero cruces comparables no se puede concluir que las fichas sigan iguales.
+
+La comparación usa edición, ronda, superficie y pareja de jugadores en cualquier orden. `order_changes` indica cuántas parejas invirtieron el orden, `url_changes` cuántas cambiaron de enlace y `reassigned_urls` cuántos enlaces anteriores apuntan ahora a otro cruce. `favorite_changes` cuenta cambios de ganador pronosticado. `probability_changes` y `max_delta_pp` se refieren al mismo jugador en ambas fichas. La diferencia máxima se expresa en puntos porcentuales. Revisa las variables de entrada y el modelo antes de atribuir un cambio al orden.
+
+`not_applicable` indica que la entrega actual carece de tarjetas. `no_previous` indica que se registró la ausencia de datos previos, `unverified` que la ruta o la huella no concuerda y `unavailable` que faltan evidencias legibles para la comparación. Este bloque es informativo y no modifica los códigos de salida.
+
 ### Datos actualizados sin partidos próximos
 
 Cuando ATP confirma una agenda vacía, la diaria conserva el modelo y actualiza resultados, rankings y web. El registro indica `success_with_warnings` y el proceso devuelve el código 3. La fecha de la entrega se guarda en `last_data_success`. La fecha de la última ejecución con predicciones puede ser anterior. Consulta `prediction_block_reason` antes de interpretar el aviso. Una agenda vacía por sí sola no requiere entrenar.
