@@ -7,7 +7,9 @@ export const STATIC_SITEMAP_ROUTES = [
   "/compare",
   "/rankings/atp",
   "/rankings/elo",
+  "/rankings/form",
   "/tournaments",
+  "/tournaments/archive",
   "/model",
   "/feature-importance",
   "/about-project"

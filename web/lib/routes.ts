@@ -4,6 +4,7 @@ export const routes = [
   { href: "/players", label: "Players" },
   { href: "/rankings/elo", label: "Elo Rankings" },
   { href: "/rankings/atp", label: "ATP Rankings" },
+  { href: "/rankings/form", label: "Form Rankings" },
   { href: "/tournaments", label: "Tournaments" },
   { href: "/model", label: "Model Performance" },
   { href: "/feature-importance", label: "Feature Importance" }
@@ -33,6 +34,15 @@ export function resolvePlayerProfile<T extends ProfileIdentity>(
   if (direct) return direct;
   const matches = profiles.filter(row => isProfilePlayer(row, id));
   return matches.length === 1 ? matches[0] : undefined;
+}
+
+// Older ranking weeks can include players who no longer have a profile.
+// Send only the linkable ranking IDs to the board, never the whole directory.
+export function rankingProfileIds(rankings: ProfileIdentity[], profiles: ProfileIdentity[]): string[] {
+  const direct = new Set(profiles.map(profile => normalizePlayerId(profile.player_id)));
+  const aliases = profiles.filter(profile => profile.profile_aliases);
+  const ids = new Set(rankings.map(row => normalizePlayerId(row.player_id)));
+  return Array.from(ids).filter(id => /^\d+$/.test(id) && (direct.has(id) || resolvePlayerProfile(aliases, id)));
 }
 
 export function getPredictionDetailPath(matchId: string | number): string {

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataValue, NumericValue } from "@/components/ui/data-value";
 import { EloEvolutionCharts } from "@/components/players/EloEvolutionCharts";
+import { profileEloSeries } from "@/lib/players/elo-series";
 import { RecentFormStrip } from "@/components/players/RecentFormStrip";
 import type {
   MatchCard,
@@ -150,7 +151,7 @@ export function PlayerProfileView({
         </Card>
       </section>
 
-      <EloEvolutionCharts eloHistory={eloHistory} surfaceEloHistory={surfaceEloHistory} />
+      <EloEvolutionCharts {...profileEloSeries(eloHistory, surfaceEloHistory)} />
 
       <section className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[1.15fr_0.85fr]">
         <Card>
@@ -182,7 +183,7 @@ export function PlayerProfileView({
                           <td className="whitespace-nowrap px-3 py-3 tabular-nums text-slate-600">{formatDate(match.match_date)}</td>
                           <td className="whitespace-nowrap px-3 py-3">
                             {opponent.href ? (
-                              <Link href={opponent.href} className="inline-flex min-h-11 items-center font-semibold text-slate-950 transition hover:text-court-grass xl:min-h-0">
+                              <Link prefetch={false} href={opponent.href} className="inline-flex min-h-11 items-center font-semibold text-slate-950 transition hover:text-court-grass xl:min-h-0">
                                 {opponent.label}
                               </Link>
                             ) : (
@@ -396,7 +397,7 @@ function UpcomingPredictionCard({ match, profile }: { match: MatchCard; profile:
             <p className="mt-2 text-lg font-semibold text-slate-950">
               vs{" "}
               {formatNullable(opponentId) !== "n/a" ? (
-                <Link href={getPlayerProfilePath(opponentId)} className="inline-flex min-h-11 items-center transition hover:text-court-grass xl:min-h-0">
+                <Link prefetch={false} href={getPlayerProfilePath(opponentId)} className="inline-flex min-h-11 items-center transition hover:text-court-grass xl:min-h-0">
                   {formatNullable(opponentName)}
                 </Link>
               ) : (

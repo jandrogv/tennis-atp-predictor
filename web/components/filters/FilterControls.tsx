@@ -24,6 +24,32 @@ export function FilterSearch({
   label: string;
   className?: string;
 }) {
+  // Keep typing responsive without updating browser history on every keystroke.
+  // WebKit can reject rapid replaceState calls during successive searches.
+  const [draft, setDraft] = useState(value);
+  const lastChange = useRef(-Infinity);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    setDraft(value);
+    return () => window.clearTimeout(timer.current);
+  }, [value]);
+
+  function commit(next: string) {
+    window.clearTimeout(timer.current);
+    if (next === value) return;
+    lastChange.current = performance.now();
+    onChange(next);
+  }
+
+  function edit(next: string) {
+    setDraft(next);
+    window.clearTimeout(timer.current);
+    const remaining = 300 - (performance.now() - lastChange.current);
+    if (!next || remaining <= 0) commit(next);
+    else timer.current = window.setTimeout(() => commit(next), remaining);
+  }
+
   return (
     <label className={cn("block", className)}>
       <span className="atp-filter-label">{label}</span>
@@ -31,8 +57,12 @@ export function FilterSearch({
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         <input
           type="search"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
+          value={draft}
+          onChange={event => edit(event.target.value)}
+          onBlur={event => commit(event.currentTarget.value)}
+          onKeyDown={event => {
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) commit(event.currentTarget.value);
+          }}
           placeholder={placeholder}
           className="h-11 w-full control-surface pl-9"
         />
@@ -99,6 +129,13 @@ export function FilterMenu<T extends string>({
 
   return (
     <div ref={rootRef}
+      onMouseDown={event => {
+        // WebKit can move focus to <main> before a button click. Keep the
+        // list open until the option, trigger or "Show more" handles it.
+        if (open && event.button === 0 && event.target instanceof Element && event.target.closest("button")) {
+          event.preventDefault();
+        }
+      }}
       onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -154,7 +191,9 @@ export function FilterMenu<T extends string>({
             <input ref={search} type="search" aria-label={`Search ${label}`} placeholder="Type to search"
               className="control-surface h-11 w-full px-3 text-base" value={term}
               onChange={event => { setTerm(event.target.value); setLimit(50); }} />
-            <p role="status" className="px-2 pt-1 text-xs text-slate-600">{matches.length ? `${matches.length} options` : "No results. Try another name."}</p>
+            <p role="status" className="px-2 pt-1 text-xs text-slate-600">
+              {matches.length ? `${matches.length} ${matches.length === 1 ? "option" : "options"}` : "No results. Try another name."}
+            </p>
           </div>}
           <div id={listId} role="listbox" aria-label={label}>
           {matches.slice(0, limit).map((option) => {

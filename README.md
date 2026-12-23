@@ -34,7 +34,14 @@ The project is built around a practical question: how can a tennis prediction co
 
 In the view captured on 15 December 2026, **Jannik Sinner led overall** by 119.5 Elo points, while **Carlos Alcaraz led on clay** by 34.4. Switch from **Clay** to **Hard** in the app to see how the comparison changes.
 
-*The horizontal axes follow match order. Equal positions on the two lines can represent different dates.*
+*The current charts align each player's latest published rating at the right. Earlier points follow the order of the saved readings. They can represent different dates and intervals.*
+
+Choose **Last 10**, **Last 30** or **Full history** to inspect the ratings behind each line. **Save comparison** keeps a selection on this device. **Copy link** shares the players, surface and range. Both reopen with the latest published data.
+
+## Explore results
+
+- [Form rankings](https://atpinsight-two.vercel.app/rankings/form) compare wins over 5, 10 or 30 scored main-draw matches in the published season. Choose a surface or open a player’s latest event.
+- [Edition archive](https://atpinsight-two.vercel.app/tournaments/archive) lists the available seasons, final scores and tournament draws. Open **Paths** in a draw to see each opponent and how many matches have a recorded ATP rank.
 
 ## Inside a match prediction
 
@@ -47,7 +54,7 @@ Surface ratings are one part of a match preview. Open a match to see the estimat
 
 ### Player profiles and comparison
 
-Player pages bring together ranking position, Elo by surface, recent results and historical context. Comparison views make differences between two players easy to scan.
+Player pages bring together ranking position, Elo by surface, recent results and historical context. The comparison view supports up to three active players.
 
 ![ATP Insight player detail](docs/assets/screenshots/Player_Detail.png)
 

@@ -2,7 +2,7 @@
 
 import { useQueryValue } from "@/components/filters/useQueryValue";
 import { searchKey } from "@/lib/data/search";
-import { useRankingPage } from "./RankingPages";
+import { useTablePage } from "@/components/filters/useTablePage";
 import Link from "next/link";
 import { unpackRows, type ColumnRows } from "@/lib/data/columns";
 import { useMemo } from "react";
@@ -59,7 +59,7 @@ export function EloRankingsBoard({ data }: { data: ColumnRows<PlayerRanking> }) 
     return filtered.slice(0, limit);
   }, [config, populationMode, query, rankings, sortDirection, sortKey, topN]);
 
-  const { items, controls, range } = useRankingPage(rows);
+  const { items, controls, range } = useTablePage(rows);
 
   return (
     <div className="space-y-6">

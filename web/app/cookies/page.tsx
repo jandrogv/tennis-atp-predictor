@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
 import { PRIVACY_NOTICE_STORAGE_KEY } from "@/lib/privacy";
+import { COMPARISON_STORAGE_KEY, MAX_SAVED_COMPARISONS } from "@/lib/players/comparisons";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -14,7 +15,8 @@ export default function CookiePage() {
     <LegalPage
       eyebrow="Privacy"
       title="Cookie Policy"
-      intro="ATP Insight uses one browser preference for the privacy notice. The application does not set advertising or analytics cookies. This inventory reflects the application code reviewed on December 20, 2026."
+      updated="December 22, 2026"
+      intro="ATP Insight uses browser storage for the privacy notice and comparisons you choose to save. The application does not set advertising or analytics cookies."
     >
       <LegalSection title="Current storage inventory">
         <div className="atp-table-shell mt-4" tabIndex={0} role="region" aria-label="Current storage inventory">
@@ -35,6 +37,13 @@ export default function CookiePage() {
                 <td data-label="Purpose" className="px-4 py-4">Remember that the informational privacy notice was dismissed.</td>
                 <td data-label="Duration" className="px-4 py-4">Until reset or browser storage is cleared.</td>
                 <td data-label="Status" className="px-4 py-4">Local preference</td>
+              </tr>
+              <tr>
+                <td data-label="Technology" className="px-4 py-4 font-mono text-xs">localStorage: {COMPARISON_STORAGE_KEY}</td>
+                <td data-label="Provider" className="px-4 py-4">ATP Insight</td>
+                <td data-label="Purpose" className="px-4 py-4">Reopen up to {MAX_SAVED_COMPARISONS} player selections with their surface and chart range.</td>
+                <td data-label="Duration" className="px-4 py-4">Until removed or site data is cleared.</td>
+                <td data-label="Status" className="px-4 py-4">On request</td>
               </tr>
             </tbody>
           </table>
@@ -59,14 +68,17 @@ export default function CookiePage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Why no consent banner is shown">
+      <LegalSection title="How storage works">
         <p>
-          The notice explains the single local preference. Closing it saves the value <code>dismissed</code> when
-          storage is available. The application does not use this value for cross-site identification or profiling.
+          Closing the notice saves the value <code>dismissed</code> when storage is available.
+          The list of comparisons is created only when you choose Save comparison.
+          The application does not use either entry for cross-site identification or profiling.
         </p>
       </LegalSection>
 
-      <LegalSection title="Managing the preference">
+      <LegalSection title="Managing site data">
+        <p>Remove individual selections under Saved comparisons on the <Link className="underline" href="/compare">Compare</Link> page.
+          You can still copy links if saving is unavailable.</p>
         <p>
           Use <strong>Privacy settings</strong> in the footer to inspect or reset the notice. You can also clear site data through browser settings. If storage is blocked, the site remains available and the notice may reappear on your next visit.
         </p>

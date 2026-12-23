@@ -3,9 +3,9 @@
 import { unpackRows, type ColumnRows } from "@/lib/data/columns";
 import { useQueryValue } from "@/components/filters/useQueryValue";
 import { searchKey } from "@/lib/data/search";
-import { useRankingPage } from "./RankingPages";
+import { useTablePage } from "@/components/filters/useTablePage";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { DataValue, NumericValue } from "@/components/ui/data-value";
@@ -17,45 +17,66 @@ import { SearchInput, TopNSelect, type TopNValue } from "@/components/rankings/R
 import { RankingMovement, SignedDelta } from "@/components/rankings/RankingMovement";
 import { FilterChip, FilterMenu, FilterSummary } from "@/components/filters";
 import { parseCsv } from "@/lib/data/csv-parser";
+import { checkedRankingSnapshot } from "@/lib/data/ranking-snapshot";
 
 type SortKey = "atp_rank" | "rank_change" | "player" | "country" | "age" | "points" | "points_change";
 
 export function AtpRankingsBoard({
   data,
-  rankingDates,
+  profileIds,
+  weekSizes,
   initialDate
 }: {
   data: ColumnRows<AtpRankingTableRow>;
-  rankingDates: string[];
+  profileIds: string[];
+  weekSizes: Record<string, number>;
   initialDate: string;
 }) {
-  const initialRankings = useMemo(() => unpackRows(data), [data]);
+  const rankingDates = useMemo(() => Object.keys(weekSizes), [weekSizes]);
+  const profiles = useMemo(() => new Set(profileIds), [profileIds]);
   const [query, setQuery] = useQueryValue<string>("q", "", undefined, true);
   const [topN, setTopN] = useQueryValue<TopNValue>("rows", "25", ["10", "25", "50", "all"], true);
   const [sortKey, setSortKey] = useQueryValue<SortKey>("sort", "atp_rank", ["atp_rank", "rank_change", "player", "country", "age", "points", "points_change"], true);
   const [sortDirection, setSortDirection] = useQueryValue<"asc" | "desc">("order", "asc", ["asc", "desc"], true);
   const [selectedDate, setSelectedDate] = useQueryValue<string>("date", initialDate, rankingDates, true);
-  const [rankings, setRankings] = useState(initialRankings);
-  const [loadingDate, setLoadingDate] = useState<string | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const cacheRef = useRef(new Map<string, AtpRankingTableRow[]>([[initialDate, initialRankings]]));
-  const requestRef = useRef<AbortController | null>(null);
+  // Select during render so the previous week's rows never appear under a new date.
+  const [weeks, setWeeks] = useState(() => new Map([[initialDate, unpackRows(data)]]));
+  const [failedDate, setFailedDate] = useState<string | null>(null);
+  const rankings = weeks.get(selectedDate);
+  const expectedRows = weekSizes[selectedDate];
+  const loadError = failedDate === selectedDate;
+  const loading = !rankings && !loadError;
 
   useEffect(() => {
-    loadDate(selectedDate);
-    return () => requestRef.current?.abort();
-  }, [selectedDate]);
+    if (!loading) return;
+    const controller = new AbortController();
+    fetch(`/data/atp-rankings/${encodeURIComponent(selectedDate)}.csv`, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`Ranking snapshot returned ${response.status}`);
+        return response.text();
+      })
+      .then(text => {
+        if (controller.signal.aborted) return;
+        const loaded = checkedRankingSnapshot(parseCsv(text) as AtpRankingTableRow[], selectedDate, expectedRows);
+        setWeeks(current => new Map(current).set(selectedDate, loaded));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailedDate(selectedDate);
+      });
+    return () => controller.abort();
+  }, [selectedDate, expectedRows, loading]);
 
   const rows = useMemo(() => {
+    if (!rankings) return [];
     const normalizedQuery = searchKey(query);
     const filtered = deduplicateByPlayerAndDate(rankings)
       .filter((player) => !normalizedQuery || searchKey(player.player_name).includes(normalizedQuery) || player.player_id?.includes(normalizedQuery))
       .sort((a, b) => compareRankings(a, b, sortKey, sortDirection));
     const limit = topN === "all" ? filtered.length : Number(topN);
     return filtered.slice(0, limit);
-  }, [query, rankings, selectedDate, sortDirection, sortKey, topN]);
+  }, [query, rankings, sortDirection, sortKey, topN]);
 
-  const { items, controls, range } = useRankingPage(rows);
+  const { items, controls, range } = useTablePage(rows);
 
   return (
     <div className="space-y-6">
@@ -72,22 +93,23 @@ export function AtpRankingsBoard({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-          <FilterSummary>
-            Showing <strong className="text-slate-950">{range}</strong> players
-          </FilterSummary>
+          {rankings && <FilterSummary>
+            Showing <strong className="text-slate-950">{range}</strong> {range === 1 ? "player" : "players"}
+          </FilterSummary>}
           <FilterChip>{formatDate(selectedDate)}</FilterChip>
         </div>
       </section>
 
-      {loadingDate ? (
-        <div className="atp-table-shell px-6 py-12 text-center" role="status" aria-live="polite">
+      {loading ? (
+        <div className="atp-table-shell px-6 py-12 text-center" role="status" aria-live="polite" aria-busy="true">
           <p className="text-sm font-semibold text-slate-900">Loading ranking snapshot</p>
-          <p className="mt-2 text-sm text-slate-500">Fetching {formatDate(loadingDate)} only when requested.</p>
+          <p className="mt-2 text-sm text-slate-500">Fetching the rankings for {formatDate(selectedDate)}.</p>
         </div>
       ) : rows.length > 0 ? (
         <div className="atp-table-shell">
           <div id="ranking-table" className="overflow-x-auto scroll-mt-24" tabIndex={0} role="region" aria-label="Rankings">
             <table className="atp-table atp-rankings">
+              <caption className="sr-only">ATP rankings for {formatDate(selectedDate)}</caption>
               <thead className="text-left">
                 <tr>
                   <SortableHeader label="Rank" sortKey="atp_rank" active={sortKey} direction={sortDirection} onSort={handleSort} align="center" />
@@ -124,7 +146,7 @@ export function AtpRankingsBoard({
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
                         <div>
-                          {hasValue(player.player_id) ? (
+                          {profiles.has(normalizePlayerId(player.player_id)) ? (
                             <Link
                               prefetch={false}
                               href={getPlayerProfilePath(player.player_id)}
@@ -162,11 +184,11 @@ export function AtpRankingsBoard({
         </div>
       ) : (
         <div className="text-center" role="status">
-        <EmptyState
-          title={loadError ? "Could not load this ranking snapshot" : "No ATP ranking rows found"}
-          description={loadError ?? "Try another ranking date, player search or Top N value."}
-        />
-        {loadError && <button className="mt-3 min-h-11 rounded-lg border bg-white px-5 font-semibold" onClick={() => loadDate(selectedDate)}>Retry</button>}
+          <EmptyState
+            title={loadError ? "Could not load this ranking snapshot" : "No ATP ranking rows found"}
+            description={loadError ? "The selected week could not be verified. Retry or choose another date." : "Try another ranking date, player search or Top N value."}
+          />
+          {loadError && <button className="mt-3 min-h-11 rounded-lg border bg-white px-5 font-semibold" onClick={() => setFailedDate(null)}>Retry</button>}
         </div>
       )}
     </div>
@@ -179,45 +201,6 @@ export function AtpRankingsBoard({
     }
     setSortKey(nextSortKey);
     setSortDirection("asc");
-  }
-
-  function loadDate(nextDate: string) {
-    setLoadError(null);
-    const cached = cacheRef.current.get(nextDate);
-    if (cached) {
-      requestRef.current?.abort();
-      setLoadingDate(null);
-      setRankings(cached);
-      return;
-    }
-
-    requestRef.current?.abort();
-    const controller = new AbortController();
-    requestRef.current = controller;
-    setLoadingDate(nextDate);
-    setRankings([]);
-
-    fetch(`/data/atp-rankings/${encodeURIComponent(nextDate)}.csv`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Ranking snapshot returned ${response.status}`);
-        return response.text();
-      })
-      .then((text) => {
-        if (controller.signal.aborted) return;
-        const loaded = parseCsv(text) as AtpRankingTableRow[];
-        cacheRef.current.set(nextDate, loaded);
-        setRankings(loaded);
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return;
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setLoadError("The selected date could not be loaded. Choose another ranking snapshot and try again.");
-      })
-      .finally(() => {
-        if (requestRef.current === controller) {
-          setLoadingDate(null);
-        }
-      });
   }
 }
 

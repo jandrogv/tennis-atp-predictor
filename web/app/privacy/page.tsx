@@ -14,6 +14,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Privacy"
       title="Privacy Policy"
+      updated="December 22, 2026"
       intro="This policy describes the limited personal-data processing associated with ATP Insight, a personal and non-commercial tennis data and machine-learning portfolio."
     >
       <LegalSection title="Operator and contact">
@@ -45,6 +46,15 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
+      <LegalSection title="Player comparisons">
+        <p>
+          When you choose Save comparison, this browser stores the selected public player IDs, surface and
+          chart range. You can remove individual entries on the <Link className="underline" href="/compare">Compare</Link> page.
+          Saved lists stay in your browser. Copying a link puts one selection in a URL that anyone with the link
+          can open. Opening it includes that selection in the request to the site.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Purposes and proposed legal bases">
         <ul className="list-disc space-y-2 pl-5">
           <li>Delivering the website and its public content: legitimate interests in publishing and operating the portfolio.</li>
@@ -69,7 +79,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Retention">
         <p>
-          The local privacy-notice preference remains in the browser until it is reset or browser storage is cleared. Vercel controls retention of its infrastructure and security logs under its applicable service documentation. Direct email correspondence is retained only for as long as reasonably needed to answer the enquiry, meet legal obligations or establish and defend claims.
+          The notice preference and saved comparisons remain in the browser until you remove them or clear site data. Vercel controls retention of its infrastructure and security logs under its applicable service documentation. Direct email correspondence is retained only for as long as reasonably needed to answer the enquiry, meet legal obligations or establish and defend claims.
         </p>
       </LegalSection>
 

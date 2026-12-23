@@ -43,7 +43,11 @@ function ChartExpandButton({ title, onClick }: { title: string; onClick: () => v
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={event => {
+        // WebKit does not always focus a button activated by touch or mouse.
+        event.currentTarget.focus({ preventScroll: true });
+        onClick();
+      }}
       aria-label={`Open ${title} chart in a larger view`}
       className="inline-flex min-h-11 items-center gap-1.5 rounded-full max-xl:w-11 max-xl:justify-center xl:min-h-0 border border-lime-300/60 bg-white/80 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur transition hover:border-lime-400 hover:bg-lime-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/45 focus-visible:ring-offset-2"
     >

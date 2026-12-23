@@ -18,15 +18,27 @@ Prediction cards show both player probabilities, surface, round and confidence c
 
 ### Players and compare
 
-The player directory supports discovery and filtering. Player profiles combine official rank, Elo, surface performance, recent matches and rating history. The compare view aligns the same evidence for two players.
+The directory lets visitors search active and historical profiles. Profiles show official rank, Elo, surface performance, recent matches and rating history. The comparison page accepts up to three active players and includes their last five scored main-draw results across surfaces in the published season. A shorter sequence means fewer results are available.
+
+Profile and comparison charts offer the full published series or the last 10 or 30 readings. Long histories are sampled at up to 180 readings per series. The right edge is the latest reading for each series. A step can span different numbers of matches and dates. High, low and net change cover the selected readings. A single observation has no net change. Visitors can inspect the lines with a pointer, use the keyboard-accessible slider, expand the chart or open the data table.
+
+On `/compare`, **Save comparison** stores a selection of two or three players locally. **Copy link** creates a URL with the selected player IDs, surface and chart range. For example, [Alcaraz and Sinner on clay over 30 readings](https://atpinsight-two.vercel.app/compare?players=207989%2C206173&surface=Clay&range=30) reopens with the latest published values. Invalid or inactive IDs are flagged. An unavailable saved comparison can still be removed.
 
 ### Rankings
 
-Separate experiences present official ATP rankings and model-derived Elo rankings. Surface controls expose specialization and rating movement.
+The ATP table loads one week at a time. A change of date shows the selected week's cached rows or a loading message. Each file must match its date and the row count in the index. A failed check offers a retry. Historic results remain visible even when the player has no current profile. A name links to a profile only when its ID resolves directly or through a unique alias.
+
+An old profile link can still lead to the last available ranking week when its exact ID identifies a single player in the weekly tables. This limited view stays out of the sitemap. An unavailable tournament edition points visitors to the archive without switching seasons for them.
+
+[Form rankings](https://atpinsight-two.vercel.app/rankings/form) compare wins over a complete window of 5, 10 or 30 scored main-draw matches. Results come from the season in the release manifest. A surface filter applies before building each window. Tied players share a competition rank. Search and pagination preserve those ranks.
+
+Form excludes qualifying, walkovers, missing scores and unresolved results. A retirement with a score counts. The table flags missing scores inside the selected window. It shows the five latest scored results with the newest on the left. Events follow their start dates and matches within an event follow the draw. Reference dates can describe the event as a whole. Within a round they break ties, followed by published row order. The dates shown in the form table identify the start of the event. They can differ across players.
 
 ### Tournaments
 
-Tournament pages group current and historical editions, provide event context, show completed and upcoming matches and render draw relationships where the available data is sufficient.
+The [edition archive](https://atpinsight-two.vercel.app/tournaments/archive) includes only published events with results. Filter by season or surface and search by name, location, code or finalist. Counts include qualifying and walkovers. A winner appears only when a single final identifies both players and the winner. In team events that final describes a singles match. Tournament pages connect seasons by an unambiguous numeric event code, including codes with different zero padding. Commercial names can change.
+
+**Draw** shows the main draw, **Table** includes qualifying and **Paths** traces the recorded rounds of a selected player. Scored wins and losses exclude walkovers and missing scores. The median opponent rank, best rank faced and number of top-20 opponents use the available ATP ranks saved with the matches. Coverage is shown alongside the figures. A historical edition without those ranks still shows scores and progression. The difficulty measures are descriptive and depend on which opponents have a rank.
 
 ![Tournament detail](assets/screenshots/Tournaments_Details.png)
 
@@ -58,7 +70,7 @@ Core pages provide canonical metadata, page-specific titles and descriptions, Op
 
 The production configuration applies Content Security Policy, HSTS, anti-framing, MIME-sniffing protection, referrer policy and restricted browser-permission headers. Production source maps are disabled.
 
-The current product is essential-only: it does not intentionally include analytics trackers, advertising tags or nonessential cookies. A local preference stores only whether the privacy notice has been dismissed.
+The app uses no advertising or analytics trackers. It stores the dismissed notice flag separately from up to 12 comparisons saved on request. The versioned comparison list contains only public player IDs, surface and chart range. Users can delete each entry. Clearing the notice preference leaves comparisons intact. Blocked storage disables saving and a blocked clipboard exposes a selectable link. Opening a shared link sends the selection in the request URL.
 
 ## Deployment
 

@@ -12,9 +12,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <p className="text-slate-500">ATP Insight · Personal, non-commercial data portfolio.</p>
           <nav aria-label="Legal and privacy" className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link className="text-slate-600 transition hover:text-slate-950" href="/privacy">Privacy</Link>
-            <Link className="text-slate-600 transition hover:text-slate-950" href="/cookies">Cookies</Link>
-            <Link className="text-slate-600 transition hover:text-slate-950" href="/legal">Legal notice</Link>
+            <Link prefetch={false} className="text-slate-600 transition hover:text-slate-950" href="/privacy">Privacy</Link>
+            <Link prefetch={false} className="text-slate-600 transition hover:text-slate-950" href="/cookies">Cookies</Link>
+            <Link prefetch={false} className="text-slate-600 transition hover:text-slate-950" href="/legal">Legal notice</Link>
             <PrivacySettingsButton />
           </nav>
         </div>

@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useQueryValue } from "@/components/filters/useQueryValue";
 import { type KeyboardEvent, type MouseEvent, type ReactNode, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { GitBranch, Table2 } from "lucide-react";
+import { GitBranch, Route, Table2 } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
+import dynamic from "next/dynamic";
+import type { DrawRanks } from "@/lib/tournaments/draw-paths";
+import { canonicalRoundLabel } from "@/lib/tournaments/result-facts";
 import { TournamentBracket } from "@/components/tournaments/TournamentBracket";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/components/ui/utils";
@@ -14,12 +17,16 @@ import { formatDate, formatNullable, formatNumber, toNumber } from "@/lib/format
 import { getPlayerProfilePath, getTournamentMatchDetailPath } from "@/lib/routes";
 import { getTournamentDrawMatches } from "@/lib/tournaments/tournament-presentation";
 
-type ResultsView = "draw" | "table";
+const TournamentPaths = dynamic(() => import("./TournamentPaths").then(module => module.TournamentPaths), {
+  loading: () => <p role="status">Loading player paths…</p>
+});
 
-export function TournamentResultsExplorer({ matches }: { matches: TournamentMatch[] }) {
+type ResultsView = "draw" | "table" | "path";
+
+export function TournamentResultsExplorer({ matches, ranks }: { matches: TournamentMatch[]; ranks: DrawRanks | null }) {
   const drawMatches = useMemo(() => getTournamentDrawMatches(matches), [matches]);
   const hasDraw = drawMatches.length > 0;
-  const [view, setView] = useQueryValue<ResultsView>("view", hasDraw ? "draw" : "table", hasDraw ? ["draw", "table"] : ["table"]);
+  const [view, setView] = useQueryValue<ResultsView>("view", hasDraw ? "draw" : "table", hasDraw ? ["draw", "table", "path"] : ["table"]);
 
   if (matches.length === 0) {
     return <EmptyState title="No completed matches available yet." />;
@@ -34,16 +41,18 @@ export function TournamentResultsExplorer({ matches }: { matches: TournamentMatc
             Tournament progression
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-            Explore the draw, results by round, or the complete results table.
+            Explore the main draw, see all results in Table or follow a player’s path through the field.
           </p>
         </div>
-        <div className="inline-flex w-fit rounded-xl border border-slate-950/[0.08] bg-white/65 p-1 shadow-sm" role="tablist" aria-label="Tournament results view"
+        <div className="inline-flex w-fit max-w-full shrink-0 rounded-xl border border-slate-950/[0.08] bg-white/65 p-1 shadow-sm" role="tablist" aria-label="Tournament results view"
           onKeyDown={event => {
             if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
             event.preventDefault();
             const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:enabled'));
+            const index = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+            const step = event.key === "ArrowRight" ? 1 : -1;
             const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1]
-              : tabs.find(tab => tab.getAttribute("aria-selected") !== "true");
+              : tabs[(index + step + tabs.length) % tabs.length];
             next?.focus();
             next?.click();
           }}>
@@ -53,11 +62,16 @@ export function TournamentResultsExplorer({ matches }: { matches: TournamentMatc
           <ViewButton id="results-table" selected={view === "table"} onClick={() => setView("table")} icon={<Table2 className="h-4 w-4" aria-hidden="true" />}>
             Table
           </ViewButton>
+          <ViewButton id="results-path" selected={view === "path"} disabled={!hasDraw} onClick={() => setView("path")} icon={<Route className="h-4 w-4" aria-hidden="true" />}>
+            Paths
+          </ViewButton>
         </div>
       </div>
 
       <div role="tabpanel" id="results-panel" aria-labelledby={`results-${view}`}>
-        {view === "draw" ? <TournamentBracket matches={drawMatches} /> : <TournamentResultsTable matches={matches} />}
+        {view === "draw" ? <TournamentBracket matches={drawMatches} />
+          : view === "path" ? <TournamentPaths matches={drawMatches} ranks={ranks} />
+          : <TournamentResultsTable matches={matches} />}
       </div>
     </section>
   );
@@ -89,7 +103,7 @@ function ViewButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "inline-flex h-11 items-center gap-2 xl:h-9 rounded-lg px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/35 disabled:cursor-not-allowed disabled:opacity-35",
+        "inline-flex h-11 items-center gap-1 sm:gap-2 xl:h-9 rounded-lg px-2 sm:px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/35 disabled:cursor-not-allowed disabled:opacity-35",
         selected ? "bg-slate-950 text-white shadow-sm" : "text-slate-600 hover:bg-lime-50/70 hover:text-slate-950"
       )}
     >
@@ -216,19 +230,6 @@ function formatRound(value: string | undefined): string {
   const round = formatNullable(value);
   if (round === "n/a") return "Unknown";
   return canonicalRoundLabel(round);
-}
-
-function canonicalRoundLabel(value: string): string {
-  const normalized = value.trim().toLowerCase().replace(/[-_]/g, " ").replace(/\s+/g, " ");
-  if (["f", "final", "finals"].includes(normalized)) return "Finals";
-  if (["sf", "semi final", "semi finals", "semifinal", "semifinals"].includes(normalized)) return "Semi-Finals";
-  if (["qf", "quarter final", "quarter finals", "quarterfinal", "quarterfinals"].includes(normalized)) return "Quarter-Finals";
-  if (normalized === "r16" || normalized === "round of 16") return "Round of 16";
-  if (normalized === "r32" || normalized === "round of 32") return "Round of 32";
-  if (normalized === "r64" || normalized === "round of 64") return "Round of 64";
-  if (normalized === "r128" || normalized === "round of 128") return "Round of 128";
-  if (normalized === "rr" || normalized === "round robin") return "Round Robin";
-  return value;
 }
 
 function visualRoundOrder(round: string, sourceRoundOrder: string): number {

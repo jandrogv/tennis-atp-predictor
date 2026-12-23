@@ -65,15 +65,15 @@ export function PrivacyNotice() {
             Privacy &amp; cookies
           </p>
           <p id="privacy-notice-description" className="mt-1.5 text-sm leading-6 text-slate-600">
-            ATP Insight does not use advertising or analytics cookies. Local storage remembers only
-            that you dismissed this notice. Vercel may process technical request data to deliver and secure the
+            ATP Insight does not use advertising or analytics cookies. This browser remembers when you
+            dismiss the notice and any comparisons you choose to save. Vercel may process technical request data to deliver and secure the
             site.
           </p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            <Link href="/privacy" className="font-medium text-lime-800 underline decoration-lime-500/40 underline-offset-4 hover:text-lime-900">
+            <Link href="/privacy" prefetch={false} className="font-medium text-lime-800 underline decoration-lime-500/40 underline-offset-4 hover:text-lime-900">
               Privacy policy
             </Link>
-            <Link href="/cookies" className="font-medium text-lime-800 underline decoration-lime-500/40 underline-offset-4 hover:text-lime-900">
+            <Link href="/cookies" prefetch={false} className="font-medium text-lime-800 underline decoration-lime-500/40 underline-offset-4 hover:text-lime-900">
               Cookie policy
             </Link>
           </div>

@@ -2,7 +2,11 @@
 
 import { unpackRows, type ColumnRows } from "@/lib/data/columns";
 import { useQueryValue } from "@/components/filters/useQueryValue";
-import { MultiLineChart } from "@/components/charts/EloChart";
+import { EloChart, EloRangeControls } from "@/components/charts/EloChart";
+import { ComparisonActions } from "@/components/compare/ComparisonActions";
+import { FormSequence } from "@/components/players/FormSequence";
+import { comparisonSlots, MAX_SELECTED_PLAYERS, surfaces, type Surface } from "@/lib/players/comparisons";
+import { eloPoints, type EloRange } from "@/lib/players/elo-series";
 import Link from "next/link";
 import { createHistoryReader } from "@/lib/data/history-index";
 import { parseCsv } from "@/lib/data/csv-parser";
@@ -10,17 +14,13 @@ import { useEffect, useMemo, useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingState } from "@/components/LoadingState";
 import { SurfaceBadge } from "@/components/cards/SurfaceBadge";
-import { ZoomableChartFrame } from "@/components/charts/ChartZoom";
 import { FilterMenu, type FilterOption } from "@/components/filters";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ComparePlayer, PlayerEloHistory, PlayerSurfaceEloHistory } from "@/lib/data/types";
 import { formatNumber, formatNullable, formatPercent, formatRanking, toNumber } from "@/lib/formatters";
-import { normalizePlayerId } from "@/lib/routes";
+import { normalizePlayerId, resolvePlayerProfile } from "@/lib/routes";
 
-type Surface = "Hard" | "Clay" | "Grass" | "Carpet";
-type ChartPoint = { x: number; y: number };
-type ChartSeries = { label: string; color: string; points: ChartPoint[] };
 type BestMetricKey =
   | "atp_rank"
   | "atp_points"
@@ -34,9 +34,6 @@ type BestMetricKey =
   | "win_rate";
 type BestMetricMap = Partial<Record<BestMetricKey, Set<string>>>;
 
-const MAX_SELECTED_PLAYERS = 3;
-const MAX_POINTS_PER_SERIES = 180;
-const surfaces: Surface[] = ["Hard", "Clay", "Grass", "Carpet"];
 const playerColors = ["#0f172a", "#2563eb", "#16a34a"];
 const metricDirections: Record<BestMetricKey, "higher" | "lower"> = {
   atp_rank: "lower",
@@ -51,16 +48,16 @@ const metricDirections: Record<BestMetricKey, "higher" | "lower"> = {
   win_rate: "higher"
 };
 
-export function PlayerComparator({ data }: { data: ColumnRows<ComparePlayer> }) {
+type FormPreview = { season: string; recent: Record<string, { results: string; skipped: number; start: string }> };
+
+export function PlayerComparator({ data, recent, season }: { data: ColumnRows<ComparePlayer> } & FormPreview) {
   const players = useMemo(() => unpackRows(data), [data]);
   const [selection, setSelection] = useQueryValue<string>("players", "");
-  const selectedIds = useMemo(() => {
-    const ids = selection.split(",");
-    return Array.from({ length: MAX_SELECTED_PLAYERS }, (_, index) => {
-      const id = ids[index];
-      return id && ids.indexOf(id) === index && players.some(p => normalizePlayerId(p.player_id) === id) ? id : "";
-    });
-  }, [selection, players]);
+  const [range, setRange] = useQueryValue<EloRange>("range", "all", ["all", "30", "10"]);
+  const { slots: selectedIds, unavailable } = useMemo(() => comparisonSlots(selection, id => {
+    const player = resolvePlayerProfile(players, id);
+    return player && normalizePlayerId(player.player_id);
+  }), [selection, players]);
   const [readHistory] = useState(createHistoryReader);
   const [retry, setRetry] = useState(0);
   const [surface, setSurface] = useQueryValue<Surface>("surface", "Hard", surfaces);
@@ -84,6 +81,7 @@ export function PlayerComparator({ data }: { data: ColumnRows<ComparePlayer> }) 
       setEloHistory([]);
       setSurfaceHistory([]);
       setHistoryError("");
+      setHistoryLoading(false);
       return;
     }
 
@@ -120,14 +118,20 @@ export function PlayerComparator({ data }: { data: ColumnRows<ComparePlayer> }) 
     };
   }, [selectedIdSet, readHistory, retry]);
 
-  const overallSeries = useMemo(
-    () => buildOverallSeries(selectedPlayers, eloHistory),
-    [eloHistory, selectedPlayers]
-  );
-  const surfaceSeries = useMemo(
-    () => buildSurfaceSeries(selectedPlayers, surfaceHistory, surface),
-    [selectedPlayers, surface, surfaceHistory]
-  );
+  const series = useMemo(() => {
+    const overall = [];
+    const bySurface = [];
+    for (let index = 0; index < selectedPlayers.length; index += 1) {
+      const player = selectedPlayers[index];
+      const id = normalizePlayerId(player.player_id);
+      const label = player.player_name || `Player ${id}`;
+      const color = playerColors[index];
+      overall.push({ label, color, points: eloPoints(eloHistory.filter(row => normalizePlayerId(row.player_id) === id)) });
+      bySurface.push({ label, color, points: eloPoints(surfaceHistory.filter(row =>
+        normalizePlayerId(row.player_id) === id && row.surface === surface)) });
+    }
+    return { overall, bySurface };
+  }, [selectedPlayers, eloHistory, surfaceHistory, surface]);
   const bestMetrics = useMemo(() => buildBestMetricMap(selectedPlayers), [selectedPlayers]);
 
   return (
@@ -157,18 +161,13 @@ export function PlayerComparator({ data }: { data: ColumnRows<ComparePlayer> }) 
               />
             ))}
           </div>
-          <div className="atp-inset flex flex-wrap items-center justify-between gap-3 px-3 py-2 text-sm text-slate-500">
-            <span>
-              Active players available: <strong className="text-slate-950">{formatNumber(players.length)}</strong>
-            </span>
-            <button
-              type="button"
-              onClick={() => setSelection("")}
-              className="min-h-11 rounded-md border border-slate-950/[0.08] bg-white/80 px-3 py-1.5 xl:min-h-0 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-lime-300 hover:bg-lime-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500/30"
-            >
-              Clear selection
-            </button>
-          </div>
+          {unavailable > 0 && (
+            <p role="status" className="text-sm text-amber-900">
+              Some players could not be selected. Check for duplicate IDs, inactive players or more than three entries.
+            </p>
+          )}
+          <ComparisonActions current={{ ids: Array.from(selectedIdSet), surface, range }}
+            playerLabel={id => resolvePlayerProfile(players, id)?.player_name} />
         </CardContent>
       </Card>
 
@@ -179,7 +178,7 @@ export function PlayerComparator({ data }: { data: ColumnRows<ComparePlayer> }) 
         />
       ) : (
         <>
-          <ComparisonTable players={selectedPlayers} bestMetrics={bestMetrics} />
+          <ComparisonTable players={selectedPlayers} bestMetrics={bestMetrics} recent={recent} season={season} />
 
           {historyError ? (
             <div className="text-center" role="alert">
@@ -188,71 +187,32 @@ export function PlayerComparator({ data }: { data: ColumnRows<ComparePlayer> }) 
             </div>
           ) : null}
 
-          <section className="grid gap-6 xl:grid-cols-2">
-            <Card className="overflow-hidden">
-              <CardHeader>
-                <div>
-                  <CardTitle>Overall Elo evolution</CardTitle>
-                  <p className="mt-1 text-sm text-slate-500">Aligned by normalized match index for visual comparison.</p>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {historyLoading ? (
-                  <LoadingState title="Loading Elo history" description="Preparing the selected players' overall Elo curves." rows={2} />
-                ) : overallSeries.length > 0 ? (
-                  <ZoomableChartFrame
-                    title="Overall Elo evolution"
-                    description="Aligned by normalized match index for visual comparison."
-                    expandedContent={
-                      <MultiLineChart series={overallSeries} xLabel="Normalized match index" yLabel="Elo" variant="expanded" />
-                    }
-                  >
-                    <MultiLineChart series={overallSeries} xLabel="Normalized match index" yLabel="Elo" />
-                  </ZoomableChartFrame>
-                ) : (
-                  <EmptyState title="No Elo history available for the selected players." />
-                )}
-              </CardContent>
-            </Card>
-
-            <Card className="overflow-hidden">
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
+          {!historyError && <section className="space-y-4">
+            <EloRangeControls value={range} onChange={setRange} />
+            <div className="grid gap-6 xl:grid-cols-2">
+              <Card className="min-w-0 overflow-hidden">
+                <CardHeader className="flex items-center xl:min-h-[73px]"><CardTitle>Overall Elo evolution</CardTitle></CardHeader>
+                <CardContent>
+                  {historyLoading ? (
+                    <LoadingState title="Loading Elo history" description="Preparing the selected players’ ratings." rows={2} />
+                  ) : <EloChart key={range} series={series.overall} title="Overall Elo evolution" range={range} />}
+                </CardContent>
+              </Card>
+              <Card className="min-w-0 overflow-hidden">
+                <CardHeader>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <CardTitle>Surface Elo evolution</CardTitle>
-                    <p className="mt-1 text-sm text-slate-500">Surface series use a common visual origin.</p>
+                    <SurfaceTabs value={surface} onChange={setSurface} />
                   </div>
-                  <SurfaceTabs value={surface} onChange={setSurface} />
-                </div>
-              </CardHeader>
-              <CardContent>
-                {historyLoading ? (
-                  <LoadingState title="Loading surface Elo history" description={`Preparing ${surface} Elo curves for the selected players.`} rows={2} />
-                ) : surfaceSeries.length > 0 ? (
-                  <div>
-                    <ZoomableChartFrame
-                      title={`${surface} surface Elo evolution`}
-                      description="Surface series use a common visual origin."
-                      controls={<SurfaceBadge surface={surface} />}
-                      expandedContent={
-                        <MultiLineChart
-                          series={surfaceSeries}
-                          xLabel="Surface match index"
-                          yLabel="Surface Elo"
-                          alignXOrigin
-                          variant="expanded"
-                        />
-                      }
-                    >
-                      <MultiLineChart series={surfaceSeries} xLabel="Surface match index" yLabel="Surface Elo" alignXOrigin />
-                    </ZoomableChartFrame>
-                  </div>
-                ) : (
-                  <EmptyState title={`No ${surface} surface Elo history for the selected players.`} />
-                )}
-              </CardContent>
-            </Card>
-          </section>
+                </CardHeader>
+                <CardContent>
+                  {historyLoading ? (
+                    <LoadingState title="Loading surface Elo history" description={`Preparing ${surface} ratings.`} rows={2} />
+                  ) : <EloChart key={surface + range} series={series.bySurface} title={`${surface} surface Elo evolution`} range={range} />}
+                </CardContent>
+              </Card>
+            </div>
+          </section>}
         </>
       )}
     </div>
@@ -302,7 +262,7 @@ const metrics: Array<[BestMetricKey | "matches_played" | "best_surface", string]
   ["losses", "Losses"], ["win_rate", "Win rate"], ["best_surface", "Best surface"]
 ];
 
-function ComparisonTable({ players, bestMetrics }: { players: ComparePlayer[]; bestMetrics: BestMetricMap }) {
+function ComparisonTable({ players, bestMetrics, recent, season }: { players: ComparePlayer[]; bestMetrics: BestMetricMap } & FormPreview) {
   return (
     <div className="atp-table-shell">
       <div className="overflow-x-auto" role="region" aria-label="Player comparison" tabIndex={0}>
@@ -311,7 +271,7 @@ function ComparisonTable({ players, bestMetrics }: { players: ComparePlayer[]; b
             <th className="sticky left-0 bg-[#f7faf1] p-4 text-left">Metric</th>
             {players.map((player, index) => (
               <th key={player.player_id} scope="col" className="min-w-[7rem] p-4">
-                <Link className="font-semibold text-slate-950 underline underline-offset-4" href={`/players/${normalizePlayerId(player.player_id)}`}>
+                <Link prefetch={false} className="font-semibold text-slate-950 underline underline-offset-4" href={`/players/${normalizePlayerId(player.player_id)}`}>
                   <span className="mr-2 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: playerColors[index] }} />
                   {formatNullable(player.player_name)}
                 </Link>
@@ -320,6 +280,25 @@ function ComparisonTable({ players, bestMetrics }: { players: ComparePlayer[]; b
             ))}
           </tr></thead>
           <tbody className="divide-y divide-slate-100">
+            <tr>
+              <th scope="row" className="sticky left-0 bg-[#f7faf1] px-4 py-3 text-left font-medium">
+                <Link prefetch={false} href="/rankings/form?window=5" className="atp-table-link">{season} form</Link>
+                <span className="block text-xs text-slate-600">Last five scored<br />All surfaces</span>
+              </th>
+              {players.map(player => {
+                const form = recent[normalizePlayerId(player.player_id)];
+                return (
+                  <td key={player.player_id} className="px-4 py-3">
+                    {form ? <>
+                      <FormSequence results={form.results} />
+                      <span className="mt-1 block text-xs text-slate-600">
+                        Event start {form.start}{form.skipped > 0 ? ` · ${form.skipped} unscored` : ""}
+                      </span>
+                    </> : "n/a"}
+                  </td>
+                );
+              })}
+            </tr>
             {metrics.map(([key, label]) => (
               <tr key={key} className="hover:bg-lime-50/60">
                 <th scope="row" className="sticky left-0 bg-[#f7faf1] px-4 py-3 text-left font-medium">{label}</th>
@@ -417,70 +396,4 @@ function SurfaceTabs({ value, onChange }: { value: Surface; onChange: (surface: 
       ))}
     </div>
   );
-}
-
-function buildOverallSeries(players: ComparePlayer[], history: PlayerEloHistory[]): ChartSeries[] {
-  return players
-    .map((player, index) => {
-      const playerId = normalizePlayerId(player.player_id);
-      const points = history
-        .filter((row) => normalizePlayerId(row.player_id) === playerId)
-        .map((row) => toChartPoint(row.match_index, row.elo))
-        .filter((point): point is ChartPoint => point !== null)
-        .sort((a, b) => a.x - b.x);
-      const firstMatchIndex = points[0]?.x ?? 0;
-      const normalizedPoints = points.map((point) => ({
-        x: point.x - firstMatchIndex,
-        y: point.y
-      }));
-      return {
-        label: player.player_name,
-        color: playerColors[index] ?? "#64748b",
-        points: downsamplePoints(normalizedPoints)
-      };
-    })
-    .filter((item) => item.points.length > 0);
-}
-
-function buildSurfaceSeries(players: ComparePlayer[], history: PlayerSurfaceEloHistory[], surface: Surface): ChartSeries[] {
-  return players
-    .map((player, index) => {
-      const playerId = normalizePlayerId(player.player_id);
-      const rawPoints = history
-        .filter((row) => normalizePlayerId(row.player_id) === playerId && row.surface === surface)
-        .map((row) => toChartPoint(row.surface_match_index, row.surface_elo))
-        .filter((point): point is ChartPoint => point !== null)
-        .sort((a, b) => a.x - b.x);
-      const alignedPoints = rawPoints.map((point, pointIndex) => ({
-        x: pointIndex + 1,
-        y: point.y
-      }));
-      return {
-        label: player.player_name,
-        color: playerColors[index] ?? "#64748b",
-        points: downsamplePoints(alignedPoints)
-      };
-    })
-    .filter((item) => item.points.length > 0);
-}
-
-function toChartPoint(xValue: string, yValue: string): ChartPoint | null {
-  const x = toNumber(xValue);
-  const y = toNumber(yValue);
-  if (x === null || y === null) {
-    return null;
-  }
-  return { x, y };
-}
-
-function downsamplePoints(points: ChartPoint[]): ChartPoint[] {
-  if (points.length <= MAX_POINTS_PER_SERIES) {
-    return points;
-  }
-  const sampled: ChartPoint[] = [];
-  const step = (points.length - 1) / (MAX_POINTS_PER_SERIES - 1);
-  for (let index = 0; index < MAX_POINTS_PER_SERIES; index += 1) {
-    sampled.push(points[Math.round(index * step)]);
-  }
-  return sampled;
 }

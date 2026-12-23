@@ -145,10 +145,7 @@ export const metadata: Metadata = createPageMetadata(staticPageSeo["/"]);
 
 export default function HomePage() {
   return (
-    <div
-      className="relative -mt-8 min-h-screen overflow-hidden bg-[#f7f8f0] pb-0 lg:-mt-12"
-      style={{ marginLeft: "calc(50% - 50vw)", width: "100vw" }}
-    >
+    <div className="atp-home relative -mt-8 min-h-screen overflow-hidden bg-[#f7f8f0] pb-0 lg:-mt-12">
       <HomeAtmosphere />
       <div className="relative z-10">
         <HeroSection />

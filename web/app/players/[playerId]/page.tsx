@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { PlayerProfileView } from "@/components/players/PlayerProfileView";
 import {
+  getAtpRankings,
+  getInitialAtpRankingSnapshot,
   getMatchCards,
   getPlayerEloHistory,
   getPlayerProfiles,
@@ -10,6 +14,7 @@ import {
   getPlayerSurfaceSummary,
   getPlayerSurfaceEloHistory
 } from "@/lib/data/loaders";
+import { lastPublishedRanking } from "@/lib/data/ranking-snapshot";
 import { getPlayerProfilePath, isProfilePlayer, normalizePlayerId, resolvePlayerProfile } from "@/lib/routes";
 import { createPageMetadata, createUnavailableMetadata } from "@/lib/seo";
 
@@ -42,7 +47,20 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
   ]);
   const profile = resolvePlayerProfile(profiles, playerId);
   if (!profile) {
-    notFound();
+    if (!/^\d+$/.test(playerId) || profiles.some(player => isProfilePlayer(player, playerId))) notFound();
+    const [weeks, atp] = await Promise.all([getInitialAtpRankingSnapshot(), getAtpRankings()]);
+    const last = lastPublishedRanking(playerId, atp, weeks.weekSizes);
+    if (!last) notFound();
+    return (
+      <section className="atp-panel p-6">
+        <PageHeader title={last.player_name}
+          description="This player appears in the weekly ATP rankings. A full profile is unavailable in this release." />
+        <Link prefetch={false} className="atp-table-link inline-flex min-h-11 items-center text-sm font-semibold"
+          href={{ pathname: "/rankings/atp", query: { date: last.ranking_date, q: playerId } }}>
+          View last listed ATP ranking · {last.ranking_date}
+        </Link>
+      </section>
+    );
   }
   if (normalizePlayerId(profile.player_id) !== playerId) {
     redirect(getPlayerProfilePath(profile.player_id));

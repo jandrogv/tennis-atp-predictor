@@ -1,4 +1,5 @@
 import { validateMatchStatisticsFile } from "@/lib/data/match-statistics-loader";
+import { checkedRankingSnapshot } from "@/lib/data/ranking-snapshot";
 import { readCsv, readJson } from "@/lib/data/csv";
 import type {
   AtpRanking,
@@ -26,8 +27,10 @@ import type {
 } from "@/lib/data/types";
 import type { MatchStatisticsCurrentFile, MatchStatisticsRecord } from "@/lib/data/match-statistics-types";
 import { normalizePlayerId } from "@/lib/routes";
+import { buildSeasonForm } from "@/lib/players/form-ranking";
+import { seasonResultFacts } from "@/lib/tournaments/result-facts";
 import { connection } from "next/server";
-import { canShowPredictions, currentPredictions } from "@/lib/tournaments/tournament-presentation";
+import { canShowPredictions, currentPredictions, getTournamentDrawMatches } from "@/lib/tournaments/tournament-presentation";
 
 export type DataPartitionEntry = {
   key: string;
@@ -133,7 +136,7 @@ export async function getAtpRankings(): Promise<AtpRanking[]> {
 
 export async function getInitialAtpRankingSnapshot(): Promise<{
   rankings: AtpRanking[];
-  dates: string[];
+  weekSizes: Record<string, number>;
   selectedDate: string;
 }> {
   try {
@@ -141,18 +144,26 @@ export async function getInitialAtpRankingSnapshot(): Promise<{
     const selectedDate = index.latest ?? index.entries[0]?.key ?? "";
     const selectedEntry = index.entries.find((entry) => entry.key === selectedDate);
     if (!selectedEntry) {
-      return { rankings: [], dates: [], selectedDate: "" };
+      return { rankings: [], weekSizes: {}, selectedDate: "" };
     }
     const rankings = await readCsv<AtpRanking>(`atp-rankings/${selectedEntry.file}`);
-    return { rankings, dates: index.entries.map((entry) => entry.key), selectedDate };
+    return {
+      rankings: checkedRankingSnapshot(rankings, selectedDate, selectedEntry.rows),
+      weekSizes: Object.fromEntries(index.entries.map(entry => [entry.key, entry.rows])),
+      selectedDate
+    };
   } catch (error) {
     if (!isMissingFileError(error)) throw error;
     const rankings = await getAtpRankings();
-    const dates = Array.from(new Set(rankings.map((row) => row.ranking_date).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+    const counts = new Map<string, number>();
+    for (const { ranking_date: date } of rankings) {
+      if (date) counts.set(date, (counts.get(date) ?? 0) + 1);
+    }
+    const dates = Array.from(counts.keys()).sort().reverse();
     const selectedDate = dates[0] ?? "";
     return {
       rankings: rankings.filter((row) => !selectedDate || row.ranking_date === selectedDate),
-      dates,
+      weekSizes: Object.fromEntries(dates.map(date => [date, counts.get(date)!])),
       selectedDate
     };
   }
@@ -160,6 +171,18 @@ export async function getInitialAtpRankingSnapshot(): Promise<{
 
 export async function getPlayerProfiles(): Promise<PlayerProfile[]> {
   return readCsv<PlayerProfile>("web_player_profiles.csv");
+}
+
+export async function getSeasonForm() {
+  const [manifest, matches, tournaments, profiles] = await Promise.all([
+    getDataManifest(), getTournamentMatches(), getTournamentCatalog(), getPlayerProfiles()
+  ]);
+  const season = manifest ? String(manifest.season) : matches.reduce((latest, match) =>
+    /^\d{4}$/.test(match.year) && match.year > latest ? match.year : latest, "");
+  const catalog = new Map(tournaments.map(event => [event.tournament_id, event]));
+  const rows = getTournamentDrawMatches(matches.filter(match => match.year === season));
+  return buildSeasonForm(season, rows.map(match => seasonResultFacts(match, catalog.get(match.tournament_id))),
+    new Map(profiles.map(profile => [normalizePlayerId(profile.player_id), profile])));
 }
 
 export async function getPlayerRecentMatches(playerId: string): Promise<PlayerRecentMatch[]> {

@@ -59,6 +59,11 @@ const navGroups: NavGroup[] = [
         title: "ATP Rankings",
         href: "/rankings/atp",
         description: "Official ATP ranking views with country and position context."
+      },
+      {
+        title: "Form Rankings",
+        href: "/rankings/form",
+        description: "Rank recent results over 5, 10 or 30 matches by surface."
       }
     ]
   },
@@ -229,7 +234,7 @@ export function TopNav() {
                   <NavigationMenu.Content
                     className={cn(
                       "atp-nav-content absolute right-0 top-0 p-2.5",
-                      group.id === "product" ? "w-[44rem]" : "w-[34rem]"
+                      group.id === "product" || group.id === "rankings" ? "w-[44rem]" : "w-[34rem]"
                     )}
                   >
                     {group.id === "product" ? (
@@ -261,7 +266,8 @@ export function TopNav() {
                         ))}
                       </div>
                     ) : (
-                      <div className="grid grid-cols-2 gap-2 rounded-xl border border-lime-900/[0.055] bg-lime-200/[0.11] p-2.5">
+                      <div className={cn("grid gap-2 rounded-xl border border-lime-900/[0.055] bg-lime-200/[0.11] p-2.5",
+                        group.id === "rankings" ? "grid-cols-3" : "grid-cols-2")}>
                         {group.items.map((item, itemIndex) => (
                           <div
                             key={item.href}

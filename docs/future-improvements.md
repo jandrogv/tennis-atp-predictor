@@ -34,16 +34,16 @@ The [pre-match research plan](signal-calibration-protocol.md) specifies how to t
 - Add surface and tournament-tier evaluation slices.
 - Visualize expected-versus-observed outcomes over time.
 - Explain changes in a player's Elo and form with event annotations.
-- Add richer draw progression and tournament-strength views.
+- Expand the edition archive as more historical draws and per-match rankings can be verified.
 - Separate model confidence from data-quality confidence in the interface.
 
 ## Product
 
-- Add saved player comparisons without introducing unnecessary tracking.
+- Evaluate how well saved comparisons handle changing player availability across releases.
 - Improve empty, stale and low-evidence states.
 - Add accessible table-to-chart alternatives and keyboard-first exploration.
 - Make data publication time and model version more visible.
-- Add lightweight sharing views for player and match comparisons.
+- Extend the player comparison links to support selected match comparisons.
 
 ## Engineering
 

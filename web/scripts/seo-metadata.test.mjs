@@ -12,7 +12,9 @@ const STATIC_ROUTES = [
   "/compare",
   "/rankings/atp",
   "/rankings/elo",
+  "/rankings/form",
   "/tournaments",
+  "/tournaments/archive",
   "/model",
   "/feature-importance",
   "/about-project"
@@ -25,7 +27,9 @@ const STATIC_PAGE_FILES = [
   "app/compare/page.tsx",
   "app/rankings/atp/page.tsx",
   "app/rankings/elo/page.tsx",
+  "app/rankings/form/page.tsx",
   "app/tournaments/page.tsx",
+  "app/tournaments/archive/page.tsx",
   "app/model/page.tsx",
   "app/feature-importance/page.tsx",
   "app/about-project/page.tsx"
@@ -106,7 +110,10 @@ test("sitemap stays focused on representative, canonical portfolio URLs", async 
   const urls = entries.map((entry) => entry.url);
   const repeatedUrls = repeatedEntries.map((entry) => entry.url);
   const playerUrls = urls.filter((url) => /\/players\/[^/]+$/.test(new URL(url).pathname));
-  const tournamentUrls = urls.filter((url) => /\/tournaments\/[^/]+$/.test(new URL(url).pathname));
+  const tournamentUrls = urls.filter((url) => {
+    const { pathname } = new URL(url);
+    return /^\/tournaments\/[^/]+$/.test(pathname) && !STATIC_ROUTES.includes(pathname);
+  });
 
   assert.deepEqual(repeatedUrls, urls, "sitemap generation must not depend on input row order");
   assert.equal(new Set(urls).size, urls.length, "sitemap URLs must be unique");

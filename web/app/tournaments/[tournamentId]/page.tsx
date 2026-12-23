@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TournamentDetailLoader } from "@/components/tournaments/TournamentDetailLoader";
-import { getTournamentDetails } from "@/lib/data/loaders";
+import { getCurrentMatchStatistics, getTournamentDetails } from "@/lib/data/loaders";
+import { relatedEditions } from "@/lib/tournaments/result-facts";
+import { editionRanks } from "@/lib/tournaments/draw-paths";
 import { getTournamentDetailPath } from "@/lib/routes";
 import { createPageMetadata, createUnavailableMetadata } from "@/lib/seo";
 
@@ -33,9 +35,11 @@ export default async function TournamentDetailPage({ params }: { params: Promise
     notFound();
   }
 
+  const ranks = await getCurrentMatchStatistics().then(file => editionRanks(tournament, file)).catch(() => null);
   return (
     <div className="space-y-7">
-      <TournamentDetailLoader tournament={tournament} />
+      <TournamentDetailLoader key={tournament.tournament_id} tournament={tournament} ranks={ranks}
+        editions={relatedEditions(tournament, tournaments)} />
     </div>
   );
 }

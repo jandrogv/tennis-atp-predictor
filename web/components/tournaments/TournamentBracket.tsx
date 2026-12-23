@@ -54,7 +54,8 @@ export function TournamentBracket({ matches }: { matches: TournamentMatch[] }) {
     dialog?.showModal();
     return () => {
       dialog?.close();
-      requestAnimationFrame(() => containerRef.current?.querySelector<HTMLButtonElement>('[aria-label="Expand draw"]')?.focus({ preventScroll: true }));
+      // The collapsed draw has mounted. A later frame could steal focus from the next tab.
+      containerRef.current?.querySelector<HTMLButtonElement>('[aria-label="Expand draw"]')?.focus({ preventScroll: true });
     };
   }, [expanded]);
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);

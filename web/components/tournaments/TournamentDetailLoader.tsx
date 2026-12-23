@@ -4,12 +4,21 @@ import { useEffect, useState } from "react";
 import { TournamentDetailView } from "@/components/tournaments/TournamentDetailView";
 import { parseCsv } from "@/lib/data/csv-parser";
 import type { TournamentDetail, TournamentMatch } from "@/lib/data/types";
+import type { DrawRanks } from "@/lib/tournaments/draw-paths";
+import { sameEdition } from "@/lib/tournaments/result-facts";
 
-export function TournamentDetailLoader({ tournament }: { tournament: TournamentDetail }) {
+export function TournamentDetailLoader({ tournament, ranks, editions }: {
+  tournament: TournamentDetail;
+  ranks: DrawRanks | null;
+  editions: TournamentDetail[];
+}) {
   const [matches, setMatches] = useState<TournamentMatch[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    setLoadError(null);
+    setMatches(null);
     const controller = new AbortController();
     const partition = encodeURIComponent(tournament.tournament_slug);
 
@@ -18,15 +27,23 @@ export function TournamentDetailLoader({ tournament }: { tournament: TournamentD
         if (!response.ok) throw new Error(`Tournament data returned ${response.status}`);
         return response.text();
       })
-      .then((text) => setMatches(parseCsv(text) as TournamentMatch[]))
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
+      .then((text) => {
+        if (controller.signal.aborted) return;
+        const rows = parseCsv(text) as TournamentMatch[];
+        if (rows.length !== Number(tournament.completed_matches_count) || rows.some(row => !sameEdition(row, tournament))) {
+          throw new Error("Tournament results do not match this edition.");
+        }
+        setMatches(rows);
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
         setMatches([]);
-        setLoadError("Tournament results could not be loaded. Return to the tournament list and try again.");
+        setLoadError("The results for this edition could not be verified. Please try again.");
       });
 
     return () => controller.abort();
-  }, [tournament.tournament_slug]);
+  }, [tournament, attempt]);
 
-  return <TournamentDetailView tournament={tournament} matches={matches} loadError={loadError} />;
+  return <TournamentDetailView tournament={tournament} matches={matches} loadError={loadError}
+    ranks={ranks} editions={editions} retry={() => setAttempt(value => value + 1)} />;
 }

@@ -529,6 +529,8 @@ main :is(.atp-dark-panel, .bg-slate-950, .bg-slate-900) :is(.text-slate-400, .te
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
+/* Let the home page fill the space beside a desktop scrollbar. */
+main:has(.atp-home) { max-width: none; padding-inline: 0; }
 main:focus { outline: none !important; box-shadow: none; }
 @media (max-width: 767px) {
   .atp-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem; }
@@ -557,6 +559,25 @@ main:focus { outline: none !important; box-shadow: none; }
   .atp-rankings td:first-child > div > :nth-child(2) { position: absolute; clip-path: inset(50%); }
   .atp-rankings td:nth-child(3) { white-space: normal; min-width: 8rem; }
   .atp-rankings th { font-size: .75rem; }
+  .atp-form-table, .atp-form-table tbody { display: block; width: 100%; }
+  .atp-form-table thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  .atp-form-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto 2.75rem;
+    grid-template-areas: "rank player player select" "form form record rate" "event event event event";
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .85rem 1rem;
+  }
+  .atp-form-table tr :is(th, td) { min-width: 0; max-width: none; padding: 0; border: 0; }
+  .atp-form-table tbody td:first-child { grid-area: rank; }
+  .atp-form-table tbody th { grid-area: player; overflow-wrap: anywhere; text-transform: none; letter-spacing: normal; }
+  .atp-form-table tbody td:nth-child(3) { grid-area: record; text-align: right; }
+  .atp-form-table tbody td:nth-child(4) { grid-area: rate; font-size: .75rem; text-align: right; }
+  .atp-form-table tbody td:nth-child(5) { grid-area: form; }
+  .atp-form-table tbody td:nth-child(6) { grid-area: event; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .atp-form-table tbody td:nth-child(6) a { min-height: auto; font-size: .8125rem; }
+  .atp-form-table tbody td:last-child { grid-area: select; }
   .atp-results thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
   .atp-results, .atp-results tbody { display: block; width: 100%; }
   .atp-results tr { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; padding: 1rem; }

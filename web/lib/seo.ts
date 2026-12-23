@@ -46,11 +46,23 @@ export const staticPageSeo: Record<string, PageSeoDefinition> = {
       "Explore ATP player strength through overall and surface-specific Elo rankings, recent rating changes and ranking movement.",
     path: "/rankings/elo"
   },
+  "/rankings/form": {
+    title: "ATP Player Form Rankings",
+    description:
+      "Rank players by wins in their last 5, 10 or 30 scored main-draw matches of the published season. Filter by court surface and compare recent results.",
+    path: "/rankings/form"
+  },
   "/tournaments": {
     title: "ATP Tournaments",
     description:
       "Browse the current ATP tournament calendar, surfaces, draws, results, winners and available match coverage.",
     path: "/tournaments"
+  },
+  "/tournaments/archive": {
+    title: "ATP Tournament Edition Archive",
+    description:
+      "Browse published tournament editions by season, surface or finalist. Check final scores and open the available draws and player paths.",
+    path: "/tournaments/archive"
   },
   "/model": {
     title: "Machine Learning Model",

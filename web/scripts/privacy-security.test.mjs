@@ -9,7 +9,7 @@ const OPTIONAL_PROVIDER_PATTERN = /www\.googletagmanager\.com|google-analytics\.
 const CLIENT_STORAGE_API_PATTERN = /document\.cookie|(?:window\.)?sessionStorage\.(?:getItem|setItem|removeItem)|indexedDB\.open|navigator\.serviceWorker|caches\.open/;
 const SECRET_PATTERN = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/;
 
-test("privacy is essential-only and persists only the versioned notice preference", async () => {
+test("dismissing the notice writes only its versioned preference", async () => {
   assert.ok(existsSync("lib/privacy.ts"), "privacy helper must exist");
   const privacy = await import("../lib/privacy.ts");
   const storage = createMemoryStorage();
@@ -24,8 +24,26 @@ test("privacy is essential-only and persists only the versioned notice preferenc
   assert.equal(storage.size, 0);
 });
 
+test("comparisons are opt-in and independent of the notice preference", async () => {
+  const privacy = await import("../lib/privacy.ts");
+  const { COMPARISON_STORAGE_KEY, readComparisons, updateComparisons } = await import("../lib/players/comparisons.ts");
+  const storage = createMemoryStorage();
+  const pair = { ids: ["11", "22"], surface: "Hard", range: "30" };
+  assert.deepEqual(readComparisons(storage), []);
+  assert.equal(storage.size, 0);
+  assert.deepEqual(updateComparisons("save", pair, storage), [pair]);
+  assert.deepEqual([...storage.keys()], [COMPARISON_STORAGE_KEY]);
+  privacy.dismissPrivacyNotice(storage);
+  privacy.resetPrivacyNotice(storage);
+  assert.deepEqual(readComparisons(storage), [pair]);
+  privacy.dismissPrivacyNotice(storage);
+  assert.deepEqual(updateComparisons("remove", pair, storage), []);
+  assert.deepEqual([...storage.keys()], [privacy.PRIVACY_NOTICE_STORAGE_KEY]);
+});
+
 test("privacy notice tolerates blocked access to storage and failed storage operations", async (t) => {
   const privacy = await import("../lib/privacy.ts");
+  const { readComparisons, updateComparisons } = await import("../lib/players/comparisons.ts");
   const deny = () => { throw new DOMException("Storage denied", "SecurityError"); };
   const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
   Object.defineProperty(globalThis, "window", {
@@ -37,6 +55,8 @@ test("privacy notice tolerates blocked access to storage and failed storage oper
   });
   for (const storage of [undefined, { getItem: deny, setItem: deny, removeItem: deny }]) {
     assert.equal(privacy.readPrivacyNoticePreference(storage), false);
+    assert.equal(readComparisons(storage), null);
+    assert.equal(updateComparisons("save", { ids: ["11", "22"], surface: "Clay", range: "10" }, storage), null);
     assert.doesNotThrow(() => privacy.dismissPrivacyNotice(storage));
     assert.doesNotThrow(() => privacy.resetPrivacyNotice(storage));
   }
