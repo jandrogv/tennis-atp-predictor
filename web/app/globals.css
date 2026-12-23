@@ -560,7 +560,9 @@ main:focus { outline: none !important; box-shadow: none; }
   .atp-rankings td:nth-child(3) { white-space: normal; min-width: 8rem; }
   .atp-rankings th { font-size: .75rem; }
   .atp-form-table, .atp-form-table tbody { display: block; width: 100%; }
-  .atp-form-table thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  .atp-form-table thead,
+  .atp-results thead,
+  .atp-storage thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
   .atp-form-table tbody tr {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto 2.75rem;
@@ -578,7 +580,6 @@ main:focus { outline: none !important; box-shadow: none; }
   .atp-form-table tbody td:nth-child(6) { grid-area: event; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
   .atp-form-table tbody td:nth-child(6) a { min-height: auto; font-size: .8125rem; }
   .atp-form-table tbody td:last-child { grid-area: select; }
-  .atp-results thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
   .atp-results, .atp-results tbody { display: block; width: 100%; }
   .atp-results tr { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; padding: 1rem; }
   .atp-results tr td { white-space: normal; padding: 0; overflow-wrap: anywhere; }
@@ -586,11 +587,7 @@ main:focus { outline: none !important; box-shadow: none; }
   .atp-results tr td:nth-child(4) { grid-column: span 2; color: #42620b; }
   .atp-results td:nth-child(4)::before { content: "Winner · "; }
   .atp-results tr td:last-child { grid-column: span 2; font-size: .875rem; font-weight: 600; }
-}
-
-@media (max-width: 767px) {
   .atp-storage, .atp-storage tbody, .atp-storage tr { display: block; width: 100%; }
-  .atp-storage thead { position: absolute; clip-path: inset(50%); }
   .atp-storage td { display: grid; grid-template-columns: 6rem 1fr; overflow-wrap: anywhere; }
   .atp-storage td::before { content: attr(data-label); font: 600 .8rem/1.5 system-ui; color: var(--atp-ink-soft); }
 }
